@@ -192,7 +192,7 @@ export function AssistantPanel({ inicialAutonomia }: { inicialAutonomia?: 'propo
           onClick={prefs.desplegar}
           aria-label="Abrir Gossip (Ctrl+K)"
           title="Gossip · Ctrl+K"
-          className="relative grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-[var(--color-brand-1)] to-[var(--color-brand-3)] text-white"
+          className="btn-brand relative grid h-8 w-8 place-items-center rounded-lg text-white"
         >
           <IconSparkles className="h-4.5 w-4.5" />
           {/* El número no cabe en 48 px, pero la señal de "hay algo que

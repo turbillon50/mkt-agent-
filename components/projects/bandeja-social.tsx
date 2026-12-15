@@ -46,9 +46,9 @@ interface Mensaje {
 }
 
 const CANAL: Record<Hilo['canal'], { label: string; clase: string }> = {
-  messenger: { label: 'Messenger', clase: 'bg-[#0084ff]/15 text-[#0084ff]' },
-  instagram: { label: 'Instagram', clase: 'bg-[#e1306c]/15 text-[#e1306c]' },
-  whatsapp: { label: 'WhatsApp', clase: 'bg-[#25d366]/15 text-[#128c3e]' },
+  messenger: { label: 'Messenger', clase: 'bg-[var(--color-muted)] text-[var(--color-muted-foreground)]' },
+  instagram: { label: 'Instagram', clase: 'bg-[var(--color-muted)] text-[var(--color-muted-foreground)]' },
+  whatsapp: { label: 'WhatsApp', clase: 'bg-[var(--color-muted)] text-[var(--color-muted-foreground)]' },
   sms: { label: 'SMS', clase: 'bg-[var(--color-accent)] text-[var(--color-primary)]' },
   email: { label: 'Correo', clase: 'bg-[var(--color-accent)] text-[var(--color-primary)]' },
 };
@@ -201,7 +201,7 @@ export function BandejaSocial({ projectId }: { projectId: string }) {
         <p className="text-xs text-[var(--color-muted-foreground)]">
           {cargando
             ? 'Cargando…'
-            : `${hilos.length} ${hilos.length === 1 ? 'hilo' : 'hilos'} · se actualiza solo cada 2 min`}
+            : `${hilos.filter((h) => h.ultimoTexto).length} ${hilos.filter((h) => h.ultimoTexto).length === 1 ? 'conversación' : 'conversaciones'} · se actualiza sola cada 2 min`}
         </p>
         <Button variant="outline" size="sm" onClick={sincronizar} disabled={sincronizando}>
           {sincronizando ? 'Buscando…' : 'Buscar ahora'}

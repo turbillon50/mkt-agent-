@@ -106,6 +106,9 @@ button, a { touch-action: manipulation; }
 
 /* ---- Botones con cuerpo (Ley de la Casa): brillo arriba, sombra abajo,
    se hunden al picarlos. Cobalto para lo principal, vidrio para lo demás. ---- */
+/* En @layer components: así `fixed`, `absolute`, `rounded-full` y demás
+   utilidades le ganan al botón y no lo sacan de su lugar. */
+@layer components {
 .btn-brand {
   position: relative;
   isolation: isolate;
@@ -155,6 +158,8 @@ button, a { touch-action: manipulation; }
   transform: translateY(1px) scale(0.96);
   box-shadow: inset 0 2px 5px rgba(17, 18, 20, 0.12), inset 0 0 0 1px #d3d7de;
 }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .btn-brand, .btn-vidrio { transition: none; }
   .btn-brand:active, .btn-vidrio:active { transform: none; }
@@ -579,28 +584,6 @@ p, li { text-wrap: pretty; }
   animation: none;
 }
 
-/* Botón principal: tinta con profundidad (Diales §8): degradado leve, brillo
-   de borde superior, sombra en 2 capas, hundimiento al presionar. */
-.btn-brand {
-  background: linear-gradient(180deg, #2a2d33 0%, #111214 100%);
-  color: #ffffff;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 1px 2px rgba(17, 18, 20, 0.12),
-    0 8px 24px -10px rgba(17, 18, 20, 0.35);
-  transition: transform 90ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-.btn-brand:hover {
-  transform: none;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 1px 2px rgba(17, 18, 20, 0.14),
-    0 10px 28px -10px rgba(17, 18, 20, 0.42);
-}
-.btn-brand:active {
-  transform: scale(0.96);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 1px rgba(17, 18, 20, 0.16);
-}
 button:not(:disabled):active, a[role='button']:active { transform: scale(0.97); }
 button, a[role='button'] { transition: transform 90ms cubic-bezier(0.16, 1, 0.3, 1); }
 
