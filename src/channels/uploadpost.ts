@@ -95,21 +95,36 @@ async function asegurarPerfil(project: Project): Promise<string> {
 }
 
 /** La liga firmada (48 h) para que el dueño conecte sus redes con su propio login. */
-export async function ligaParaConectar(project: Project, logo?: string | null): Promise<string> {
+export async function ligaParaConectar(project: Project, logo?: string | null, red?: string | null): Promise<string> {
   const u = await asegurarPerfil(project);
+  // Luis, 15-dic: se conecta red por red, desde su propio botón.
+  const una = red && REDES_UPLOAD.includes(red) ? red : null;
   const cuerpo: Record<string, unknown> = {
     username: u,
     redirect_url: `${APP_URL}/projects/${project.id}/conexiones?redes=listo`,
     redirect_button_text: 'Volver a Gossip',
     connect_title: `Conecta las redes de ${project.name}`,
     connect_description: 'Entra con tu cuenta en cada red. Así publicamos por ti, con el estilo de cada una.',
-    platforms: REDES_UPLOAD,
+    platforms: una ? [una] : REDES_UPLOAD,
     language: 'es',
+    connect_theme: 'light',
+    show_calendar: false,
   };
   if (logo && /^https?:\/\//.test(logo)) cuerpo.logo_image = logo;
   const { status, data } = await pedir('POST', '/uploadposts/users/generate-jwt', cuerpo);
   if (status !== 200 || !data?.access_url) throw new Error(data?.message || `No pude generar la liga (${status}).`);
   return data.access_url as string;
+}
+
+/** Quita UNA red del proyecto; las demás quedan como están. */
+export async function desconectarRed(project: Project, red: string): Promise<void> {
+  if (!REDES_UPLOAD.includes(red)) throw new Error('Esa red no existe.');
+  const u = perfilDe(project.id);
+  const { status, data } = await pedir('DELETE', '/uploadposts/users/social', {
+    profile_username: u,
+    social_platform: red,
+  });
+  if (status >= 300) throw new Error(data?.message || `No pude quitar la red (${status}).`);
 }
 
 /** ¿Esta red de este proyecto sale por Upload-Post? */
