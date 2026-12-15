@@ -48,3 +48,26 @@ export async function cambiarTextoDePieza(input: {
     .where(eq(creativePieces.id, pieza.id));
   return { url, capas };
 }
+
+/** Borra la pieza (y sus archivos en Blob, si viven ahí). */
+export async function borrarPieza(input: { orgId: string; projectId: string; pieceId: string }): Promise<boolean> {
+  const filas = await db
+    .delete(creativePieces)
+    .where(
+      and(
+        eq(creativePieces.id, input.pieceId),
+        eq(creativePieces.projectId, input.projectId),
+        eq(creativePieces.orgId, input.orgId),
+      ),
+    )
+    .returning({ url: creativePieces.url, metadata: creativePieces.metadata });
+  const f = filas[0];
+  if (!f) return false;
+  const urls = [f.url, (f.metadata as { capas?: { base?: string } } | null)?.capas?.base].filter(
+    (u): u is string => !!u && u.includes('blob.vercel-storage.com'),
+  );
+  if (urls.length && process.env.BLOB_READ_WRITE_TOKEN) {
+    await import('@vercel/blob').then((m) => m.del(urls)).catch(() => undefined);
+  }
+  return true;
+}

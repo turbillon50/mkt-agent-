@@ -178,3 +178,13 @@ export async function PATCH(req: NextRequest, ctx: { params: Promise<{ id: strin
     );
   }
 }
+
+/** Borrar una pieza: sale de Estudio para siempre. Solo quien opera el proyecto. */
+export async function DELETE(_req: NextRequest, ctx: { params: Promise<{ id: string; pieceId: string }> }) {
+  const { id, pieceId } = await ctx.params;
+  const gate = await apiProject(id, { capability: 'operar' });
+  if (!gate.ok) return gate.res;
+  const { borrarPieza } = await import('@/src/creative/capas');
+  const ok = await borrarPieza({ orgId: gate.ctx.orgId, projectId: id, pieceId });
+  return ok ? NextResponse.json({ ok: true }) : NextResponse.json({ error: 'Esa pieza no es de este proyecto.' }, { status: 404 });
+}

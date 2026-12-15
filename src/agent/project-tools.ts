@@ -848,6 +848,23 @@ export function toolsParaProyecto(ctx: AgentContext) {
     },
   });
 
+  // ------------------------------------------------- borrar pieza
+  const borrarPiezaTool = createTool({
+    id: 'borrar-pieza',
+    description: 'Borra una o varias piezas del Estudio cuando el usuario lo pide ("borra esa", "quita las que no sirven").',
+    inputSchema: z.object({ piezaIds: z.array(z.string()).min(1) }),
+    outputSchema: z.object({ borradas: z.number() }),
+    execute: async (input) => {
+      soloOperadores(ctx, 'borrar piezas');
+      const { borrarPieza } = await import('../creative/capas');
+      let n = 0;
+      for (const id of input.piezaIds) {
+        if (await borrarPieza({ orgId, projectId: project.id, pieceId: id }).catch(() => false)) n++;
+      }
+      return { borradas: n };
+    },
+  });
+
   // ------------------------------------------------- capa de texto
   const cambiarTextoPieza = createTool({
     id: 'cambiar-texto-pieza',
@@ -877,6 +894,7 @@ export function toolsParaProyecto(ctx: AgentContext) {
     generarTextoDePost,
     hacerPieza,
     cambiarTextoPieza,
+    borrarPieza: borrarPiezaTool,
     hacerPaqueteSocial,
     fotoDeProducto,
     publicarPost,

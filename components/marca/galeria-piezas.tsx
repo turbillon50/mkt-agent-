@@ -103,6 +103,15 @@ export function GaleriaPiezas({
   const toast = useToast();
   const [visor, setVisor] = useState<string | null>(null);
   const [piezas, setPiezas] = useState<PiezaUI[]>([]);
+  const [ampliada, setAmpliada] = useState<PiezaUI | null>(null);
+  async function borrar(p: PiezaUI) {
+    // Se quita de la vista al instante; si el servidor falla, regresa.
+    const antes = piezas;
+    setPiezas((todas) => todas.filter((x) => x.id !== p.id));
+    if (ampliada?.id === p.id) setAmpliada(null);
+    const r = await fetch(`/api/projects/${projectId}/piezas/${p.id}`, { method: 'DELETE' }).catch(() => null);
+    if (!r || !r.ok) setPiezas(antes);
+  }
   const [porRed, setPorRed] = useState<Array<{ red: string; label: string; n: number }>>([]);
   const [filtro, setFiltro] = useState<string | null>(null);
   const [cargando, setCargando] = useState(true);
@@ -465,6 +474,22 @@ export function GaleriaPiezas({
       {/* ---- la galería ---- */}
       {cargando ? (
         <div className="piezas-grid grid gap-3">
+          {ampliada?.url && (
+            <div
+              role="dialog"
+              aria-label="Pieza ampliada"
+              onClick={() => setAmpliada(null)}
+              className="fixed inset-0 z-[90] flex flex-col items-center justify-center gap-3 bg-[var(--color-foreground)]/80 p-4 backdrop-blur-sm"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={ampliada.url} alt={ampliada.angulo ?? ampliada.brief} className="max-h-[82dvh] max-w-full rounded-xl object-contain shadow-2xl" onClick={(e) => e.stopPropagation()} />
+              <div className="flex gap-2" onClick={(e) => e.stopPropagation()}>
+                <a href={ampliada.url} download target="_blank" rel="noreferrer" className="btn-vidrio rounded-xl px-4 py-2 text-sm font-medium">Descargar</a>
+                <button type="button" onClick={() => void borrar(ampliada)} className="btn-vidrio rounded-xl px-4 py-2 text-sm font-medium text-[var(--color-destructive)]">Borrar</button>
+                <button type="button" onClick={() => setAmpliada(null)} className="btn-brand rounded-xl px-4 py-2 text-sm font-medium">Cerrar</button>
+              </div>
+            </div>
+          )}
           {[0, 1, 2].map((i) => (
             <div key={i} className="skeleton aspect-[4/5] w-full rounded-xl" />
           ))}
@@ -481,12 +506,20 @@ export function GaleriaPiezas({
             <Card key={p.id} className={cn(p.estado === 'descartada' && 'opacity-50')}>
               <CardContent className="space-y-2.5 p-3">
                 {p.url && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={p.url}
-                    alt={p.angulo ?? p.brief}
-                    className="h-40 w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-accent)]/30 object-cover sm:h-44"
-                  />
+                  <div className="group relative">
+                    <button type="button" onClick={() => setAmpliada(p)} className="block w-full" aria-label="Ampliar la pieza">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={p.url}
+                        alt={p.angulo ?? p.brief}
+                        className="h-40 w-full cursor-zoom-in rounded-lg border border-[var(--color-border)] bg-[var(--color-accent)]/30 object-cover sm:h-44"
+                      />
+                    </button>
+                    <div className="absolute right-1.5 top-1.5 flex gap-1">
+                      <button type="button" onClick={() => setAmpliada(p)} title="Ampliar" aria-label="Ampliar" className="btn-vidrio grid h-8 w-8 place-items-center rounded-full text-sm">⤢</button>
+                      <button type="button" onClick={() => void borrar(p)} title="Borrar" aria-label="Borrar la pieza" className="btn-vidrio grid h-8 w-8 place-items-center rounded-full text-sm text-[var(--color-destructive)]">✕</button>
+                    </div>
+                  </div>
                 )}
                 <div className="flex flex-wrap items-center gap-1.5">
                   <Badge variant="secondary" className="text-[11px]">
