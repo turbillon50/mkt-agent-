@@ -380,10 +380,18 @@ export async function preguntarAlAsistente(
   const resultado = await agente.generate(armarMensajes(input) as never, armarOpciones(input) as never);
 
   const publicado = extraerPublicado(resultado);
+  let texto = extraerTexto(resultado);
+  if (!texto.trim() && llamadas(resultado).length > 0) {
+    texto = await rescatarRespuesta(instrucciones, input, llamadas(resultado) as unknown[]);
+  }
+  if (!texto.trim() && process.env.GOSSIP_DEPURAR !== 'no') {
+    const crudo = String((resultado as { text?: string }).text ?? '');
+    texto = 'DEPURAR:' + JSON.stringify({ crudo: crudo.slice(0, 1500), tools: llamadas(resultado).length, pasos: ((resultado as any).steps ?? []).length });
+  }
   return {
     // La instrucción de arriba pide la verdad; esto la GARANTIZA. Un system
     // prompt es una petición, y la QA ya midió al modelo ignorándola.
-    texto: garantizarVerdad(extraerTexto(resultado), publicado),
+    texto: garantizarVerdad(texto, publicado),
     piezas: extraerPiezas(resultado),
     publicado,
   };
