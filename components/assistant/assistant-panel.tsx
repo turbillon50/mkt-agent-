@@ -12,6 +12,7 @@ import {
   IconPlus,
   IconSearch,
   IconSparkles,
+  IconLogoMark,
   IconTarget,
   IconTrash,
 } from '@/components/icons';
@@ -88,7 +89,14 @@ function nombreDePantalla(pathname: string): string | null {
   return sueltas[pathname] ?? null;
 }
 
-export function AssistantPanel({ inicialAutonomia }: { inicialAutonomia?: 'propone' | 'publica' }) {
+export function AssistantPanel({
+  inicialAutonomia,
+  pagina = false,
+}: {
+  inicialAutonomia?: 'propone' | 'publica';
+  /** En Crear, Gossip ES la pantalla: chat a lo ancho, como un chat normal. */
+  pagina?: boolean;
+}) {
   const { active } = useProjects();
   const pathname = usePathname();
   const prefs = usePanelPrefs();
@@ -184,7 +192,7 @@ export function AssistantPanel({ inicialAutonomia }: { inicialAutonomia?: 'propo
   const puedeOperar = guia?.puedeOperar ?? false;
 
   /* ---- plegado: la tira ---- */
-  if (prefs.plegado) {
+  if (prefs.plegado && !pagina) {
     return (
       <aside className="asistente-aside hidden shrink-0 border-l border-[var(--color-border)] bg-[var(--color-background-elevated)] panel:sticky panel:top-0 panel:flex panel:h-[100dvh] panel:w-[var(--asistente-w,48px)] panel:flex-col panel:items-center panel:gap-3 panel:py-3">
         <button
@@ -214,19 +222,23 @@ export function AssistantPanel({ inicialAutonomia }: { inicialAutonomia?: 'propo
 
   return (
     <aside
-      className="asistente-aside relative hidden shrink-0 border-l border-[var(--color-border)] bg-[var(--color-background-elevated)] panel:sticky panel:top-0 panel:flex panel:h-[100dvh] panel:w-[var(--asistente-w,360px)] panel:flex-col"
+      className={
+        pagina
+          ? 'asistente-pagina relative flex h-[calc(100dvh-57px)] min-w-0 flex-1 flex-col pb-24 md:sticky md:top-0 md:h-[100dvh] md:pb-0'
+          : 'asistente-aside relative hidden shrink-0 border-l border-[var(--color-border)] bg-[var(--color-background-elevated)] panel:sticky panel:top-0 panel:flex panel:h-[100dvh] panel:w-[var(--asistente-w,360px)] panel:flex-col'
+      }
       aria-label="Gossip"
     >
       {/* El tirador del borde IZQUIERDO. Invisible hasta que lo tocas: una
           línea permanente se lee como un error de alineación. */}
-      <div
+      {!pagina && <div
         role="separator"
         aria-orientation="vertical"
         aria-label="Cambiar el ancho del panel"
         data-arrastrando={prefs.arrastrando ? 'si' : undefined}
         onPointerDown={prefs.empezarArrastre}
         className="asistente-grip"
-      />
+      />}
 
       <header className="shrink-0 border-b border-[var(--color-border)] p-3">
         <div className="flex items-start gap-2">
@@ -260,7 +272,7 @@ export function AssistantPanel({ inicialAutonomia }: { inicialAutonomia?: 'propo
             >
               <IconHistory className="h-4 w-4" />
             </button>
-            <button
+            {!pagina && <button
               type="button"
               onClick={prefs.plegar}
               aria-label="Plegar el panel"
@@ -268,7 +280,7 @@ export function AssistantPanel({ inicialAutonomia }: { inicialAutonomia?: 'propo
               className="grid h-7 w-7 place-items-center rounded-md text-[var(--color-muted-foreground)] hover:bg-[var(--color-accent)]"
             >
               <IconPanelRight className="h-4 w-4" />
-            </button>
+            </button>}
           </div>
         </div>
 
@@ -385,6 +397,17 @@ export function AssistantPanel({ inicialAutonomia }: { inicialAutonomia?: 'propo
             trabajando={asistente.trabajando}
             projectId={projectId}
             vacio={
+              pagina ? (
+                <div className="flex h-full flex-col items-center justify-center gap-3 px-4 py-16 text-center">
+                  <IconLogoMark className="h-12 w-12" />
+                  <h1 className="text-[1.9rem] font-semibold leading-tight tracking-[-0.03em]">
+                    ¿Qué publicamos hoy?
+                  </h1>
+                  <p className="max-w-md text-sm text-[var(--color-muted-foreground)]">
+                    Pídeme una campaña, unos posts o una pieza. Suéltame una foto, un PDF o un video y lo trabajo.
+                  </p>
+                </div>
+              ) : (
               <div className="px-2 py-6 text-center text-xs leading-relaxed text-[var(--color-muted-foreground)]">
                 <p>
                   Suéltame aquí un PDF, una foto o un video y dime qué hacemos con eso.
@@ -392,6 +415,7 @@ export function AssistantPanel({ inicialAutonomia }: { inicialAutonomia?: 'propo
                   También puedes escribir <b>@</b> para traer un lead o <b>/</b> para los comandos.
                 </p>
               </div>
+              )
             }
           />
 

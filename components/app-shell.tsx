@@ -36,6 +36,7 @@ export function AppShell({
 }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const enInicio = /^\/projects\/(?!new\/?$)[^/]+\/?$/.test(pathname ?? '');
 
   useEffect(() => {
     setOpen(false);
@@ -141,7 +142,9 @@ export function AppShell({
           />
         )}
 
-        <main className="flex-1 overflow-x-hidden px-4 py-6 pb-28 md:p-8 md:pb-8">{children}</main>
+        {/* En Crear la pantalla ES el chat: el contenido se esconde y Gossip ocupa todo. */}
+        <main className={cn('flex-1 overflow-x-hidden px-4 py-6 pb-28 md:p-8 md:pb-8', enInicio && 'hidden')}>{children}</main>
+        {enInicio && <AssistantPanel inicialAutonomia={panel?.autonomia} pagina />}
 
         <BottomTabBar onMore={() => setOpen(true)} />
 
@@ -159,7 +162,7 @@ export function AppShell({
           Decidirlo con CSS y no con un `useMediaQuery` es a propósito: un hook
           pinta primero uno, luego el otro, y ese salto se ve en cada carga.
         */}
-        <AssistantPanel inicialAutonomia={panel?.autonomia} />
+        {!enInicio && <AssistantPanel inicialAutonomia={panel?.autonomia} />}
         <AssistantDrawer />
       </div>
     </ProjectsProvider>

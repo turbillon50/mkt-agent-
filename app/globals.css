@@ -621,3 +621,10 @@ button, a[role='button'] { transition: transform 90ms cubic-bezier(0.16, 1, 0.3,
   #gossip-splash { animation-delay: 300ms; }
   #gossip-splash .gs-marca, #gossip-splash .gs-linea span { animation: none; }
 }
+
+/* Crear = chat a lo ancho, como un chat normal: el hilo y la caja de escribir
+   van centrados a 48rem; los avisos y el encabezado, también. */
+.asistente-pagina > * { width: 100%; max-width: 48rem; margin-inline: auto; }
+.asistente-pagina > header { border-bottom: 0; }
+/* El botón flotante nunca convive con el panel abierto en su columna. */
+@media (min-width: 1250px) { .asistente-flotante { display: none !important; } }
