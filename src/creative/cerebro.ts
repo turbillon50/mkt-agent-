@@ -41,12 +41,16 @@ export async function guardarFuente(
   if (contenido.length < 20) return null;
 
   // Misma fuente dos veces = se actualiza, no se duplica.
+  // La casa no es un proyecto real (no tiene dueño): sus fuentes van sin proyecto,
+  // en la organización 'casa', y se encuentran por la etiqueta del vector.
+  const campaignId = proyecto.id === CASA.id ? null : proyecto.id;
+  const delProyecto = campaignId ? eq(knowledge.campaignId, campaignId) : isNull(knowledge.campaignId);
   let id: string | null = null;
   if (f.source) {
     const [ya] = await db
       .select({ id: knowledge.id })
       .from(knowledge)
-      .where(and(eq(knowledge.orgId, proyecto.orgId), eq(knowledge.campaignId, proyecto.id), eq(knowledge.source, f.source)))
+      .where(and(eq(knowledge.orgId, proyecto.orgId), delProyecto, eq(knowledge.source, f.source)))
       .limit(1);
     if (ya) {
       id = ya.id;
@@ -57,7 +61,7 @@ export async function guardarFuente(
   if (!id) {
     const [fila] = await db
       .insert(knowledge)
-      .values({ orgId: proyecto.orgId, campaignId: proyecto.id, title: f.titulo, content: contenido, source: f.source })
+      .values({ orgId: proyecto.orgId, campaignId, title: f.titulo, content: contenido, source: f.source })
       .returning({ id: knowledge.id });
     id = fila?.id ?? null;
   }
