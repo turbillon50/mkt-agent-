@@ -26,6 +26,7 @@
 import { bajarParaLeer, TOPE_DE_LECTURA } from './almacen';
 import { tipoDe, type FamiliaArchivo } from './tipos-archivo';
 import { geminiListo, leerConGemini } from '../../lib/gemini-media';
+import { grokVeListo, verConGrok } from '../../lib/grok-vision';
 
 /** El tope de texto que se guarda por archivo. ~60 mil caracteres. */
 export const TOPE_TEXTO = 60_000;
@@ -92,7 +93,23 @@ export async function leerAdjunto(archivo: ArchivoALeer): Promise<Lectura> {
         return await leerPdf(bytes, archivo);
       case 'gemini-imagen':
       case 'gemini-medio':
+        // Sin Gemini, las fotos las mira Grok.
+        if (!geminiListo() && tipo.familia === 'imagen' && grokVeListo()) {
+          return recortar(
+            await verConGrok({
+              imagenes: [{ bytes, mime: mimeReal(archivo.mime, archivo.nombre) }],
+              instruccion: INSTRUCCIONES.imagen,
+            }),
+          );
+        }
         if (!geminiListo()) {
+          if (tipo.familia === 'video' || tipo.familia === 'audio') {
+            return {
+              estado: 'sin-lector',
+              texto: null,
+              nota: 'Lo guardé, pero por ahora no puedo ver video ni escuchar audio. Si trae texto importante, pásamelo escrito o en foto.',
+            };
+          }
           return {
             estado: 'error',
             texto: null,
@@ -207,6 +224,38 @@ async function leerPdf(bytes: Buffer, archivo: ArchivoALeer): Promise<Lectura> {
     };
   }
 
+  // PDF escaneado y sin Gemini: se pintan las primeras páginas y las mira Grok.
+  if (!geminiListo() && grokVeListo()) {
+    try {
+      const { PDFParse } = await import('pdf-parse');
+      const parser = new PDFParse({ data: new Uint8Array(bytes) });
+      try {
+        const shot: any = await parser.getScreenshot({ first: 8, desiredWidth: 1400, imageDataUrl: true, imageBuffer: false } as never);
+        const imagenes = (shot?.pages ?? [])
+          .map((p: any) => (p?.dataUrl ? { dataUrl: String(p.dataUrl) } : null))
+          .filter(Boolean);
+        if (imagenes.length) {
+          const mirado = await verConGrok({ imagenes, instruccion: INSTRUCCIONES.documento });
+          const salida = recortar(mirado);
+          return {
+            ...salida,
+            nota: [
+              paginas ? `${paginas} páginas.` : null,
+              'El PDF venía escaneado: lo leí mirando sus páginas' + (paginas > 8 ? ' (las primeras 8).' : '.'),
+              salida.nota,
+            ]
+              .filter(Boolean)
+              .join(' '),
+          };
+        }
+      } finally {
+        await parser.destroy().catch(() => undefined);
+      }
+    } catch {
+      /* cae al aviso de abajo */
+    }
+  }
+
   if (!geminiListo()) {
     if (texto) return recortar(texto);
     return {
@@ -214,7 +263,7 @@ async function leerPdf(bytes: Buffer, archivo: ArchivoALeer): Promise<Lectura> {
       texto: null,
       nota: fallo
         ? `No pude abrir el PDF: ${fallo}`
-        : 'El PDF no trae texto (parece escaneado) y no puedo mirarlo: falta GEMINI_API_KEY.',
+        : 'El PDF no trae texto (parece escaneado) y no pude mirar sus páginas. Mándamelo como fotos y lo leo.',
     };
   }
 

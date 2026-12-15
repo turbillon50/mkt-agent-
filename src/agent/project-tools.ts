@@ -461,25 +461,26 @@ export function toolsParaProyecto(ctx: AgentContext) {
     outputSchema: z.object({ ok: z.boolean() }),
     execute: async (input) => {
       soloOperadores(ctx, 'guardar conocimiento');
-      const [fila] = await db
-        .insert(knowledge)
-        .values({
-          orgId,
-          campaignId: project.id,
-          content: input.contenido,
-          title: input.titulo ?? null,
-          source: input.fuente ?? null,
-        })
-        .returning({ id: knowledge.id });
-      if (fila) {
-        await remember({
-          refType: 'knowledge',
-          refId: fila.id,
-          content: input.contenido,
-          metadata: { projectId: project.id, titulo: input.titulo },
-        }).catch(() => undefined);
-      }
-      return { ok: Boolean(fila) };
+      const { guardarFuente } = await import('../creative/cerebro');
+      const id = await guardarFuente(project, {
+        titulo: input.titulo ?? input.contenido.slice(0, 60),
+        contenido: input.contenido,
+        source: input.fuente ?? null,
+      });
+      return { ok: Boolean(id) };
+    },
+  });
+
+  const consultarCerebro = createTool({
+    id: 'consultar-cerebro',
+    description:
+      'Busca en el Cerebro de ESTE proyecto: sus páginas, PDFs, documentos, fotos y notas que el usuario le dio. Es la fuente de verdad: úsala ANTES de escribir textos, piezas o respuestas sobre la marca, sus productos, precios, ubicaciones o reglas. Si algo no está ahí, no lo inventes.',
+    inputSchema: z.object({ pregunta: z.string().min(3), cuantos: z.number().int().min(1).max(10).optional() }),
+    outputSchema: z.object({ hallazgos: z.array(z.object({ fuente: z.string().nullable(), texto: z.string() })) }),
+    execute: async (input) => {
+      const { consultarCerebro: buscar } = await import('../creative/cerebro');
+      const r = await buscar(project, input.pregunta, input.cuantos ?? 6);
+      return { hallazgos: r.map((h) => ({ fuente: h.titulo, texto: h.texto })) };
     },
   });
 
@@ -943,6 +944,7 @@ export function toolsParaProyecto(ctx: AgentContext) {
     cambiarTextoPieza,
     borrarPieza: borrarPiezaTool,
     leerSitios,
+    consultarCerebro,
     hacerPaqueteSocial,
     fotoDeProducto,
     publicarPost,

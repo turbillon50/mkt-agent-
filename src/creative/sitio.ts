@@ -5,8 +5,9 @@
  * de marca SOLO si el kit no los tenía (no pisa lo que el cliente ya decidió).
  */
 import { db } from '../db/client';
-import { knowledge, type Project } from '../db/schema';
+import { type Project } from '../db/schema';
 import { getBrandKit, saveBrandKit } from './brand-kit';
+import { guardarFuente } from './cerebro';
 
 const UA = 'Mozilla/5.0 (compatible; GossipBot/1.0; +https://vliving.life)';
 
@@ -121,13 +122,7 @@ export async function aprenderDeSitios(
         .filter(Boolean)
         .join('\n\n')
         .slice(0, 15000);
-      await db.insert(knowledge).values({
-        orgId: project.orgId,
-        campaignId: project.id,
-        content: contenido,
-        title: l.titulo ?? l.url,
-        source: l.url,
-      });
+      await guardarFuente(project, { titulo: l.titulo ?? l.url, contenido, source: l.url });
       leidos.push({ url: l.url, titulo: l.titulo });
     } catch (e) {
       errores.push(e instanceof Error ? e.message : `No pude leer ${u}.`);

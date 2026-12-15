@@ -34,6 +34,7 @@ const nextConfig = {
       lee bien con `tsx` volvía "escaneado" dentro del servidor de Next.
     */
     'pdf-parse',
+    '@napi-rs/canvas',
     'mammoth',
     'xlsx',
   ],

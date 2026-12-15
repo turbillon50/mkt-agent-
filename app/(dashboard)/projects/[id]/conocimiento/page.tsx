@@ -3,6 +3,8 @@ import { ProjectHeader } from '@/components/projects/project-header';
 import { guardProject } from '@/components/projects/project-guard';
 import { KnowledgeForm } from '@/components/projects/knowledge-form';
 import { KnowledgeImport } from '@/components/projects/knowledge-import';
+import { SubirFuentes } from '@/components/projects/subir-fuentes';
+import { ListaCerebro } from '@/components/projects/lista-cerebro';
 import { listKnowledge } from '@/lib/data';
 import { formatDate } from '@/lib/utils';
 import { listProjectAccounts } from '@/src/projects/connections';
@@ -39,37 +41,25 @@ export default async function ConocimientoPage({ params }: { params: Promise<{ i
 
       {guard.ctx.can('operar') && (
         <>
+          <SubirFuentes projectId={id} />
           <KnowledgeImport projectId={id} conectadas={conectadas} />
           <KnowledgeForm projectId={id} />
         </>
       )}
 
-      <div className="grid gap-3">
-        {rows.length === 0 ? (
-          <Card>
-            <CardContent className="py-10 text-center text-sm text-[var(--color-muted-foreground)]">
-              Todavía no le has enseñado nada. Pega tus preguntas frecuentes, tus precios o tu
-              forma de trabajar.
-            </CardContent>
-          </Card>
-        ) : (
-          rows.map((k) => (
-            <Card key={k.id}>
-              <CardHeader className="pb-2">
-                <div className="flex items-center justify-between gap-3">
-                  <CardTitle className="text-base">{k.title ?? 'Sin título'}</CardTitle>
-                  <span className="shrink-0 text-xs text-[var(--color-muted-foreground)]">
-                    {formatDate(k.createdAt)}
-                  </span>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <p className="line-clamp-6 whitespace-pre-wrap text-sm">{k.content}</p>
-              </CardContent>
-            </Card>
-          ))
-        )}
-      </div>
+      <ListaCerebro
+        projectId={id}
+        puedeBorrar={guard.ctx.can('operar')}
+        filas={rows
+          .filter((k) => !k.campaignId || k.campaignId === id)
+          .map((k) => ({
+            id: k.id,
+            title: k.title,
+            content: k.content,
+            source: k.source,
+            createdAt: new Date(k.createdAt).toISOString(),
+          }))}
+      />
     </div>
   );
 }

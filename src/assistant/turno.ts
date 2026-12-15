@@ -88,6 +88,7 @@ function mencionesDe(v: unknown): Array<{ tipo: string; id: string; etiqueta: st
  */
 async function leerLoQueFalte(
   projectId: string,
+  orgId: string,
   archivos: AssistantFile[],
 ): Promise<{ leidos: AdjuntoLeido[]; avisos: string[] }> {
   const leidos = await Promise.all(
@@ -108,6 +109,13 @@ async function leerLoQueFalte(
         size: a.size,
       });
       await marcarLectura(a.id, projectId, lectura).catch(() => undefined);
+      // Luis, 15-dic: lo que le das en el chat se queda en el Cerebro del proyecto.
+      if (lectura.estado === 'leido' && lectura.texto && lectura.texto.length > 40) {
+        const { guardarFuente } = await import('../creative/cerebro');
+        await guardarFuente({ id: projectId, orgId }, { titulo: a.name, contenido: lectura.texto, source: a.url }).catch(
+          () => undefined,
+        );
+      }
       return {
         nombre: a.name,
         mime: a.mime,
@@ -142,7 +150,7 @@ export async function prepararTurno(
     getBrandKit(ctx.orgId, ctx.project.id).catch(() => null),
   ]);
 
-  const { leidos, avisos } = await leerLoQueFalte(ctx.project.id, archivos);
+  const { leidos, avisos } = await leerLoQueFalte(ctx.project.id, ctx.orgId, archivos);
 
   const menciones = mencionesDe(cuerpo.menciones);
   const bloqueMenciones = await contextoDeMenciones(ctx.project, ctx.orgId, menciones).catch(
