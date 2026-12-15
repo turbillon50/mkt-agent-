@@ -42,15 +42,49 @@ export function RedesPublicacion({ projectId }: { projectId: string }) {
     return () => document.removeEventListener('visibilitychange', alVolver);
   }, [cargar]);
 
+  // Al volver del login de las redes, la ventanita se cierra sola y avisa.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    if (q.get('redes') === 'listo' && window.opener && window.opener !== window) {
+      try {
+        window.opener.postMessage({ gossip: 'redes-listo' }, window.location.origin);
+      } catch {}
+      window.close();
+    }
+    const alAviso = (e: MessageEvent) => {
+      if (e.origin === window.location.origin && e.data?.gossip === 'redes-listo') cargar();
+    };
+    window.addEventListener('message', alAviso);
+    return () => window.removeEventListener('message', alAviso);
+  }, [cargar]);
+
   async function conectar() {
     setAbriendo(true);
     setError(null);
+    // La ventanita se abre YA (en el clic) para que el navegador no la bloquee;
+    // la liga llega después. Así Gossip se queda donde estás.
+    const w = 520, h = 720;
+    const izq = window.screenX + Math.max(0, (window.outerWidth - w) / 2);
+    const arr = window.screenY + Math.max(0, (window.outerHeight - h) / 2);
+    const ventana = window.open('about:blank', 'gossip-redes', `popup,width=${w},height=${h},left=${izq},top=${arr}`);
     try {
       const r = await fetch(`/api/projects/${projectId}/redes`, { method: 'POST' });
       const d = await r.json();
       if (!r.ok || !d.url) throw new Error(d.error || 'No se pudo abrir la conexión.');
-      window.open(d.url, '_blank', 'noopener');
+      if (ventana && !ventana.closed) {
+        ventana.location.href = d.url;
+        // Cuando la cierren (terminaron o se arrepintieron), se refresca la lista.
+        const t = setInterval(() => {
+          if (ventana.closed) {
+            clearInterval(t);
+            cargar();
+          }
+        }, 800);
+      } else {
+        window.location.href = d.url;
+      }
     } catch (e) {
+      ventana?.close();
       setError(e instanceof Error ? e.message : 'No se pudo abrir la conexión.');
     } finally {
       setAbriendo(false);
