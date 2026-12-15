@@ -280,6 +280,23 @@ export function GaleriaPiezas({
 
   return (
     <div className="piezas-galeria space-y-4">
+          {ampliada?.url && (
+            <div
+              role="dialog"
+              aria-label="Pieza ampliada"
+              onClick={() => setAmpliada(null)}
+              className="fixed inset-0 z-[90] flex flex-col items-center justify-center gap-3 bg-[var(--color-foreground)]/80 p-4 backdrop-blur-sm"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={ampliada.url} alt={ampliada.angulo ?? ampliada.brief} className="max-h-[82dvh] max-w-full rounded-xl object-contain shadow-2xl" onClick={(e) => e.stopPropagation()} />
+              <div className="flex gap-2" onClick={(e) => e.stopPropagation()}>
+                <a href={ampliada.url} download target="_blank" rel="noreferrer" className="btn-vidrio rounded-xl px-4 py-2 text-sm font-medium">Descargar</a>
+                <button type="button" onClick={() => void borrar(ampliada)} className="btn-vidrio rounded-xl px-4 py-2 text-sm font-medium text-[var(--color-destructive)]">Borrar</button>
+                <button type="button" onClick={() => setAmpliada(null)} className="btn-brand rounded-xl px-4 py-2 text-sm font-medium">Cerrar</button>
+              </div>
+            </div>
+          )}
+
       {/* ---- barra: filtro por red + botón ---- */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-1.5">
@@ -474,22 +491,6 @@ export function GaleriaPiezas({
       {/* ---- la galería ---- */}
       {cargando ? (
         <div className="piezas-grid grid gap-3">
-          {ampliada?.url && (
-            <div
-              role="dialog"
-              aria-label="Pieza ampliada"
-              onClick={() => setAmpliada(null)}
-              className="fixed inset-0 z-[90] flex flex-col items-center justify-center gap-3 bg-[var(--color-foreground)]/80 p-4 backdrop-blur-sm"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={ampliada.url} alt={ampliada.angulo ?? ampliada.brief} className="max-h-[82dvh] max-w-full rounded-xl object-contain shadow-2xl" onClick={(e) => e.stopPropagation()} />
-              <div className="flex gap-2" onClick={(e) => e.stopPropagation()}>
-                <a href={ampliada.url} download target="_blank" rel="noreferrer" className="btn-vidrio rounded-xl px-4 py-2 text-sm font-medium">Descargar</a>
-                <button type="button" onClick={() => void borrar(ampliada)} className="btn-vidrio rounded-xl px-4 py-2 text-sm font-medium text-[var(--color-destructive)]">Borrar</button>
-                <button type="button" onClick={() => setAmpliada(null)} className="btn-brand rounded-xl px-4 py-2 text-sm font-medium">Cerrar</button>
-              </div>
-            </div>
-          )}
           {[0, 1, 2].map((i) => (
             <div key={i} className="skeleton aspect-[4/5] w-full rounded-xl" />
           ))}
