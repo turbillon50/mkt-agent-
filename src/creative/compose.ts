@@ -44,6 +44,8 @@ export interface TextosDePieza {
   alineacion?: 'izquierda' | 'centro';
   /** Capa de marca: poner o no el logo. */
   logo?: boolean;
+  /** Etiqueta chica arriba a la derecha ("2/5", "NUEVO", "EVENTO"). */
+  etiqueta?: string | null;
 }
 
 export interface ResultadoComposicion {
@@ -290,10 +292,23 @@ export async function componer(input: {
         : posicion === 'arriba'
           ? `<defs><linearGradient id="velo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(${colorVelo},0.82)"/><stop offset="60%" stop-color="rgba(${colorVelo},0.5)"/><stop offset="100%" stop-color="rgba(${colorVelo},0)"/></linearGradient></defs><rect x="0" y="0" width="${W}" height="${veloTop + veloAlto}" fill="url(#velo)"/>`
           : `<defs><linearGradient id="velo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(${colorVelo},0)"/><stop offset="45%" stop-color="rgba(${colorVelo},0.55)"/><stop offset="100%" stop-color="rgba(${colorVelo},0.82)"/></linearGradient></defs><rect x="0" y="${veloTop}" width="${W}" height="${H - veloTop}" fill="url(#velo)"/>`;
+    let etiqueta = '';
+    if (textos.etiqueta) {
+      const t = textos.etiqueta.slice(0, 18);
+      const tam = Math.round(Math.min(W, H) * 0.026);
+      const wE = Math.round(t.length * tam * 0.62) + tam * 2;
+      const hE = Math.round(tam * 2);
+      const xE = W - margen - wE;
+      const yE = Math.max(z.arriba + Math.round(H * 0.01), Math.round(H * 0.04));
+      etiqueta =
+        `<rect x="${xE}" y="${yE}" rx="${Math.round(hE / 2)}" width="${wE}" height="${hE}" fill="rgba(0,0,0,0.55)"/>` +
+        `<text x="${xE + wE / 2}" y="${yE + hE / 2 + tam * 0.36}" text-anchor="middle" font-family="${escapar(familia)}" font-size="${tam}" font-weight="700" fill="#FFFFFF">${escapar(t)}</text>`;
+    }
     const svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
   ${velo}
   ${lineas}
   ${botones}
+  ${etiqueta}
 </svg>`;
     capas.push({ input: Buffer.from(svg), top: 0, left: 0 });
     if (renglones.length) puso.titular = true;

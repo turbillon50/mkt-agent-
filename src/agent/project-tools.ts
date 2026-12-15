@@ -506,6 +506,68 @@ export function toolsParaProyecto(ctx: AgentContext) {
   });
 
 
+  // ---- Luis, 15-dic: el Estudio completo ----
+  const laminaSchema = z.object({
+    titular: z.string(),
+    subtitulo: z.string().optional().nullable(),
+    cta: z.string().optional().nullable(),
+    escena: z.string().optional().nullable().describe('Qué se ve en la foto de esta lámina.'),
+  });
+  const estudioTool = createTool({
+    id: 'estudio',
+    description:
+      'El Estudio: arma piezas de varios tipos en capas (foto limpia + texto editable). tipo: carrusel (3-10 láminas, portada→contenido→CTA), historia (9:16), anuncio (misma foto con 2-4 versiones de texto A/B), cartel (evento: titular, fecha y lugar en datos), ficha (producto o propiedad: precio y datos clave), presentacion (láminas 16:9 de presentación comercial + PDF). Escribe tú los textos de cada lámina/versión, cortos y con gancho, siguiendo el Cerebro y Mi negocio.',
+    inputSchema: z.object({
+      tipo: z.enum(['carrusel', 'historia', 'anuncio', 'cartel', 'ficha', 'presentacion']),
+      red: z.string().optional().describe('instagram por defecto'),
+      tema: z.string().min(3),
+      laminas: z.array(laminaSchema).optional(),
+      variantes: z.array(laminaSchema).optional(),
+      titular: z.string().optional(),
+      subtitulo: z.string().optional(),
+      cta: z.string().optional(),
+      datos: z.array(z.string()).optional(),
+    }),
+    outputSchema: z.object({
+      piezas: z.array(z.object({ id: z.string(), url: z.string().nullable(), angulo: z.string() })),
+      pdf: z.string().nullable(),
+      fallos: z.array(z.any()),
+      donde: z.string(),
+    }),
+    execute: async (input) => {
+      soloOperadores(ctx, 'hacer piezas');
+      const { hacerEnEstudio, presentacionEnPdf } = await import('../creative/estudio');
+      const { esRed } = await import('../creative/specs');
+      const redPedida = (input.red ?? 'instagram').toLowerCase().replace(/^x$/, 'twitter');
+      const r = await hacerEnEstudio({
+        project,
+        kit: ctx.kit ?? null,
+        tipo: input.tipo,
+        red: (esRed(redPedida) ? redPedida : 'instagram') as never,
+        tema: input.tema,
+        laminas: input.laminas as never,
+        variantes: input.variantes as never,
+        titular: input.titular ?? null,
+        subtitulo: input.subtitulo ?? null,
+        cta: input.cta ?? null,
+        datos: input.datos,
+      });
+      let pdf: string | null = null;
+      if (input.tipo === 'presentacion') {
+        pdf = await presentacionEnPdf(
+          r.piezas.map((p) => p.url!).filter(Boolean),
+          `${project.name} · ${input.tema}`.slice(0, 80),
+        ).catch(() => null);
+      }
+      return {
+        piezas: r.piezas.map((p) => ({ id: p.id, url: p.url, angulo: String((p.metadata as { angulo?: string })?.angulo ?? '') })),
+        pdf,
+        fallos: r.fallos,
+        donde: `/projects/${project.id}/contenido?vista=piezas`,
+      };
+    },
+  });
+
   // ---- Luis, 15-dic: la Suite ----
   const consultarSuite = createTool({
     id: 'consultar-suite',
@@ -1159,6 +1221,7 @@ export function toolsParaProyecto(ctx: AgentContext) {
     leerSitios,
     consultarCerebro,
     verTodo,
+    estudio: estudioTool,
     consultarSuite,
     estiloDeReferencia: estiloDeMarcaFamosa,
     queSePuede,

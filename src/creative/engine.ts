@@ -333,3 +333,30 @@ export async function recomponerTexto(input: {
   const final = await alFormatoDeLaRed(compuesta.buf, input.formato);
   return subirImagen(final.buf, final.ext);
 }
+
+
+/**
+ * Capa 1 suelta: una imagen limpia al tamaño del formato, para el Estudio
+ * (carrusel, historia, anuncio, cartel, ficha, presentación).
+ */
+export async function imagenBaseDe(input: {
+  project: Project;
+  kit: ProjectBrandKit | null;
+  formato: FormatoSpec;
+  brief: string;
+  opcion: OpcionCreativa;
+  guia?: string;
+}): Promise<{ buf: Buffer; prompt: string }> {
+  const p = await construirPrompt({
+    project: input.project,
+    kit: input.kit,
+    formato: input.formato,
+    brief: input.brief,
+    opcion: input.opcion,
+    guiaDeDiseno: input.guia ?? '',
+  });
+  const base = await generarBase(p);
+  const bytes = deDataUrl(base.dataUrl);
+  if (!bytes) throw new Error('El modelo no devolvió una imagen usable.');
+  return { buf: await sharpCover(bytes.buf, input.formato.ancho, input.formato.alto), prompt: p.prompt };
+}

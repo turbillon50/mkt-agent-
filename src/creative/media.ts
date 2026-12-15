@@ -86,7 +86,7 @@ export async function subirImagen(buf: Buffer, ext = 'png'): Promise<string> {
   if (!almacenListo()) throw new SinAlmacen();
   if (conBlob()) {
     const { put } = await import('@vercel/blob');
-    const tipo = ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : ext === 'webp' ? 'image/webp' : ext === 'mp4' ? 'video/mp4' : 'image/png';
+    const tipo = ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : ext === 'webp' ? 'image/webp' : ext === 'mp4' ? 'video/mp4' : ext === 'mp3' ? 'audio/mpeg' : ext === 'pdf' ? 'application/pdf' : 'image/png';
     const r = await put(`piezas/${randomUUID()}.${ext}`, buf, { access: 'public', contentType: tipo });
     return r.url;
   }
