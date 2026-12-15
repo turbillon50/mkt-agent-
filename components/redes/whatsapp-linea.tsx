@@ -12,6 +12,13 @@ interface Linea {
   qr?: string | null;
 }
 
+/** +5215564023127 → 55 6402 3127 (como se lee en México). */
+function telefono(t: string | null): string {
+  if (!t) return '';
+  const d = t.replace(/\D/g, '').replace(/^521?/, '');
+  return d.length === 10 ? `${d.slice(0, 2)} ${d.slice(2, 6)} ${d.slice(6)}` : t;
+}
+
 const ESTADO: Record<string, string> = {
   ready: 'Conectada',
   qr_ready: 'Escanea el código',
@@ -98,7 +105,7 @@ export function WhatsAppLinea({ projectId }: { projectId: string }) {
           <div className="space-y-3">
             <p className="text-sm">
               <span className="font-medium">{linea.nombre ?? 'Tu línea'}</span>
-              {linea.telefono ? ` · ${linea.telefono}` : ''}
+              {linea.telefono ? ` · ${telefono(linea.telefono)}` : ''}
             </p>
             {linea.qr && (
               <div className="space-y-2">
@@ -115,15 +122,16 @@ export function WhatsAppLinea({ projectId }: { projectId: string }) {
           </div>
         ) : (
           <div className="space-y-3">
-            {d.admin && (d.disponibles?.length ?? 0) > 0 && (
+            {d.admin && (d.disponibles?.filter((l) => l.estado === 'ready').length ?? 0) > 0 && (
               <div className="space-y-2">
-                <p className="text-xs font-medium text-[var(--color-muted-foreground)]">Líneas que ya tiene la agencia</p>
-                {d.disponibles!.map((l) => (
+                <p className="text-xs font-medium text-[var(--color-muted-foreground)]">Elige la línea de este proyecto</p>
+                {d.disponibles!.filter((l) => l.estado === 'ready').map((l) => (
                   <div key={l.accountId} className="flex items-center justify-between gap-2 rounded-xl border border-[var(--color-border)] px-3 py-2">
                     <span className="min-w-0 truncate text-sm">
-                      {l.nombre ?? 'Línea'} {l.telefono ? `· ${l.telefono}` : ''} · {ESTADO[l.estado] ?? l.estado}
+                      <span className="font-medium">{l.nombre ?? 'Línea'}</span>
+                      <span className="text-[var(--color-muted-foreground)]"> · {telefono(l.telefono)}</span>
                     </span>
-                    <Button size="sm" disabled={ocupado || l.estado !== 'ready'} onClick={() => mandar({ accion: 'ligar', accountId: l.accountId })}>
+                    <Button size="sm" disabled={ocupado} onClick={() => mandar({ accion: 'ligar', accountId: l.accountId })}>
                       Usar aquí
                     </Button>
                   </div>
