@@ -1,5 +1,7 @@
 'use client';
 
+import { Medio } from '@/components/medio';
+
 import { useCallback, useEffect, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -184,12 +186,10 @@ export function AsistenteEmbebido({
               {m.piezas && m.piezas.length > 0 && (
                 <div className="mt-2 grid grid-cols-3 gap-1.5">
                   {m.piezas.map((p, j) => (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
+                    <Medio
                       key={j}
-                      src={p.url}
+                      url={p.url}
                       alt={p.angulo}
-                      title={p.angulo}
                       className="aspect-[4/5] w-full rounded-md border border-[var(--color-border)] object-cover"
                     />
                   ))}

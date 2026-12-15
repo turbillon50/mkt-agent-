@@ -1,5 +1,7 @@
 'use client';
 
+import { Medio } from '@/components/medio';
+
 import { useCallback, useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -297,7 +299,9 @@ export function GaleriaPiezas({
               className="fixed inset-0 z-[90] flex flex-col items-center justify-center gap-3 bg-[var(--color-foreground)]/80 p-4 backdrop-blur-sm"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={ampliada.url} alt={ampliada.angulo ?? ampliada.brief} className="max-h-[82dvh] max-w-full rounded-xl object-contain shadow-2xl" onClick={(e) => e.stopPropagation()} />
+              <div onClick={(e) => e.stopPropagation()}>
+                <Medio url={ampliada.url} alt={ampliada.angulo ?? ampliada.brief} className="max-h-[82dvh] max-w-full rounded-xl object-contain shadow-2xl" />
+              </div>
               <div className="flex gap-2" onClick={(e) => e.stopPropagation()}>
                 <a href={ampliada.url} download target="_blank" rel="noreferrer" className="btn-vidrio rounded-xl px-4 py-2 text-sm font-medium">Descargar</a>
                 <button type="button" onClick={() => void borrar(ampliada)} className="btn-vidrio rounded-xl px-4 py-2 text-sm font-medium text-[var(--color-destructive)]">Borrar</button>
@@ -518,10 +522,10 @@ export function GaleriaPiezas({
                 {p.url && (
                   <div className="group relative">
                     <button type="button" onClick={() => setAmpliada(p)} className="block w-full" aria-label="Ampliar la pieza">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={p.url}
+                      <Medio
+                        url={p.url}
                         alt={p.angulo ?? p.brief}
+                        controles={false}
                         className="h-40 w-full cursor-zoom-in rounded-lg border border-[var(--color-border)] bg-[var(--color-accent)]/30 object-cover sm:h-44"
                       />
                     </button>

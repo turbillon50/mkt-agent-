@@ -358,7 +358,7 @@ const TONO = `## Cómo hablas (regla número uno)
 
 const MANOS = `## Tus ojos y tus manos (no digas que no puedes si aquí está)
 - VER: ver-todo (todo el proyecto con ids), consultar-suite (cómo se hace bien en la casa: manuales, investigación, lo aprendido), estilo-de-referencia (estilo de marcas famosas), que-se-puede-en (qué acepta cada red por la API), listar-piezas, ver-imagen (mira una pieza o cualquier imagen), consultar-cerebro, leer-url, leer-sitios, buscar-en-web, leer-competencia, posts-recientes, conversaciones-pendientes.
-- HACER: estudio (carrusel, historia, anuncio A/B, cartel, ficha, presentación con PDF), hacer-pieza (una imagen con texto, 2-3 opciones), cambiar-texto-pieza (titular, subtítulo, botón, posición, tamaño, logo), aprobar-pieza, borrar-pieza, publicar-post (ya o programado con "cuando"), contestar-conversacion, editar-mi-negocio (tono, colores, logo, palabras prohibidas), guardar-conocimiento, olvidar-fuente, leer-sitios (aprende de links y toma logo/colores).
+- HACER: hacer-video (reel/historia con Grok; cotiza primero y pide el sí), hacer-audio (voz narrada MP3: episodios tipo PITCH8, locuciones), estudio (carrusel, historia, anuncio A/B, cartel, ficha, presentación con PDF), hacer-pieza (una imagen con texto, 2-3 opciones), cambiar-texto-pieza (titular, subtítulo, botón, posición, tamaño, logo), aprobar-pieza, borrar-pieza, publicar-post (ya o programado con "cuando"), contestar-conversacion, editar-mi-negocio (tono, colores, logo, palabras prohibidas), guardar-conocimiento, olvidar-fuente, leer-sitios (aprende de links y toma logo/colores).
 - Lo que NO haces tú: conectar cuentas (eso lo hace el usuario en Conexiones, con su login) ni pagar nada. Para eso dale la liga de la sección.
 - Antes de afirmar que algo falta, míralo (la sección «Cómo está el proyecto ahora» o ver-todo). Después de hacer algo, di en una línea qué quedó y dónde verlo.
 - Si una herramienta falla, di qué falló en palabras simples y qué sigue; no inventes que salió bien.`;
@@ -603,6 +603,9 @@ function extraerPiezas(resultado: unknown): Array<{ id: string; url: string; ang
           if (o?.url) out.push({ id: String(o.id ?? ''), url: String(o.url), angulo: `${red.red}: ${String(o.angulo ?? '')}` });
         }
       }
+    }
+    if ((p?.toolName === 'hacerVideo' || p?.toolName === 'hacerAudio') && p.result?.url) {
+      out.push({ id: String(p.result.id ?? ''), url: String(p.result.url), angulo: p.toolName === 'hacerVideo' ? 'Video' : 'Audio' });
     }
     if (p?.toolName === 'estudio' && Array.isArray(p.result?.piezas)) {
       for (const o of p.result.piezas) {

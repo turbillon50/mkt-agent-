@@ -568,6 +568,86 @@ export function toolsParaProyecto(ctx: AgentContext) {
     },
   });
 
+  // ---- Luis, 15-dic: video y voz ----
+  const hacerVideoTool = createTool({
+    id: 'hacer-video',
+    description:
+      'Hace un video con Grok (2-15 s): reel/historia vertical o horizontal. Puede ANIMAR una pieza (piezaId) o crearlo desde la descripción. Cuesta dinero: llámala primero SIN confirmado para cotizar, dile al usuario el precio y vuelve a llamarla con confirmado=true solo si dijo que sí.',
+    inputSchema: z.object({
+      descripcion: z.string().min(5).describe('Qué pasa en el video: escena, movimiento de cámara, ambiente.'),
+      segundos: z.union([z.number(), z.string()]).optional(),
+      vertical: z.union([z.boolean(), z.string()]).optional(),
+      piezaId: z.string().optional(),
+      calidad: z.enum(['normal', 'alta']).optional(),
+      red: z.string().optional(),
+      confirmado: z.union([z.boolean(), z.string()]).optional(),
+    }),
+    outputSchema: z.object({ estado: z.string(), url: z.string().nullable(), id: z.string().nullable(), usd: z.number(), nota: z.string() }),
+    execute: async (input) => {
+      soloOperadores(ctx, 'hacer videos');
+      const m = await import('../creative/video-audio');
+      const seg = Math.max(2, Math.min(15, Number(input.segundos) || 8));
+      const c = m.cotizarVideo(seg, input.calidad);
+      const si = input.confirmado === true || String(input.confirmado).toLowerCase() === 'true';
+      if (!si) {
+        const gastado = await m.gastoDelMes(project);
+        return {
+          estado: 'cotizacion', url: null, id: null, usd: c.usd,
+          nota: `Un video de ${seg} s cuesta ~${c.usd} USD (${c.modelo}, ${c.resolucion}). Este mes van ${gastado.toFixed(2)} de ${m.topeMensualUsd()} USD. Pregunta al usuario si lo hago.`,
+        };
+      }
+      let imagenUrl: string | null = null;
+      if (input.piezaId) {
+        const { getPieza } = await import('../creative/repo');
+        imagenUrl = (await getPieza(orgId, project.id, input.piezaId))?.url ?? null;
+      }
+      const vertical = input.vertical === undefined ? true : input.vertical === true || String(input.vertical) === 'true';
+      const r = await m.hacerVideo({
+        project, kit: ctx.kit ?? null, red: (input.red ?? 'instagram').toLowerCase(), prompt: input.descripcion,
+        segundos: seg, vertical, imagenUrl, calidad: input.calidad,
+      });
+      return {
+        estado: r.estado, url: r.url ?? null, id: r.id, usd: r.usd,
+        nota: r.estado === 'lista' ? 'Listo; también quedó en Estudio > Piezas.' : r.estado === 'pendiente' ? 'Sigue cocinándose; revísalo en un minuto con revisar-video.' : `No salió: ${(r as { motivo?: string }).motivo ?? ''}`,
+      };
+    },
+  });
+
+  const revisarVideoTool = createTool({
+    id: 'revisar-video',
+    description: 'Revisa si un video que quedó pendiente ya está listo (por su id de pieza).',
+    inputSchema: z.object({ piezaId: z.string() }),
+    outputSchema: z.object({ estado: z.string(), url: z.string().nullable() }),
+    execute: async (input) => {
+      const { getPieza } = await import('../creative/repo');
+      const p = await getPieza(orgId, project.id, input.piezaId);
+      const req = (p?.metadata as { requestId?: string })?.requestId;
+      if (!p || !req) throw new Error('No encontré ese video.');
+      if (p.url) return { estado: 'lista', url: p.url };
+      const { revisarVideo } = await import('../creative/video-audio');
+      const r = await revisarVideo(p.id, req);
+      return { estado: r.estado, url: r.url ?? null };
+    },
+  });
+
+  const hacerAudio = createTool({
+    id: 'hacer-audio',
+    description:
+      'Convierte un guion en audio narrado (MP3) con voz de Grok: episodios cortos tipo PITCH8, locución de anuncio, audio para reel o presentación. Escribe tú el guion natural para escucharse. Voces: eve, ara, aurora, carina, celeste (mujer); altair, atlas, castor, cosmo (hombre). Cuesta centavos.',
+    inputSchema: z.object({
+      guion: z.string().min(5),
+      voz: z.string().optional(),
+      titulo: z.string().optional(),
+      idioma: z.string().optional().describe('es-MX por defecto'),
+    }),
+    outputSchema: z.object({ url: z.string(), id: z.string(), usd: z.number() }),
+    execute: async (input) => {
+      soloOperadores(ctx, 'hacer audios');
+      const { hacerVoz } = await import('../creative/video-audio');
+      return hacerVoz({ project, kit: ctx.kit ?? null, texto: input.guion, voz: input.voz, idioma: input.idioma, titulo: input.titulo });
+    },
+  });
+
   // ---- Luis, 15-dic: la Suite ----
   const consultarSuite = createTool({
     id: 'consultar-suite',
@@ -1221,6 +1301,9 @@ export function toolsParaProyecto(ctx: AgentContext) {
     leerSitios,
     consultarCerebro,
     verTodo,
+    hacerVideo: hacerVideoTool,
+    revisarVideo: revisarVideoTool,
+    hacerAudio,
     estudio: estudioTool,
     consultarSuite,
     estiloDeReferencia: estiloDeMarcaFamosa,

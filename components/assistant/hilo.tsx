@@ -1,5 +1,7 @@
 'use client';
 
+import { Medio } from '@/components/medio';
+
 import { useEffect, useRef } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -102,11 +104,9 @@ export function Hilo({ mensajes, pensando, trabajando, vacio, projectId }: Props
             <div className="mt-2 grid grid-cols-3 gap-1.5">
               {m.piezas.map((p, j) => (
                 <figure key={p.id || j} className="min-w-0">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={p.url}
+                  <Medio
+                    url={p.url}
                     alt={p.angulo}
-                    title={p.angulo}
                     className="aspect-[4/5] w-full rounded-md border border-[var(--color-border)] object-cover"
                   />
                   <figcaption className="mt-0.5 flex items-center gap-1">
