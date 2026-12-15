@@ -305,6 +305,11 @@ export function toolsParaProyecto(ctx: AgentContext) {
         .string()
         .optional()
         .describe('Para programar: fecha y hora ISO con zona (ej. 2026-12-16T10:00:00-05:00). Sin esto sale ya.'),
+      piezaIds: z.array(z.string()).optional().describe('Varias piezas en orden = carrusel.'),
+      videoUrl: z.string().optional().describe('Liga de un video hecho con hacer-video.'),
+      tipo: z.enum(['feed', 'historia', 'reel']).optional(),
+      primerComentario: z.string().optional(),
+      titulo: z.string().optional().describe('Título para YouTube/TikTok.'),
     }),
     /**
      * `publicado` y `externalUrl` son la REGLA DURA del issue #47.
@@ -343,7 +348,14 @@ export function toolsParaProyecto(ctx: AgentContext) {
         throw new Error(`Esa pieza es de ${pieza.red}; no se puede publicar como ${input.red}.`);
       }
 
-      if (input.red === 'instagram' && !pieza?.url) {
+      // Carrusel: varias piezas en el orden que dijo el usuario.
+      const extras: string[] = [];
+      for (const id of input.piezaIds ?? []) {
+        const p = await getPieza(orgId, project.id, id);
+        if (p?.url) extras.push(p.url);
+      }
+      if (input.videoUrl && /^https:\/\//.test(input.videoUrl)) extras.push(input.videoUrl);
+      if (input.red === 'instagram' && !pieza?.url && !extras.length) {
         throw new Error(
           'Instagram no deja publicar sin imagen. Hazle la pieza primero con hacer-pieza y que el usuario elija una.',
         );
@@ -355,7 +367,11 @@ export function toolsParaProyecto(ctx: AgentContext) {
         platform: toolkit,
         text: input.texto,
         topic: input.tema ?? null,
-        media: pieza?.url ?? null,
+        media: extras.length ? null : (pieza?.url ?? null),
+        medias: extras.length ? extras : null,
+        tipo: input.tipo ?? null,
+        primerComentario: input.primerComentario ?? null,
+        titulo: input.titulo ?? null,
         pieceId: pieza?.id ?? null,
         actor: ctx.quien,
         metadata: { origin: 'project-agent', programadoPara: input.cuando ?? null },
@@ -376,7 +392,7 @@ export function toolsParaProyecto(ctx: AgentContext) {
         externalUrl: out.url,
         url: out.url,
         cuenta: `la cuenta de ${RED_LABEL[input.red as never] ?? input.red} de ${project.name}`,
-        conImagen: Boolean(pieza?.url),
+        conImagen: Boolean(pieza?.url) || extras.length > 0,
       };
     },
   });
@@ -490,7 +506,57 @@ export function toolsParaProyecto(ctx: AgentContext) {
   });
 
 
+  // ---- Luis, 15-dic: la Suite ----
+  const consultarSuite = createTool({
+    id: 'consultar-suite',
+    description:
+      'Busca en la V Business Suite (la memoria de toda la casa: manuales de publicación, investigación de TikTok, reglas de diseño, marcas de Luis, lo que ya se hizo y aprendió en campañas). Úsala para saber CÓMO se hace algo bien en la casa o qué se decidió antes.',
+    inputSchema: z.object({ pregunta: z.string().min(3), cuantos: z.union([z.number(), z.string()]).optional() }),
+    outputSchema: z.object({ hallazgos: z.array(z.any()) }),
+    execute: async (input) => {
+      const { llamarSuite } = await import('../suite/cliente');
+      const r: any = await llamarSuite('conocimiento_buscar', { pregunta: input.pregunta, n: Math.min(Number(input.cuantos) || 6, 12) });
+      return {
+        hallazgos: (r?.piezas ?? []).map((p: any) => ({
+          titulo: p.titulo,
+          verdad: p.verdad,
+          fecha: p.fecha,
+          texto: String(p.contenido ?? '').slice(0, 1200),
+        })),
+      };
+    },
+  });
+
+  const estiloDeMarcaFamosa = createTool({
+    id: 'estilo-de-referencia',
+    description:
+      'Trae el sistema de diseño de una marca famosa (Apple, Nike, Airbnb, Stripe, Ferrari… 80+) para tomar su ESTILO como referencia (tipografía, color, composición). Nunca copiar logo ni nombre.',
+    inputSchema: z.object({ marca: z.string().optional(), buscar: z.string().optional() }),
+    outputSchema: z.object({ referencia: z.any() }),
+    execute: async (input) => {
+      const { llamarSuite } = await import('../suite/cliente');
+      const r = input.marca
+        ? await llamarSuite('diseno', { accion: 'marca', marca: input.marca.toLowerCase() })
+        : await llamarSuite('diseno', { accion: 'marcas', buscar: input.buscar ?? '' });
+      const t = typeof r === 'string' ? r : JSON.stringify(r);
+      return { referencia: t.slice(0, 6000) };
+    },
+  });
+
   // ---- Luis, 15-dic: ojos y manos completos ----
+  const queSePuede = createTool({
+    id: 'que-se-puede-en',
+    description:
+      'Hasta dónde podemos actuar en cada red por la API: si acepta texto solo, foto, carrusel, historia, video, primer comentario, programar, sus límites y lo que NO se puede. Úsala antes de prometer un formato.',
+    inputSchema: z.object({ red: z.string().optional() }),
+    outputSchema: z.object({ capacidades: z.any() }),
+    execute: async (input) => {
+      const { CAPACIDADES } = await import('../creative/capacidades-redes');
+      const r = input.red?.toLowerCase().replace('twitter', 'x');
+      return { capacidades: r && CAPACIDADES[r] ? CAPACIDADES[r] : CAPACIDADES };
+    },
+  });
+
   const verTodo = createTool({
     id: 'ver-todo',
     description:
@@ -1093,6 +1159,9 @@ export function toolsParaProyecto(ctx: AgentContext) {
     leerSitios,
     consultarCerebro,
     verTodo,
+    consultarSuite,
+    estiloDeReferencia: estiloDeMarcaFamosa,
+    queSePuede,
     listarPiezas: listarPiezasTool,
     verImagen,
     editarMiNegocio,

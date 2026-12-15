@@ -161,6 +161,14 @@ export interface PublishInput {
   target?: string | null;
   /** ISO: cuándo debe salir (solo redes por Upload-Post). */
   cuando?: string | null;
+  /** Varias imágenes/videos = carrusel (Upload-Post). */
+  medias?: string[] | null;
+  /** feed (por defecto), historia o reel. */
+  tipo?: 'feed' | 'historia' | 'reel' | null;
+  /** Comentario que se publica justo después. */
+  primerComentario?: string | null;
+  /** Título (YouTube, TikTok). */
+  titulo?: string | null;
 }
 
 export interface PublishResult {

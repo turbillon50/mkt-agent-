@@ -24,6 +24,10 @@ export interface PublishForProjectInput {
   metadata?: Record<string, unknown>;
   /** ISO: publicar después. */
   cuando?: string | null;
+  medias?: string[] | null;
+  tipo?: 'feed' | 'historia' | 'reel' | null;
+  primerComentario?: string | null;
+  titulo?: string | null;
 }
 
 /**
@@ -52,7 +56,7 @@ export async function publishForProject(input: PublishForProjectInput) {
   if (!account) {
     throw new Error(`${project.name} no tiene ${platform} conectado y listo para publicar.`);
   }
-  if (platform === 'instagram' && !input.media) {
+  if (platform === 'instagram' && !input.media && !(input.medias ?? []).length) {
     throw new Error('Instagram no deja publicar sin una pieza visual aprobada.');
   }
 
@@ -104,7 +108,7 @@ export async function publishForProject(input: PublishForProjectInput) {
       .set({ stage: 'provider' })
       .where(eq(publicationAttempts.id, attemptId));
 
-    const out = await publishTo(project, platform, { texto: text, media: input.media ?? null, cuando: input.cuando ?? null });
+    const out = await publishTo(project, platform, { texto: text, media: input.media ?? null, cuando: input.cuando ?? null, medias: input.medias ?? null, tipo: input.tipo ?? null, primerComentario: input.primerComentario ?? null, titulo: input.titulo ?? null });
 
     const [post] = await db
       .insert(posts)

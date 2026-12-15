@@ -150,28 +150,50 @@ export async function publicarPorUploadPost(
   const plataforma = PLATAFORMA[toolkit];
   if (!plataforma) throw new Error(`Por ${toolkit} no se publica con Upload-Post.`);
   const texto = (input.texto || '').trim();
+  const medias = [...(input.medias ?? []), ...(input.media ? [input.media] : [])].filter(
+    (m, i, a) => m && a.indexOf(m) === i,
+  ) as string[];
+  const hayVideo = medias.some((m) => ES_VIDEO.test(m));
   const form = new FormData();
   form.append('user', perfilDe(project.id));
   form.append('platform[]', plataforma);
-  form.append('title', texto.slice(0, 2200));
+  const titulo = (input.titulo || texto.split('\n')[0] || project.name).slice(0, plataforma === 'tiktok' ? 90 : 100);
+  form.append('title', plataforma === 'youtube' || plataforma === 'tiktok' ? titulo : texto.slice(0, 2200));
   form.append('description', texto.slice(0, 5000));
+  if (plataforma === 'tiktok') form.append('tiktok_description', texto.slice(0, 4000));
+  if (plataforma === 'instagram') form.append('instagram_description', texto.slice(0, 2200));
+  if (plataforma === 'threads') form.append('threads_title', texto.slice(0, 500));
   if (input.link && plataforma === 'linkedin') form.append('link_url', input.link);
+  if (input.primerComentario) form.append('first_comment', input.primerComentario.slice(0, 2000));
+  if (input.tipo === 'historia') {
+    if (plataforma === 'instagram') form.append('media_type', 'STORIES');
+    else if (plataforma === 'facebook') form.append('facebook_media_type', 'STORIES');
+    else throw new Error('Las historias solo salen en Instagram y Facebook.');
+  } else if (input.tipo === 'reel' && plataforma === 'facebook') {
+    form.append('facebook_media_type', 'REELS');
+  }
   if (opciones.cuando && opciones.cuando.getTime() > Date.now() + 120_000) {
     form.append('scheduled_date', opciones.cuando.toISOString());
   }
   let ruta = '/upload_text';
-  if (input.media) {
-    if (ES_VIDEO.test(input.media)) {
+  if (medias.length) {
+    if (hayVideo && medias.length === 1) {
       ruta = '/upload';
-      form.append('video', input.media);
+      form.append('video', medias[0]);
+    } else if (hayVideo && !['instagram', 'threads'].includes(plataforma)) {
+      throw new Error('Mezclar fotos y video en un carrusel solo se puede en Instagram y Threads.');
     } else {
       ruta = '/upload_photos';
-      form.append('photos[]', input.media);
+      for (const m of medias.slice(0, plataforma === 'tiktok' ? 35 : 20)) form.append('photos[]', m);
     }
   } else if (['instagram', 'tiktok', 'youtube'].includes(plataforma)) {
-    throw new Error(`${plataforma === 'x' ? 'X' : plataforma[0].toUpperCase() + plataforma.slice(1)} necesita imagen o video.`);
+    throw new Error(`${plataforma[0].toUpperCase() + plataforma.slice(1)} necesita imagen o video.`);
   }
-  const r = await fetch(API + ruta, { method: 'POST', headers: { Authorization: `Apikey ${llave()}` }, body: form });
+  const r = await fetch(API + ruta, {
+    method: 'POST',
+    headers: { Authorization: `Apikey ${llave()}`, 'Idempotency-Key': crypto.randomUUID() },
+    body: form,
+  });
   let data: any = {};
   try {
     data = await r.json();
@@ -184,9 +206,9 @@ export async function publicarPorUploadPost(
   const res = data?.results?.[plataforma] ?? data?.result ?? {};
   return {
     toolkit,
-    id: String(res?.post_id ?? res?.id ?? data?.request_id ?? '') || null,
+    id: String(res?.post_id ?? res?.id ?? data?.request_id ?? data?.job_id ?? '') || null,
     url: res?.url ?? res?.post_url ?? null,
-    mediaPublicada: Boolean(input.media),
-    advertencia: data?.scheduled ? 'Quedó programada.' : null,
+    mediaPublicada: medias.length > 0,
+    advertencia: r.status === 202 || data?.scheduled ? 'Quedó programada.' : data?.request_id ? 'Se está subiendo; la liga aparece en unos minutos.' : null,
   };
 }
