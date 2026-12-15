@@ -56,6 +56,8 @@ export const CANALES_DE_PUBLICACION = [
   'twitter',
   'tiktok',
   'youtube',
+  // Estado de WhatsApp, por la línea del proyecto (wuapi).
+  'whatsapp',
 ] as const;
 
 export async function publishTo(
@@ -65,6 +67,11 @@ export async function publishTo(
 ): Promise<PublishResult> {
   // Si el proyecto conectó esta red por Upload-Post, sale por ahí: cubre
   // TikTok, X y Threads, que Composio nunca tuvo, sin apps propias aprobadas.
+  // WhatsApp sale al Estado de la línea del proyecto (wuapi).
+  if (toolkit === 'whatsapp') {
+    const { publicarEnEstado } = await import('./wuapi');
+    return publicarEnEstado(project, input);
+  }
   const { publicaPorUploadPost, publicarPorUploadPost } = await import('./uploadpost');
   if (await publicaPorUploadPost(project.id, toolkit)) {
     return publicarPorUploadPost(project, toolkit, input);

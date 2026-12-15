@@ -33,7 +33,20 @@ export async function publishForProject(input: PublishForProjectInput) {
   const text = input.text.trim();
   if (!text) throw new Error('El texto está vacío.');
 
-  const account = await activeAccountFor(project, platform).catch(() => null);
+  // La red está lista si entra por cualquiera de las tres puertas: Composio,
+  // Upload-Post (la API de redes) o la línea de WhatsApp (wuapi). Antes solo
+  // se aceptaba Composio y lo conectado por Upload-Post nunca salía.
+  const account =
+    (await activeAccountFor(project, platform).catch(() => null)) ??
+    ((await import('../channels/uploadpost')
+      .then((m) => m.publicaPorUploadPost(project.id, platform))
+      .catch(() => false))
+      ? { via: 'upload-post' }
+      : null) ??
+    (platform === 'whatsapp' &&
+    (await import('../channels/wuapi').then((m) => !!m.cuentaDe(project)).catch(() => false))
+      ? { via: 'wuapi' }
+      : null);
   if (!account) {
     throw new Error(`${project.name} no tiene ${platform} conectado y listo para publicar.`);
   }

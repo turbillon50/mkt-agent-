@@ -45,6 +45,9 @@ const TOOLKIT_DE_RED: Record<string, string> = {
   twitter: 'twitter',
   tiktok: 'tiktok',
   youtube: 'youtube',
+  // Estado de WhatsApp de la línea del proyecto (wuapi). Acepta la pieza de
+  // cualquier red: un vertical de historia o reel queda perfecto ahí.
+  whatsapp: 'whatsapp',
 };
 
 const REDES_PUBLICABLES = z.enum([
@@ -54,6 +57,7 @@ const REDES_PUBLICABLES = z.enum([
   'twitter',
   'tiktok',
   'youtube',
+  'whatsapp',
 ]);
 
 function soloOperadores(ctx: AgentContext, que: string): void {
@@ -229,7 +233,7 @@ export function toolsParaProyecto(ctx: AgentContext) {
       const pack = await generateSocialPack({
         project,
         kit: ctx.kit,
-        redes: input.redes,
+        redes: input.redes.filter((r) => r !== 'whatsapp') as never,
         brief: input.brief,
         angle: input.angulo,
         cta: input.cta,
@@ -327,9 +331,11 @@ export function toolsParaProyecto(ctx: AgentContext) {
       const { getPieza } = await import('../creative/repo');
       const pieza = input.piezaId
         ? await getPieza(orgId, project.id, input.piezaId)
-        : await piezaAprobadaDe(orgId, project.id, input.red as never);
+        : input.red === 'whatsapp'
+          ? null
+          : await piezaAprobadaDe(orgId, project.id, input.red as never);
 
-      if (pieza && pieza.red !== input.red) {
+      if (pieza && pieza.red !== input.red && input.red !== 'whatsapp') {
         throw new Error(`Esa pieza es de ${pieza.red}; no se puede publicar como ${input.red}.`);
       }
 

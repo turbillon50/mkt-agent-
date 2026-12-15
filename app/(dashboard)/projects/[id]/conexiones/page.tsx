@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import { ConnectionsBoard } from '@/components/projects/connections-board';
 import { RedesPublicacion } from '@/components/redes/redes-publicacion';
+import { WhatsAppLinea } from '@/components/redes/whatsapp-linea';
 import { ProjectHeader } from '@/components/projects/project-header';
 import { guardProject } from '@/components/projects/project-guard';
 
@@ -23,6 +24,7 @@ export default async function ConexionesPage({ params }: { params: Promise<{ id:
         description="Tus redes para publicar y los canales por donde te llegan clientes."
       />
       <RedesPublicacion projectId={id} />
+      <WhatsAppLinea projectId={id} />
       {/* `useSearchParams` lee la vuelta de Facebook: Next exige el Suspense. */}
       <Suspense>
         <ConnectionsBoard projectId={id} />

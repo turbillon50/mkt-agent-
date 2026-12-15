@@ -42,3 +42,20 @@ export async function tendenciasParaIA(): Promise<string> {
     })
     .join('\n');
 }
+
+/** La tendencia de UNA red, en dos líneas, para el motor de piezas. */
+export async function tendenciaDeLaRed(red: string): Promise<string> {
+  const alias: Record<string, string> = { twitter: 'x' };
+  const ts = await tendencias();
+  const t = ts.find((x) => x.red === (alias[red] ?? red));
+  if (!t) return '';
+  const d = t.datos || {};
+  return [
+    `Lo que funciona ESTA SEMANA en ${t.red} (México): ${d.resumen ?? ''}`,
+    d.formatos?.length ? `Formatos: ${d.formatos.slice(0, 3).join('; ')}.` : '',
+    d.ganchos?.length ? `Ganchos: ${d.ganchos.slice(0, 2).join('; ')}.` : '',
+    d.evitar?.length ? `Evita: ${d.evitar.slice(0, 2).join('; ')}.` : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+}

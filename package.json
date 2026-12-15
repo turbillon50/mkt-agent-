@@ -51,6 +51,7 @@
     "@radix-ui/react-toast": "^1.2.15",
     "@tailwindcss/typography": "^0.5.19",
     "@vercel/blob": "^2.8.0",
+    "@wuapidev/sdk": "^0.18.0",
     "axios": "^1.7.7",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

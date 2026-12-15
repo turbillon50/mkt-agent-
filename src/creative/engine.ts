@@ -100,7 +100,19 @@ export async function generarPiezas(encargo: Encargo): Promise<ResultadoMotor> {
   const cuantas = Math.min(3, Math.max(2, encargo.opciones ?? 3));
   const loteId = randomUUID();
 
-  const guia = await guiaDeDiseno(formato).catch(() => '');
+  /*
+   * EL APRENDIZAJE entra aquí, junto: la memoria de diseño de la casa, lo que
+   * está funcionando esta semana en ESA red y lo que este cliente ya corrigió.
+   * Así cada pieza sale con lo último que se sabe, no solo con la spec.
+   */
+  const [memoria, tendencia, lecciones] = await Promise.all([
+    guiaDeDiseno(formato).catch(() => ''),
+    import('./tendencias').then((m) => m.tendenciaDeLaRed(encargo.red)).catch(() => ''),
+    import('../autonomia/lecciones')
+      .then(async (m) => m.leccionesComoTexto(await m.leccionesParecidas(encargo.project.id, encargo.brief, 4)))
+      .catch(() => ''),
+  ]);
+  const guia = [memoria, tendencia, lecciones].filter(Boolean).join(' · ').slice(0, 2400);
 
   // ¿Canva puede? Se pregunta UNA vez para el lote, no una por pieza: son tres
   // llamadas idénticas a Composio para obtener la misma respuesta.

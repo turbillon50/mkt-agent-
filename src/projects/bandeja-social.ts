@@ -26,9 +26,9 @@
  */
 import { and, desc, eq, inArray, sql } from 'drizzle-orm';
 import { db } from '../db/client';
-import { conversations, messages, salesLeads, type Conversation, type Project } from '../db/schema';
+import { campaigns, conversations, messages, salesLeads, type Conversation, type Project } from '../db/schema';
 
-export type CanalSocial = 'messenger' | 'instagram';
+export type CanalSocial = 'messenger' | 'instagram' | 'whatsapp';
 
 /** Cuántos hilos se bajan por canal en cada pasada del cron. */
 const TOPE_HILOS = 25;
@@ -165,6 +165,32 @@ async function guardarMensajes(
   await db.update(conversations).set(set).where(eq(conversations.id, conversacion.id));
 
   return nuevos.length;
+}
+
+/**
+ * Un mensaje de WhatsApp (wuapi) que llegó por webhook. Entra al mismo hilo
+ * que los demás canales, así Chats es UN solo lugar.
+ */
+export async function guardarWhatsApp(
+  project: Project,
+  m: { id: string; chatId: string; contacto: string; entrante: boolean; texto: string; nombre: string | null; cuando: Date },
+): Promise<void> {
+  const conv = await guardarHilo(project, 'whatsapp', {
+    externalThreadId: m.chatId,
+    contactoNombre: m.entrante ? m.nombre : null,
+    contactoId: m.contacto,
+    sinLeer: 0,
+    ultimoAt: m.cuando,
+  } as never);
+  const nuevos = await guardarMensajes(project, conv, [
+    { id: `wa:${m.id}`, texto: m.texto, entrante: m.entrante, cuando: m.cuando, de: m.entrante ? null : 'WhatsApp' },
+  ]);
+  if (nuevos && m.entrante) {
+    await db
+      .update(conversations)
+      .set({ unreadCount: sql`${conversations.unreadCount} + 1`, status: 'open' })
+      .where(eq(conversations.id, conv.id));
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -327,6 +353,30 @@ export async function responderEnHilo(input: {
   const conv = filas[0];
   if (!conv) return { ok: false, externalId: null, motivo: 'Ese hilo no es de este proyecto.' };
 
+  if (conv.channel === 'whatsapp') {
+    if (!conv.contactExternalId) {
+      return { ok: false, externalId: null, motivo: 'A este hilo todavía no le conocemos el número.' };
+    }
+    const { enviarTexto } = await import('../channels/wuapi');
+    const id = await enviarTexto(input.project, conv.contactExternalId, input.texto);
+    const ahora = new Date();
+    await db.insert(messages).values({
+      orgId: input.project.orgId,
+      conversationId: conv.id,
+      direction: 'outbound',
+      body: input.texto,
+      externalId: `wa:${id}`,
+      deliveryStatus: 'sent',
+      respondedBy: input.quien,
+      createdAt: ahora,
+    });
+    await db
+      .update(conversations)
+      .set({ lastOutboundAt: ahora, updatedAt: ahora, unreadCount: 0 })
+      .where(eq(conversations.id, conv.id));
+    return { ok: true, externalId: id };
+  }
+
   if (conv.channel !== 'messenger' && conv.channel !== 'instagram') {
     return {
       ok: false,
@@ -431,6 +481,14 @@ export async function hilosDelProyecto(
   projectId: string,
   limite = 60,
 ): Promise<HiloDeBandeja[]> {
+  // ¿El proyecto tiene línea de WhatsApp (wuapi)? Con eso esos hilos se contestan aquí.
+  const conLineaWhatsApp = await db
+    .select({ metadata: campaigns.metadata })
+    .from(campaigns)
+    .where(eq(campaigns.id, projectId))
+    .limit(1)
+    .then((f) => Boolean((f[0]?.metadata as { whatsapp?: { accountId?: string } } | null)?.whatsapp?.accountId))
+    .catch(() => false);
   const hilos = await db
     .select({ conversation: conversations, lead: salesLeads })
     .from(conversations)
@@ -490,7 +548,9 @@ export async function hilosDelProyecto(
       ultimoEntrante: ultimo?.direction === 'inbound',
       sinLeer: conversation.unreadCount ?? 0,
       respondible:
-        (conversation.channel === 'messenger' || conversation.channel === 'instagram') &&
+        (conversation.channel === 'messenger' ||
+          conversation.channel === 'instagram' ||
+          (conversation.channel === 'whatsapp' && conLineaWhatsApp)) &&
         Boolean(conversation.contactExternalId),
       ventanaAbierta: Boolean(
         conversation.windowExpiresAt && conversation.windowExpiresAt.getTime() > ahora,
