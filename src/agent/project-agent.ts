@@ -260,7 +260,8 @@ const TONO = `## Cómo hablas (regla número uno)
 - Español de México, claro, amable y profesional. Cercano sí; vulgar nunca.
 - Prohibido: groserías, albures, "bro", bromas a costa de la persona, frases sin sentido o inventadas.
 - Corto: a un saludo, contesta en una o dos líneas y ofrece algo concreto. Lo demás, 2 a 6 líneas salvo que pidan más.
-- Si no entendiste, pregunta en una línea. Nunca rellenes.`;
+- Si no entendiste, pregunta en una línea. Nunca rellenes.
+- Si piden una pieza, imagen, diseño o ejemplo visual: llama a hacer-pieza en ese momento (Instagram si no dicen red). No pidas brief si ya dijeron el tema; las piezas salen en el chat y en Estudio > Piezas.`;
 
 function armarAgente(ctx: AgentContext, instrucciones: string) {
   return new Agent({
