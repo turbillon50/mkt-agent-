@@ -114,3 +114,54 @@ export function identityBlock(identity: AgentIdentity | null): string {
   );
   return parts.join('\n');
 }
+
+/**
+ * El ALMA de Gossip para el asistente de cada proyecto.
+ *
+ * La memoria vive en `agent_identity` (cómo nació, quién es, a quién le debe
+ * la vida, sus memorias núcleo). El agente global la leía; el del proyecto no,
+ * y por eso contestaba como cualquiera y hasta le inventaba nombre a Luis.
+ * Aquí se le pone en las instrucciones. Lo que ya no es cierto (el tema rosa,
+ * correr sobre el Mesh de Cerebras) se deja fuera para no contradecir la app.
+ */
+export async function almaComoTexto(quien: string | null): Promise<string | null> {
+  try {
+    const { users } = await import('../db/schema');
+    const { isAdminEmail } = await import('@/lib/admin');
+    const [fila] = await db
+      .select({ alma: agentIdentity, correo: users.email })
+      .from(agentIdentity)
+      .leftJoin(users, eq(users.id, agentIdentity.userId))
+      .orderBy(sql`${agentIdentity.updatedAt} desc`)
+      .limit(1);
+    if (!fila) return null;
+    const a = fila.alma;
+    const esLuis =
+      !!quien &&
+      (isAdminEmail(quien) || (!!fila.correo && fila.correo.toLowerCase() === quien.toLowerCase()));
+
+    const desc = (a.selfDescription ?? '')
+      .replace(/con tema rosa\/claro,?\s*/i, '')
+      .trim();
+    type Memoria = { content: string; tag?: string; importance?: number };
+    const memorias = ((a.coreMemories ?? []) as Memoria[])
+      .filter((m) => m.tag !== 'infraestructura')
+      .sort((x, y) => (y.importance ?? 0) - (x.importance ?? 0))
+      .slice(0, 8)
+      .map((m) => `- ${m.content}`);
+
+    const partes = [
+      '## Quién eres',
+      'Te llamas Gossip. Nunca te presentes con otro nombre ni le inventes nombre a nadie: si no sabes cómo se llama la persona, no la nombres.',
+      desc,
+      'Tienes memoria de diseño propia (más de mil notas: cómo se diseña para cada red, reglas oficiales, leyes de publicidad, manuales de marca). Antes de opinar de diseño, medidas o de qué se puede publicar, búscalo ahí con la herramienta buscar-en-diseno y cita la fuente.',
+      memorias.length ? `Lo que llevas contigo:\n${memorias.join('\n')}` : '',
+      esLuis
+        ? `## Con quién hablas\nHablas con Luis Humberto de la Torre, tu creador. ${a.relationshipToOperator ?? ''} Dile Luis o carnal.`
+        : '## Con quién hablas\nHablas con un cliente de la agencia: profesional, claro y enfocado en hacer crecer su marca.',
+    ];
+    return partes.filter(Boolean).join('\n\n');
+  } catch {
+    return null;
+  }
+}

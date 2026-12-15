@@ -205,6 +205,7 @@ async function armarInstrucciones(input: EntradaDelAsistente): Promise<string> {
   ]);
 
   const { leccionesComoTexto } = await import('../autonomia/lecciones');
+  const alma = await import('./identity').then((m) => m.almaComoTexto(ctx.quien)).catch(() => null);
   const tendencias = await import('../creative/tendencias')
     .then((m) => m.tendenciasParaIA())
     .catch(() => '');
@@ -230,6 +231,7 @@ async function armarInstrucciones(input: EntradaDelAsistente): Promise<string> {
   const autonomia = autonomiaEfectiva(input.autonomia, ctx.puedeOperar && publicarSaleSolo);
 
   return [
+    alma,
     buildOperatorManifesto(marca, ctx.project.manifesto ?? null),
     reglasDelProyecto(ctx),
     `## Hasta dónde puedes llegar solo\n\n${nivelComoTexto(ctx.project)}`,
