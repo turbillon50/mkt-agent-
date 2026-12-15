@@ -58,7 +58,7 @@ export function Sidebar({
     // derecho y el globito del menú plegado sale entero fuera del menú. Con
     // overflow recortado, el tirador quedaba de 3 px (imposible de agarrar) y
     // el globito salía cortado a la mitad.
-    <div className="glass relative flex h-full w-full flex-col lg:h-[100dvh]">
+    <div className="glass relative flex h-full w-full flex-col pb-24 lg:h-[100dvh] lg:pb-0">
       {/* ---- cabecera: altura natural, no se mueve ---- */}
       <header className="shrink-0 space-y-3 p-3">
         <Link
