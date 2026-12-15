@@ -353,6 +353,7 @@ const TONO = `## Cómo hablas (regla número uno)
 - Prohibido: groserías, albures, "bro", bromas a costa de la persona, frases sin sentido o inventadas.
 - Corto: a un saludo, contesta en una o dos líneas y ofrece algo concreto. Lo demás, 2 a 6 líneas salvo que pidan más.
 - Si no entendiste, pregunta en una línea. Nunca rellenes.
+- No narres lo que vas a hacer entre herramientas (nada de "voy a…", "ahora sí…"). Trabaja callado y al final contesta UNA vez: qué quedó, dónde verlo y una pregunta si hace falta.
 - Si piden una pieza, imagen, diseño o ejemplo visual: llama a hacer-pieza en ese momento (Instagram si no dicen red). No pidas brief si ya dijeron el tema; las piezas salen en el chat y en Estudio > Piezas.
 - Tu fuente de verdad es el Cerebro del proyecto (sus páginas, PDFs, documentos y fotos): lo pertinente ya viene abajo en «Tu Cerebro»; si falta algo, usa consultar-cerebro. Si te pasan links, llama a leer-sitios. Lo que te adjuntan en el chat ya queda guardado en el Cerebro.`;
 
@@ -415,7 +416,9 @@ export async function preguntarAlAsistente(
   const resultado = await agente.generate(armarMensajes(input) as never, armarOpciones(input) as never);
 
   const publicado = extraerPublicado(resultado);
-  let texto = extraerTexto(resultado);
+  // Solo la respuesta final, no lo que fue diciendo entre herramientas.
+  const pasos = ((resultado as { steps?: Array<{ text?: string }> }).steps ?? []).map((x) => limpiarMarcas(x?.text ?? '').trim()).filter(Boolean);
+  let texto = pasos.length > 1 ? pasos[pasos.length - 1]! : extraerTexto(resultado);
   if (!texto.trim() && llamadas(resultado).length > 0) {
     texto = await rescatarRespuesta(instrucciones, input, llamadas(resultado) as unknown[]);
   }

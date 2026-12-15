@@ -214,16 +214,28 @@ export async function componer(input: {
   const centrado = textos.alineacion === 'centro';
   const factor = textos.tamano === 'grande' ? 1.3 : textos.tamano === 'chico' ? 0.78 : 1;
   if (titular || cta || subtitulo) {
-    const tamTitular = Math.round(W * 0.075 * factor);
-    const tamSub = Math.round(W * 0.036);
-    const tamCta = Math.round(W * 0.038);
-    const renglones = titular ? partirEnRenglones(titular, anchoUtil, tamTitular) : [];
+    // 15-dic: el tamaño sale del lado CORTO (en 16:9 el ancho inflaba el
+    // titular hasta salirse) y se ajusta solo hasta caber: máx 3 renglones y
+    // el bloque en ~55% del alto.
+    const ref = Math.min(W, H);
+    let tamTitular = Math.round(ref * 0.075 * factor);
+    const tamSub = Math.round(ref * 0.036);
+    const tamCta = Math.round(ref * 0.038);
     const renglonesSub = subtitulo ? partirEnRenglones(subtitulo, anchoUtil, tamSub).slice(0, 3) : [];
-    const altoTitular = renglones.length * Math.round(tamTitular * 1.18);
     const altoSub = renglonesSub.length * Math.round(tamSub * 1.4);
     const altoCta = cta ? Math.round(tamCta * 2.6) : 0;
-    const huecos = (altoTitular && (altoSub || altoCta) ? Math.round(tamCta * 0.7) : 0) + (altoSub && altoCta ? Math.round(tamCta * 0.7) : 0);
-    const altoBloque = altoTitular + altoSub + altoCta + huecos;
+    let renglones: string[] = [];
+    let altoTitular = 0;
+    let huecos = 0;
+    let altoBloque = 0;
+    for (let i = 0; i < 12; i++) {
+      renglones = titular ? partirEnRenglones(titular, anchoUtil, tamTitular) : [];
+      altoTitular = renglones.length * Math.round(tamTitular * 1.18);
+      huecos = (altoTitular && (altoSub || altoCta) ? Math.round(tamCta * 0.7) : 0) + (altoSub && altoCta ? Math.round(tamCta * 0.7) : 0);
+      altoBloque = altoTitular + altoSub + altoCta + huecos;
+      if ((renglones.length <= 3 && altoBloque <= H * 0.55) || tamTitular <= ref * 0.042) break;
+      tamTitular = Math.round(tamTitular * 0.9);
+    }
 
     const abajo = Math.max(z.abajo, Math.round(H * 0.08));
     const arriba = Math.max(z.arriba + Math.round(H * 0.04), Math.round(H * 0.07));

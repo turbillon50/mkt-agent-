@@ -28,7 +28,16 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ id: string 
   ]);
 
   return NextResponse.json({
-    piezas: piezas.map((p) => ({
+    // Mismo lote, mismo instante: se ordena por "Lámina 1, 2, 3…" / "Versión A, B…".
+    piezas: [...piezas]
+      .sort((a, b) => {
+        const t = b.createdAt.getTime() - a.createdAt.getTime();
+        if (t !== 0 || a.loteId !== b.loteId) return t;
+        const aa = String((a.metadata as { angulo?: string })?.angulo ?? '');
+        const bb = String((b.metadata as { angulo?: string })?.angulo ?? '');
+        return aa.localeCompare(bb, 'es', { numeric: true });
+      })
+      .map((p) => ({
       id: p.id,
       red: p.red,
       formato: p.formato,

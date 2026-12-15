@@ -120,7 +120,8 @@ export async function hacerEnEstudio(pedido: PedidoEstudio) {
         return armar(
           pedido,
           formato,
-          `${pedido.tema}. Lámina ${i + 1} de ${total}: ${l.escena ?? l.titular}`,
+          // Sin "Lámina n de N" en la escena: Grok lo pintaba dentro de la foto.
+          `${l.escena ?? l.titular}. Contexto: ${pedido.tema}`,
           {
             titular: t(l.titular),
             subtitulo: t(l.subtitulo),
