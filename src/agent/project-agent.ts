@@ -38,7 +38,7 @@ function buildModel() {
   return provider.chat(config.llm.modelAgent);
 }
 
-const MODEL_SETTINGS = { maxOutputTokens: config.llm.minMaxTokens || 800 };
+const MODEL_SETTINGS = { maxOutputTokens: config.llm.minMaxTokens || 800, temperature: 0.35 };
 const memory = getMastraMemory();
 
 export type Turno = { role: 'user' | 'assistant'; content: string };
@@ -231,6 +231,7 @@ async function armarInstrucciones(input: EntradaDelAsistente): Promise<string> {
   const autonomia = autonomiaEfectiva(input.autonomia, ctx.puedeOperar && publicarSaleSolo);
 
   return [
+    TONO,
     alma,
     buildOperatorManifesto(marca, ctx.project.manifesto ?? null),
     reglasDelProyecto(ctx),
@@ -249,6 +250,17 @@ async function armarInstrucciones(input: EntradaDelAsistente): Promise<string> {
     .filter(Boolean)
     .join('\n\n');
 }
+
+/**
+ * El tono manda sobre todo lo demás. Medido el 15-dic-2026: con "cercano y
+ * relajado" en el alma, el modelo contestó un "hola" con jerga y una grosería.
+ * Gossip es producto de agencia: cálido, claro, nunca vulgar.
+ */
+const TONO = `## Cómo hablas (regla número uno)
+- Español de México, claro, amable y profesional. Cercano sí; vulgar nunca.
+- Prohibido: groserías, albures, "bro", bromas a costa de la persona, frases sin sentido o inventadas.
+- Corto: a un saludo, contesta en una o dos líneas y ofrece algo concreto. Lo demás, 2 a 6 líneas salvo que pidan más.
+- Si no entendiste, pregunta en una línea. Nunca rellenes.`;
 
 function armarAgente(ctx: AgentContext, instrucciones: string) {
   return new Agent({

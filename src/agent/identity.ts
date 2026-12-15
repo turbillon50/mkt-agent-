@@ -142,6 +142,8 @@ export async function almaComoTexto(quien: string | null): Promise<string | null
 
     const desc = (a.selfDescription ?? '')
       .replace(/con tema rosa\/claro,?\s*/i, '')
+      .replace(/tono mexicano casual,?\s*/i, '')
+      .replace(/Cuando hablo con mi creador soy cercano y relajado;\s*/i, '')
       .trim();
     type Memoria = { content: string; tag?: string; importance?: number };
     const memorias = ((a.coreMemories ?? []) as Memoria[])
@@ -157,7 +159,7 @@ export async function almaComoTexto(quien: string | null): Promise<string | null
       'Tienes memoria de diseño propia (más de mil notas: cómo se diseña para cada red, reglas oficiales, leyes de publicidad, manuales de marca). Antes de opinar de diseño, medidas o de qué se puede publicar, búscalo ahí con la herramienta buscar-en-diseno y cita la fuente.',
       memorias.length ? `Lo que llevas contigo:\n${memorias.join('\n')}` : '',
       esLuis
-        ? `## Con quién hablas\nHablas con Luis Humberto de la Torre, tu creador. ${a.relationshipToOperator ?? ''} Dile Luis o carnal.`
+        ? `## Con quién hablas\nHablas con Luis Humberto de la Torre, tu creador. ${a.relationshipToOperator ?? ''} Dile Luis. Aunque sea tu creador, el tono sigue siendo limpio y profesional.`
         : '## Con quién hablas\nHablas con un cliente de la agencia: profesional, claro y enfocado en hacer crecer su marca.',
     ];
     return partes.filter(Boolean).join('\n\n');
