@@ -7,6 +7,7 @@ import { MODELO_IMAGEN } from './gemini';
 import { subirImagen } from './media';
 import { guardarLote } from './repo';
 import { elegirFormato, type FormatoSpec, type RedSlug } from './specs';
+import { plantillaPara } from './plantillas';
 
 /**
  * EL ESTUDIO (Luis, 15-dic: "una bestia para todo"). Formatos que el motor de
@@ -38,9 +39,11 @@ export interface PedidoEstudio {
   variantes?: Lamina[];
   /** Ficha / cartel: datos cortos (precio, fecha, lugar, m², recámaras…). */
   datos?: string[];
+  /** Forzar una plantilla de diseño (si no, se elige por tipo y red). */
+  plantilla?: import('./plantillas').Plantilla | null;
 }
 
-const PRESENTACION: FormatoSpec = {
+export const PRESENTACION: FormatoSpec = {
   id: 'presentacion-169',
   label: 'Presentación 16:9',
   red: 'linkedin',
@@ -103,7 +106,7 @@ async function armar(
     modelo: MODELO_IMAGEN,
     prompt: b.prompt,
     nota: null,
-    capas: baseUrl ? { base: baseUrl, titular: textos.titular ?? null, cta: textos.cta ?? null } : null,
+    capas: baseUrl ? { ...textos, base: baseUrl, titular: textos.titular ?? null, cta: textos.cta ?? null } : null,
     calidad,
     _base: b,
   };
@@ -140,6 +143,7 @@ export async function hacerEnEstudio(pedido: PedidoEstudio) {
             alineacion: primera ? 'centro' : 'izquierda',
             logo: primera || ultima,
             etiqueta: total > 1 ? `${i + 1}/${total}` : null,
+            plantilla: pedido.plantilla ?? plantillaPara(pedido.tipo, formato, i, total),
           },
           `${pedido.tipo === 'carrusel' ? 'Lámina' : 'Diapositiva'} ${i + 1} de ${total} · ${l.titular}`.slice(0, 120),
         );
@@ -159,7 +163,7 @@ export async function hacerEnEstudio(pedido: PedidoEstudio) {
       pedido,
       formato,
       pedido.tema,
-      { titular: t(variantes[0]!.titular), subtitulo: t(variantes[0]!.subtitulo), cta: t(variantes[0]!.cta ?? pedido.cta), etiqueta: variantes.length > 1 ? 'A' : null },
+      { titular: t(variantes[0]!.titular), subtitulo: t(variantes[0]!.subtitulo), cta: t(variantes[0]!.cta ?? pedido.cta), etiqueta: variantes.length > 1 ? 'A' : null, plantilla: pedido.plantilla ?? plantillaPara('anuncio', formato), datos: pedido.datos ?? null },
       `Versión A · ${variantes[0]!.titular}`.slice(0, 120),
     );
     piezas.push(primera);
@@ -170,7 +174,7 @@ export async function hacerEnEstudio(pedido: PedidoEstudio) {
             pedido,
             formato,
             pedido.tema,
-            { titular: t(v.titular), subtitulo: t(v.subtitulo), cta: t(v.cta ?? pedido.cta), etiqueta: letras[i + 1] },
+            { titular: t(v.titular), subtitulo: t(v.subtitulo), cta: t(v.cta ?? pedido.cta), etiqueta: letras[i + 1], plantilla: pedido.plantilla ?? plantillaPara('anuncio', formato), datos: pedido.datos ?? null },
             `Versión ${letras[i + 1]} · ${v.titular}`.slice(0, 120),
             primera._base,
           ),
@@ -181,7 +185,8 @@ export async function hacerEnEstudio(pedido: PedidoEstudio) {
     }
   } else {
     // historia, cartel, ficha: una pieza fuerte, con su acomodo.
-    const datos = (pedido.datos ?? []).filter(Boolean).slice(0, 4).join(' · ');
+    const datosLista = (pedido.datos ?? []).filter(Boolean).slice(0, 4);
+    const plantillaUna = pedido.plantilla ?? plantillaPara(pedido.tipo === 'historia' ? null : pedido.tipo, formato);
     const estilo: TextosDePieza =
       pedido.tipo === 'historia'
         ? { posicion: 'centro', tamano: 'grande', alineacion: 'centro' }
@@ -196,8 +201,10 @@ export async function hacerEnEstudio(pedido: PedidoEstudio) {
         {
           ...estilo,
           titular: t(pedido.titular ?? pedido.tema),
-          subtitulo: t([pedido.subtitulo, datos].filter(Boolean).join(' · ') || null),
+          subtitulo: t(pedido.subtitulo),
           cta: t(pedido.cta),
+          datos: datosLista,
+          plantilla: plantillaUna,
         },
         `${pedido.tipo[0]!.toUpperCase()}${pedido.tipo.slice(1)} · ${pedido.titular ?? pedido.tema}`.slice(0, 120),
       ),

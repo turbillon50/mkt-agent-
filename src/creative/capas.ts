@@ -16,6 +16,9 @@ type Estilo = {
   tamano?: 'chico' | 'normal' | 'grande';
   alineacion?: 'izquierda' | 'centro';
   logo?: boolean;
+  etiqueta?: string | null;
+  plantilla?: string | null;
+  datos?: string[] | null;
 };
 type Capas = { base: string; titular: string | null; cta: string | null } & Estilo;
 
@@ -43,7 +46,9 @@ export async function cambiarTextoDePieza(input: {
   if (!meta.capas?.base) {
     throw new Error('Esta pieza se hizo antes de las capas: pídele una nueva y ya se podrá editar el texto.');
   }
-  const formato = formatoPorId(pieza.formato);
+  const formato =
+    formatoPorId(pieza.formato) ??
+    (pieza.formato === 'presentacion-169' ? (await import('./estudio')).PRESENTACION : null);
   if (!formato) throw new Error('No reconozco el formato de esta pieza.');
   const kit = await getBrandKit(input.orgId, input.projectId).catch(() => null);
   const titular = input.titular?.trim() || null;
@@ -55,6 +60,9 @@ export async function cambiarTextoDePieza(input: {
     tamano: meta.capas.tamano,
     alineacion: meta.capas.alineacion,
     logo: meta.capas.logo,
+    etiqueta: meta.capas.etiqueta ?? null,
+    plantilla: meta.capas.plantilla ?? null,
+    datos: meta.capas.datos ?? null,
   };
   const estilo: Estilo = { ...previo, ...Object.fromEntries(Object.entries(input.estilo ?? {}).filter(([, v]) => v !== undefined)) };
   const url = await recomponerTexto({ baseUrl: meta.capas.base, formato, kit, titular, cta, estilo });

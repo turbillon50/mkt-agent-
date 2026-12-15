@@ -527,6 +527,10 @@ export function toolsParaProyecto(ctx: AgentContext) {
       subtitulo: z.string().optional(),
       cta: z.string().optional(),
       datos: z.array(z.string()).optional(),
+      plantilla: z
+        .enum(['editorial', 'portada', 'dividido', 'tarjeta', 'dato', 'cita'])
+        .optional()
+        .describe('Diseño: editorial (foto completa), portada, dividido (foto + panel), tarjeta (ficha flotante), dato (número grande), cita (testimonio). Si no, se elige solo según la red.'),
     }),
     outputSchema: z.object({
       piezas: z.array(z.object({ id: z.string(), url: z.string().nullable(), angulo: z.string() })),
@@ -551,6 +555,7 @@ export function toolsParaProyecto(ctx: AgentContext) {
         subtitulo: input.subtitulo ?? null,
         cta: input.cta ?? null,
         datos: input.datos,
+        plantilla: input.plantilla ?? null,
       });
       let pdf: string | null = null;
       if (input.tipo === 'presentacion') {

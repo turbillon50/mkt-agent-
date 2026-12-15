@@ -46,6 +46,10 @@ export interface TextosDePieza {
   logo?: boolean;
   /** Etiqueta chica arriba a la derecha ("2/5", "NUEVO", "EVENTO"). */
   etiqueta?: string | null;
+  /** Plantilla de diseño (Satori): editorial, portada, dividido, tarjeta, dato, cita. */
+  plantilla?: string | null;
+  /** Datos cortos en chips (precio, m², fecha…). */
+  datos?: string[] | null;
 }
 
 /** Lo que se midió al componer: con esto se califica contra las reglas. */
@@ -180,6 +184,15 @@ export async function componer(input: {
   textos: TextosDePieza;
 }): Promise<ResultadoComposicion> {
   const { formato, kit, textos } = input;
+  // 15-dic: si trae plantilla, la arma Satori (diseño de verdad); si falla, cae al acomodo clásico.
+  if (textos.plantilla) {
+    try {
+      const { componerConPlantilla } = await import('./plantillas');
+      return await componerConPlantilla({ baseBuf: input.baseBuf, formato, kit, textos });
+    } catch (e) {
+      console.error('[plantilla] cae al acomodo clásico:', e instanceof Error ? e.message : e);
+    }
+  }
   const W = formato.ancho;
   const H = formato.alto;
 

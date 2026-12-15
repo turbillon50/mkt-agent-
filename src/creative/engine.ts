@@ -60,7 +60,7 @@ export interface PiezaGenerada {
    * texto y el CTA van encima y se pueden cambiar sin volver a generar la
    * imagen.
    */
-  capas?: { base: string; titular: string | null; cta: string | null } | null;
+  capas?: ({ base: string; titular: string | null; cta: string | null } & Record<string, unknown>) | null;
   /** Calificación contra las reglas de diseño medibles. */
   calidad?: import('./reglas-diseno').Calificacion | null;
 }

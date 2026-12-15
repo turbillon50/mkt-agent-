@@ -71,6 +71,7 @@
     "react-dom": "^19.2.6",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1",
+    "satori": "^0.65.0",
     "sharp": "^0.33.5",
     "tailwind-merge": "^3.6.0",
     "tailwindcss-animate": "^1.0.7",
