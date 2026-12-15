@@ -34,8 +34,18 @@ function secreto(): string | null {
   return v && !v.startsWith('[') ? v : null;
 }
 
+/**
+ * 15-dic-2026: el relay viejo (brain.vforge.site) vivía en el servidor que se
+ * perdió; contesta 404 y las piezas no se podían guardar. Desde hoy el destino
+ * principal es Vercel Blob (BLOB_READ_WRITE_TOKEN, ya configurado); el relay
+ * queda solo de respaldo.
+ */
+function conBlob(): boolean {
+  return Boolean((process.env.BLOB_READ_WRITE_TOKEN ?? '').trim());
+}
+
 export function almacenListo(): boolean {
-  return secreto() !== null;
+  return conBlob() || secreto() !== null;
 }
 
 /**
@@ -74,6 +84,12 @@ export const MEDIA = { dir: DIR, publicBase: PUBLIC_BASE } as const;
  */
 export async function subirImagen(buf: Buffer, ext = 'png'): Promise<string> {
   if (!almacenListo()) throw new SinAlmacen();
+  if (conBlob()) {
+    const { put } = await import('@vercel/blob');
+    const tipo = ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : ext === 'webp' ? 'image/webp' : ext === 'mp4' ? 'video/mp4' : 'image/png';
+    const r = await put(`piezas/${randomUUID()}.${ext}`, buf, { access: 'public', contentType: tipo });
+    return r.url;
+  }
 
   const nombre = `${randomUUID()}.${ext}`;
   const b64 = buf.toString('base64');
