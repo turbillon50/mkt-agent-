@@ -9,6 +9,47 @@ import { LOGO_RED } from './logos-redes';
  * oficial y su propio botón glossy; se conecta UNA por una, en una ventanita
  * que solo muestra esa red, sin salir de Gossip.
  */
+/** El brillo de los botones vive aquí, junto al botón. */
+const ESTILO_BOTON = `
+.btn-red {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  min-height: 3.75rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 1.1rem;
+  color: #ffffff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.22),
+    0 1px 1px rgba(0, 0, 0, 0.2),
+    0 10px 22px -10px rgba(0, 0, 0, 0.55);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease, filter 160ms ease;
+}
+.btn-red::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 1px; right: 1px; top: 1px;
+  height: 50%;
+  border-radius: 1.05rem 1.05rem 40% 40% / 1.05rem 1.05rem 12px 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.05));
+  pointer-events: none;
+}
+.btn-red:hover { filter: brightness(1.07) saturate(1.05); }
+.btn-red:active {
+  transform: translateY(1px) scale(0.96);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 3px 8px rgba(0,0,0,.3), 0 1px 1px rgba(0,0,0,.2);
+}
+.btn-red:disabled { cursor: default; }
+@media (prefers-reduced-motion: reduce) { .btn-red { transition: none; } .btn-red:active { transform: none; } }
+`;
+
 const REDES: { id: string; nombre: string; fondo: string; logo?: React.CSSProperties }[] = [
   {
     id: 'instagram',
@@ -130,6 +171,7 @@ export function RedesPublicacion({ projectId }: { projectId: string }) {
 
   return (
     <Card>
+      <style>{ESTILO_BOTON}</style>
       <CardContent className="space-y-4 p-5">
         <div>
           <h2 className="text-base font-semibold">Tus redes</h2>
