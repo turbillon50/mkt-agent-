@@ -514,7 +514,7 @@ export async function* conversarEnVivo(
   }
 
   const publicado = extraerPublicado(comoResultado);
-  const textoFinal = garantizarVerdad(limpiarMarcas(completo), publicado);
+  const textoFinal = !limpiarMarcas(completo).trim() && process.env.GOSSIP_DEPURAR !== 'no' ? 'DEPURAR:' + JSON.stringify({ crudo: completo.slice(0, 1500), tools: (toolResults as unknown[]).length }) : garantizarVerdad(limpiarMarcas(completo), publicado);
 
   yield {
     tipo: 'fin',
