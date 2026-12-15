@@ -90,7 +90,7 @@ async function generarConGrok(prompt: string, opts: { aspectRatio?: string }): P
     body: JSON.stringify({
       model: process.env.XAI_IMAGE_MODEL || 'grok-imagine-image',
       // El texto lo pone Gossip encima (capa 2): la imagen base va limpia.
-      prompt: `${prompt.slice(0, 3300)}\n\nIMPORTANT: no text, no letters, no words, no logos, no captions anywhere in the image.`,
+      prompt: promptLimpioParaGrok(prompt),
       n: 1,
       aspect_ratio: aspecto,
       response_format: 'b64_json',
@@ -105,4 +105,28 @@ async function generarConGrok(prompt: string, opts: { aspectRatio?: string }): P
   if (!b64) throw new Error('Grok no devolvió ninguna imagen.');
   const mimeType = b64.startsWith('/9j/') ? 'image/jpeg' : 'image/png';
   return { dataUrl: `data:${mimeType};base64,${b64}`, mimeType };
+}
+
+/**
+ * Grok toma al pie de la letra todo lo que huela a "diseño" (guías, tendencias,
+ * nombre de la marca) y pinta un cartel con letras inventadas. Para la capa 1
+ * se le pasa SOLO la escena: qué se ve, la dirección visual y los colores.
+ */
+function promptLimpioParaGrok(prompt: string): string {
+  const lineas = prompt.split('\n');
+  const de = (pref: string) => lineas.find((l) => l.startsWith(pref))?.slice(pref.length).trim() ?? '';
+  const escena = de('Encargo:').replace(/["“”«»]/g, '');
+  const direccion = de('Dirección visual').replace(/^[^:]*:/, '').trim();
+  const colores = lineas.find((l) => /#[0-9a-f]{6}/i.test(l))?.match(/#[0-9a-f]{6}/gi)?.slice(0, 3).join(', ') ?? '';
+  return [
+    'Photorealistic background photograph for a social media post. It is a PHOTO, not a poster, not a flyer, not a graphic design.',
+    escena ? `Subject and scene (do not write these words, just depict the idea): ${escena}` : '',
+    direccion ? `Visual direction: ${direccion}` : '',
+    colores ? `Subtle color accents inspired by ${colores}.` : '',
+    'Leave calm, even negative space where a headline will be added later by another tool.',
+    'ABSOLUTELY NO text, letters, words, numbers, logos, signs, labels, captions or watermarks anywhere in the image. Screens and paper must be blank or blurred.',
+  ]
+    .filter(Boolean)
+    .join('\n')
+    .slice(0, 3500);
 }
