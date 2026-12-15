@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   IconBarChart,
   IconBolt,
@@ -333,8 +333,27 @@ function ProjectPicker({
     );
   }
 
+  const caja = useRef<HTMLDetailsElement>(null);
+  const cerrar = () => {
+    if (caja.current) caja.current.open = false;
+  };
+  // Luis, 15-dic: al elegir un proyecto la lista se quedaba abierta. Se cierra
+  // sola al elegir, al picar afuera y con Escape.
+  useEffect(() => {
+    const fuera = (e: PointerEvent) => {
+      if (caja.current?.open && !caja.current.contains(e.target as Node)) cerrar();
+    };
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && cerrar();
+    document.addEventListener('pointerdown', fuera);
+    document.addEventListener('keydown', esc);
+    return () => {
+      document.removeEventListener('pointerdown', fuera);
+      document.removeEventListener('keydown', esc);
+    };
+  }, []);
+
   return (
-    <details className="group/picker relative">
+    <details ref={caja} className="group/picker relative">
       <summary
         title={active?.name ?? 'Elige un proyecto'}
         className="sidebar-fila flex cursor-pointer list-none items-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-card)] px-2.5 py-2 text-sm hover:bg-[var(--color-accent)]/60"
@@ -356,7 +375,10 @@ function ProjectPicker({
         {projects.map((p) => (
           <button
             key={p.id}
-            onClick={() => onPick(p.id)}
+            onClick={() => {
+              cerrar();
+              onPick(p.id);
+            }}
             className={cn(
               'flex w-full items-center gap-2 px-3 py-2 text-left text-xs',
               p.id === active?.id
@@ -371,7 +393,10 @@ function ProjectPicker({
             dentro de la sección Campañas del proyecto, que es otro nivel. */}
         <Link
           href="/projects/new"
-          onClick={onNavigate}
+          onClick={() => {
+            cerrar();
+            onNavigate?.();
+          }}
           className="mt-1 flex items-center gap-2 border-t border-[var(--color-border)] px-3 py-2 text-xs font-medium text-[var(--color-primary)] hover:bg-[var(--color-accent)]"
         >
           <IconPlus className="h-3.5 w-3.5" />
