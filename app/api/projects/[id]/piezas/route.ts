@@ -42,6 +42,7 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ id: string 
       estado: p.estado,
       angulo: (p.metadata as any)?.angulo ?? null,
       nota: (p.metadata as any)?.nota ?? null,
+      capas: (p.metadata as any)?.capas ?? null,
       copy: (p.metadata as any)?.copy ?? null,
       headline: (p.metadata as any)?.headline ?? null,
       cta: (p.metadata as any)?.cta ?? null,

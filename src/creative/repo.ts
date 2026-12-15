@@ -54,6 +54,7 @@ export async function guardarLote(input: {
           angulo: p.angulo,
           nota: p.nota,
           notaCompositor: resultado.notaCompositor,
+          capas: p.capas ?? null,
           ...(input.metadata ?? {}),
         },
       })),
@@ -87,7 +88,7 @@ export async function guardarUna(input: {
       alto: input.pieza.alto,
       kitUsado: fotoDelKit(input.kit),
       estado: 'propuesta',
-      metadata: { angulo: input.pieza.angulo, nota: input.pieza.nota },
+      metadata: { angulo: input.pieza.angulo, nota: input.pieza.nota, capas: input.pieza.capas ?? null },
     })
     .returning();
   return fila!;

@@ -848,9 +848,35 @@ export function toolsParaProyecto(ctx: AgentContext) {
     },
   });
 
+  // ------------------------------------------------- capa de texto
+  const cambiarTextoPieza = createTool({
+    id: 'cambiar-texto-pieza',
+    description:
+      'Cambia SOLO el texto (titular y botón) de una pieza ya hecha, sin volver a generar la imagen. Úsala cuando digan "cámbiale el texto", "ponle otro titular" o "quítale el texto".',
+    inputSchema: z.object({
+      piezaId: z.string().describe('Id de la pieza.'),
+      titular: z.string().optional().describe('Texto grande nuevo; vacío para quitarlo.'),
+      cta: z.string().optional().describe('Texto del botón; vacío para quitarlo.'),
+    }),
+    outputSchema: z.object({ url: z.string() }),
+    execute: async (input) => {
+      soloOperadores(ctx, 'cambiar el texto de una pieza');
+      const { cambiarTextoDePieza } = await import('../creative/capas');
+      const r = await cambiarTextoDePieza({
+        orgId,
+        projectId: project.id,
+        pieceId: input.piezaId,
+        titular: input.titular ?? null,
+        cta: input.cta ?? null,
+      });
+      return { url: r.url };
+    },
+  });
+
   return {
     generarTextoDePost,
     hacerPieza,
+    cambiarTextoPieza,
     hacerPaqueteSocial,
     fotoDeProducto,
     publicarPost,

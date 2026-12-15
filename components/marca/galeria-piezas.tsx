@@ -46,6 +46,8 @@ export interface PiezaUI {
   /** Lo que pidieron al apretar "Pedir cambios" (corrida 7). */
   comentario?: string | null;
   programadaPara?: string | null;
+  /** Capas: si la pieza las tiene, el texto se cambia sin rehacer la imagen. */
+  capas?: { base: string; titular: string | null; cta: string | null } | null;
 }
 
 const REDES: Array<{ slug: string; label: string }> = [
@@ -503,6 +505,15 @@ export function GaleriaPiezas({
                   )}
                 </div>
                 {p.angulo && <p className="text-xs font-medium">{p.angulo}</p>}
+                {p.capas && (
+                  <EditarTexto
+                    projectId={projectId}
+                    pieza={p}
+                    alCambiar={(url, capas) =>
+                      setPiezas((todas) => todas.map((x) => (x.id === p.id ? { ...x, url, capas } : x)))
+                    }
+                  />
+                )}
                 {p.headline && <p className="line-clamp-1 text-xs font-semibold">{p.headline}</p>}
                 <p className="line-clamp-2 text-[11px] text-[var(--color-muted-foreground)]">
                   {p.copy ?? p.brief}
@@ -643,5 +654,61 @@ function Pestana({
     >
       {children}
     </button>
+  );
+}
+
+/** Capa 2: cambia titular y botón sin volver a generar la imagen. */
+function EditarTexto({
+  projectId,
+  pieza,
+  alCambiar,
+}: {
+  projectId: string;
+  pieza: PiezaUI;
+  alCambiar: (url: string, capas: NonNullable<PiezaUI['capas']>) => void;
+}) {
+  const [abierto, setAbierto] = useState(false);
+  const [titular, setTitular] = useState(pieza.capas?.titular ?? '');
+  const [cta, setCta] = useState(pieza.capas?.cta ?? '');
+  const [ocupado, setOcupado] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  if (!abierto) {
+    return (
+      <button type="button" onClick={() => setAbierto(true)} className="text-[11px] font-medium text-[var(--color-primary)] underline underline-offset-2">
+        Cambiar texto
+      </button>
+    );
+  }
+  async function guardar() {
+    setOcupado(true);
+    setError(null);
+    try {
+      const r = await fetch(`/api/projects/${projectId}/piezas/${pieza.id}/capas`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ titular, cta }),
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error ?? 'No se pudo.');
+      alCambiar(d.url, d.capas);
+      setAbierto(false);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'No se pudo.');
+    } finally {
+      setOcupado(false);
+    }
+  }
+  return (
+    <div className="space-y-1.5 rounded-lg border border-[var(--color-border)] p-2">
+      <input value={titular} onChange={(e) => setTitular(e.target.value)} placeholder="Texto grande (vacío = sin texto)" className="w-full rounded-md border border-[var(--color-border)] bg-transparent px-2 py-1 text-xs" />
+      <input value={cta} onChange={(e) => setCta(e.target.value)} placeholder="Botón (opcional)" className="w-full rounded-md border border-[var(--color-border)] bg-transparent px-2 py-1 text-xs" />
+      <div className="flex gap-1.5">
+        <button type="button" disabled={ocupado} onClick={guardar} className="btn-brand rounded-md px-2.5 py-1 text-[11px] font-medium">
+          {ocupado ? 'Aplicando…' : 'Aplicar'}
+        </button>
+        <button type="button" onClick={() => setAbierto(false)} className="btn-vidrio rounded-md px-2.5 py-1 text-[11px]">Cancelar</button>
+      </div>
+      {error && <p className="text-[11px] text-[var(--color-destructive)]">{error}</p>}
+    </div>
   );
 }

@@ -54,6 +54,13 @@ export interface PiezaGenerada {
   modelo: string;
   prompt: string;
   nota: string | null;
+  /**
+   * Las CAPAS de la pieza (15-dic-2026, Luis: "construir en capas: primero
+   * imagen, luego texto"). `base` es la imagen sola ya al tamaño de la red; el
+   * texto y el CTA van encima y se pueden cambiar sin volver a generar la
+   * imagen.
+   */
+  capas?: { base: string; titular: string | null; cta: string | null } | null;
 }
 
 export interface ResultadoMotor {
@@ -209,6 +216,12 @@ async function unaPieza(input: {
   });
   const final = await alFormatoDeLaRed(compuesta.buf, formato);
   const url = await subirImagen(final.buf, final.ext);
+  // Capa 1 (la imagen sola) se guarda aparte para poder rehacer el texto.
+  const baseSola = await alFormatoDeLaRed(
+    await sharpCover(bytes.buf, formato.ancho, formato.alto),
+    formato,
+  ).catch(() => null);
+  const baseUrl = baseSola ? await subirImagen(baseSola.buf, baseSola.ext).catch(() => null) : null;
 
   const faltas: string[] = [];
   if (encargo.kit?.logoUrl && !compuesta.puso.logo) faltas.push('el logo no se pudo leer');
@@ -223,6 +236,7 @@ async function unaPieza(input: {
     modelo: MODELO_IMAGEN,
     prompt: p.prompt,
     nota: faltas.length ? faltas.join(' y ') : null,
+    capas: baseUrl ? { base: baseUrl, titular: encargo.titular ?? null, cta: encargo.cta ?? null } : null,
   };
 }
 
@@ -289,3 +303,32 @@ export function redOThrow(v: unknown): RedSlug {
 }
 
 export { fotoDelKit };
+
+/** Recorta al centro al tamaño exacto (la capa 1 sin texto). */
+async function sharpCover(buf: Buffer, w: number, h: number): Promise<Buffer> {
+  const sharp = (await import('sharp')).default;
+  return sharp(buf).resize(w, h, { fit: 'cover', position: 'centre' }).png().toBuffer();
+}
+
+/**
+ * Rehace SOLO la capa de texto de una pieza: misma imagen base, nuevo titular
+ * y CTA. No vuelve a pedir la imagen (ni cobra otra).
+ */
+export async function recomponerTexto(input: {
+  baseUrl: string;
+  formato: FormatoSpec;
+  kit: ProjectBrandKit | null;
+  titular: string | null;
+  cta: string | null;
+}): Promise<string> {
+  const base = await bajarImagen(input.baseUrl);
+  if (!base) throw new Error('No encontré la imagen base de esta pieza.');
+  const compuesta = await componer({
+    baseBuf: base,
+    formato: input.formato,
+    kit: input.kit,
+    textos: { titular: input.titular, cta: input.cta },
+  });
+  const final = await alFormatoDeLaRed(compuesta.buf, input.formato);
+  return subirImagen(final.buf, final.ext);
+}
