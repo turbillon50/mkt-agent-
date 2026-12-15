@@ -380,7 +380,8 @@ export async function* conversarEnVivo(
         if (done) break;
         if (typeof value === 'string' && value) {
           completo += value;
-          yield { tipo: 'texto', delta: value };
+          const limpio = limpiarMarcas(value);
+          if (limpio) yield { tipo: 'texto', delta: limpio };
         }
       }
     } catch {
@@ -427,7 +428,7 @@ export async function* conversarEnVivo(
   }
 
   const publicado = extraerPublicado(comoResultado);
-  const textoFinal = garantizarVerdad(completo, publicado);
+  const textoFinal = garantizarVerdad(limpiarMarcas(completo), publicado);
 
   yield {
     tipo: 'fin',
@@ -441,7 +442,18 @@ export async function* conversarEnVivo(
 
 function extraerTexto(resultado: unknown): string {
   const r = resultado as { text?: string; finalText?: string; content?: string };
-  return r.text ?? r.finalText ?? r.content ?? '';
+  return limpiarMarcas(r.text ?? r.finalText ?? r.content ?? '');
+}
+
+/**
+ * Algunos modelos de la Puerta (familia DeepSeek) a veces escupen su marcado
+ * interno de herramientas dentro del texto: `<｜DSML｜function_calls`. Eso no es
+ * para el usuario; se quita antes de mostrarlo y de guardarlo.
+ */
+export function limpiarMarcas(t: string): string {
+  return t
+    .replace(/<\/?｜[^｜<>]{0,20}｜(?:function_calls|function_call|invoke|parameter|tool_calls|tool_call|tool_results|tool_result|tool_sep|end)?>?/g, '')
+    .replace(/<\/?\|[A-Za-z_]{1,20}\|>/g, '');
 }
 
 type LlamadaDeTool = { payload?: { toolName?: string; args?: any; result?: any } };
