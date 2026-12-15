@@ -248,7 +248,7 @@ async function armarInstrucciones(input: EntradaDelAsistente): Promise<string> {
     language: ctx.project.brandLanguage ?? config.brand.language,
   };
 
-  const [estado, lecciones] = await Promise.all([
+  const [estado, lecciones, gustos] = await Promise.all([
     pendientesDelProyecto({
       orgId: ctx.orgId,
       project: ctx.project,
@@ -266,6 +266,9 @@ async function armarInstrucciones(input: EntradaDelAsistente): Promise<string> {
     import('../autonomia/lecciones')
       .then((m) => m.leccionesParecidas(ctx.project.id, input.mensaje, 8))
       .catch(() => []),
+    import('../autonomia/gustos')
+      .then(async (m) => m.gustosComoTexto(await m.gustosDelProyecto(ctx.project.id)))
+      .catch(() => ''),
   ]);
 
   const { leccionesComoTexto } = await import('../autonomia/lecciones');
@@ -335,6 +338,7 @@ async function armarInstrucciones(input: EntradaDelAsistente): Promise<string> {
     input.pantalla ? `## Dónde está mirando el usuario\n\nEstá en la pantalla \`${input.pantalla}\`.` : null,
     estado ? `## Cómo está el proyecto hoy\n\n${guiaComoTexto(estado)}` : null,
     lecciones.length ? `## Lo que ya te corrigieron aquí\n\n${leccionesComoTexto(lecciones)}` : null,
+    gustos ? `## Lo que aprueban y lo que tiran aquí (por plantilla)\n\n${gustos}\nPrefiere lo que aprueban; no propongas por tu cuenta lo que tiran.` : null,
     tendencias ? `## Lo que está funcionando ESTA SEMANA en cada red (México)\n\nÚsalo para el formato, el gancho, los hashtags y el tono de cada pieza; no lo copies literal.\n${tendencias}` : null,
     bloqueDeAdjuntos(input.adjuntos ?? []),
     input.menciones ?? null,

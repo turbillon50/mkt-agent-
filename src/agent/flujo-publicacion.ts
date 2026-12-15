@@ -77,7 +77,7 @@ export async function armarPublicacion(input: {
     outputSchema: entrada.extend({ contexto: z.string(), fuentes: z.array(z.string()) }),
     execute: async ({ inputData }) => {
       const red = inputData.red.toLowerCase().replace('twitter', 'x');
-      const [cerebro, suite, tendencia, cap, casa] = await Promise.all([
+      const [cerebro, suite, tendencia, cap, casa, lecciones, gustos] = await Promise.all([
         import('../creative/cerebro').then((m) => m.consultarCerebro(project, inputData.tema, 5)).catch(() => []),
         import('../suite/cliente')
           .then((m) => m.llamarSuite('conocimiento_buscar', { pregunta: `cómo publicar ${inputData.formato} en ${red}: ${inputData.tema}`, n: 4 }))
@@ -87,6 +87,10 @@ export async function armarPublicacion(input: {
         import('../creative/cerebro')
           .then((m) => m.consultarCasa(`${inputData.formato} para ${red}: gancho, copy y diseño. ${inputData.tema}`, 4))
           .catch(() => []),
+        import('../autonomia/lecciones')
+          .then(async (m) => m.leccionesComoTexto(await m.leccionesParecidas(project.id, `${inputData.formato} ${red} ${inputData.tema}`, 6)))
+          .catch(() => ''),
+        import('../autonomia/gustos').then(async (m) => m.gustosComoTexto(await m.gustosDelProyecto(project.id))).catch(() => ''),
       ]);
       const piezasSuite: any[] = (suite as any)?.piezas ?? [];
       const partes = [
@@ -95,6 +99,8 @@ export async function armarPublicacion(input: {
         piezasSuite.length ? `CÓMO SE HACE EN LA CASA:\n${piezasSuite.map((p) => `- ${p.titulo}: ${String(p.contenido).slice(0, 500)}`).join('\n')}` : '',
         casa.length ? `MÉTODO (biblioteca de la casa):\n${casa.map((c) => `- ${c.titulo ?? ''}: ${c.texto.slice(0, 600)}`).join('\n')}` : '',
         tendencia ? `TENDENCIA DE ${red.toUpperCase()}: ${tendencia}` : '',
+        lecciones ? `LO QUE YA TE CORRIGIERON EN ESTE PROYECTO (obedécelo de entrada):\n${lecciones}` : '',
+        gustos ? `LO QUE APRUEBAN Y LO QUE TIRAN (por acomodo): ${gustos}` : '',
         cap ? `LO QUE ACEPTA ${cap.nombre}: ${cap.limites.join(' ')} No se puede: ${cap.noSePuede.join(' ')}` : '',
       ].filter(Boolean);
       return {

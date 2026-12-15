@@ -29,7 +29,7 @@ export async function cambiarTextoDePieza(input: {
   titular: string | null;
   cta: string | null;
   estilo?: Estilo;
-}): Promise<{ url: string; capas: Capas }> {
+}): Promise<{ url: string; capas: Capas; antes: Capas; formato: string }> {
   const [pieza] = await db
     .select()
     .from(creativePieces)
@@ -71,7 +71,7 @@ export async function cambiarTextoDePieza(input: {
     .update(creativePieces)
     .set({ url, metadata: { ...(pieza.metadata ?? {}), capas }, updatedAt: new Date() } as never)
     .where(eq(creativePieces.id, pieza.id));
-  return { url, capas };
+  return { url, capas, antes: meta.capas, formato: pieza.formato };
 }
 
 /** Borra la pieza (y sus archivos en Blob, si viven ahí). */

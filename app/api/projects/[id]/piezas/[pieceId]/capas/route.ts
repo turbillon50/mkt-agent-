@@ -28,7 +28,28 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string
         logo: typeof body?.logo === 'boolean' ? body.logo : undefined,
       },
     });
-    return NextResponse.json({ ok: true, ...r });
+    // Editar a mano ES una corrección: la próxima vez sale así de entrada.
+    const cambios: string[] = [];
+    const a = r.antes as Record<string, unknown>;
+    const d = r.capas as Record<string, unknown>;
+    const nombres: Record<string, string> = { titular: 'titular', subtitulo: 'subtítulo', cta: 'botón', posicion: 'posición', tamano: 'tamaño', alineacion: 'alineación', logo: 'logo' };
+    for (const k of Object.keys(nombres)) {
+      if ((a[k] ?? null) !== (d[k] ?? null)) cambios.push(`${nombres[k]}: ${JSON.stringify(a[k] ?? null)} → ${JSON.stringify(d[k] ?? null)}`);
+    }
+    if (cambios.length) {
+      const { guardarLeccion } = await import('@/src/autonomia/lecciones');
+      await guardarLeccion({
+        project: gate.ctx.project,
+        kind: 'pieza_editada',
+        queHizo: `${r.formato}${a.plantilla ? ` · plantilla ${a.plantilla}` : ''} · titular "${a.titular ?? ''}"`.slice(0, 500),
+        queCorrigio: cambios.join('; ').slice(0, 800),
+        refType: 'creative_piece',
+        refId: pieceId,
+        actor: gate.ctx.clerkUserId,
+      }).catch(() => undefined);
+    }
+    const { antes: _a, ...resto } = r;
+    return NextResponse.json({ ok: true, ...resto });
   } catch (e) {
     return NextResponse.json({ error: e instanceof Error ? e.message : 'No se pudo.' }, { status: 400 });
   }

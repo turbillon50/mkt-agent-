@@ -152,7 +152,16 @@ export async function PATCH(req: NextRequest, ctx: { params: Promise<{ id: strin
       await guardarLeccion({
         project: gate.ctx.project,
         kind: destino === 'cambios' ? 'cambios_pedidos' : 'pieza_rechazada',
-        queHizo: `${r.pieza.red} · ${r.pieza.brief}`.slice(0, 500),
+        queHizo: [
+          r.pieza.red,
+          r.pieza.formato,
+          (r.pieza.metadata as any)?.capas?.plantilla ? `plantilla ${(r.pieza.metadata as any).capas.plantilla}` : null,
+          (r.pieza.metadata as any)?.capas?.titular ? `titular "${(r.pieza.metadata as any).capas.titular}"` : null,
+          r.pieza.brief,
+        ]
+          .filter(Boolean)
+          .join(' · ')
+          .slice(0, 500),
         queCorrigio:
           (typeof body?.comentario === 'string' && body.comentario.trim()) ||
           'la rechazaron sin decir por qué',

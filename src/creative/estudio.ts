@@ -7,7 +7,7 @@ import { MODELO_IMAGEN } from './gemini';
 import { subirImagen } from './media';
 import { guardarLote } from './repo';
 import { elegirFormato, type FormatoSpec, type RedSlug } from './specs';
-import { plantillaPara } from './plantillas';
+import { PLANTILLAS, plantillaPara as plantillaBase, type Plantilla } from './plantillas';
 
 /**
  * EL ESTUDIO (Luis, 15-dic: "una bestia para todo"). Formatos que el motor de
@@ -114,6 +114,16 @@ async function armar(
 
 export async function hacerEnEstudio(pedido: PedidoEstudio) {
   const formato = formatoPara(pedido.tipo, pedido.red);
+  // Lo que este proyecto ya tiró (2+ veces, ninguna aprobada) no se propone solo.
+  // Si la persona la pide por nombre (pedido.plantilla), se respeta.
+  const vetadas = await import('../autonomia/gustos')
+    .then(async (m) => m.plantillasVetadas(await m.gustosDelProyecto(pedido.project.id)))
+    .catch(() => new Set<string>());
+  const plantillaPara = (...a: Parameters<typeof plantillaBase>): Plantilla => {
+    const elegida = plantillaBase(...a);
+    if (!vetadas.has(elegida)) return elegida;
+    return (PLANTILLAS as readonly Plantilla[]).find((x) => !vetadas.has(x) && x !== 'dato' && x !== 'cita') ?? elegida;
+  };
   const loteId = randomUUID();
   const piezas: PiezaGenerada[] = [];
   const fallos: Array<{ angulo: string; motivo: string }> = [];
