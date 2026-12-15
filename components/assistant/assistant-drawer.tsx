@@ -233,7 +233,7 @@ export function AssistantDrawer() {
    *
    * El atajo Ctrl+K sigue funcionando en todas partes, también aquí.
    */
-  const enElInicio = Boolean(projectId) && pathname === `/projects/${projectId}`;
+  const enElInicio = /^\/projects\/(?!new\/?$)[^/]+\/?$/.test(pathname ?? '');
 
   return (
     <>
