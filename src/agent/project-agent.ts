@@ -17,7 +17,8 @@ import { createOpenAI } from '@ai-sdk/openai';
 import { config } from '../config';
 import { buildOperatorManifesto } from './manifesto';
 import { getMastraMemory, memoryIdsFor } from './memory';
-import { askGeminiVision } from '../../lib/gemini-vision';
+import { askGeminiVision as askGeminiVisionOriginal } from '../../lib/gemini-vision';
+import { grokVeListo, verConGrok } from '../../lib/grok-vision';
 import { fichaDelProyecto, type AgentContext } from './project-context';
 import { toolsParaProyecto } from './project-tools';
 import { guiaComoTexto, pendientesDelProyecto } from '../assistant/guia';
@@ -28,6 +29,69 @@ import { garantizarVerdad, SIN_ENLACE } from './verdad';
 
 export type { Autonomia };
 export { garantizarVerdad, SIN_ENLACE };
+
+/** Fotos en el chat: las mira Grok (Gemini murió el 15-dic); Gemini queda de respaldo. */
+async function askGeminiVision(
+  instrucciones: string,
+  historia: Array<{ role: 'user' | 'assistant'; content: string }>,
+  mensaje: string,
+  imagenDataUrl: string,
+): Promise<string> {
+  if (grokVeListo()) {
+    const previo = historia
+      .slice(-6)
+      .map((m) => `${m.role === 'user' ? 'Usuario' : 'Tú'}: ${m.content}`)
+      .join('\n');
+    return limpiarMarcas(
+      await verConGrok({
+        imagenes: [{ dataUrl: imagenDataUrl }],
+        instruccion: `${instrucciones}\n\n${previo ? `Conversación reciente:\n${previo}\n\n` : ''}El usuario te manda esta imagen y dice: ${mensaje || '(sin texto)'}`,
+      }),
+    );
+  }
+  return askGeminiVisionOriginal(instrucciones, historia, mensaje, imagenDataUrl);
+}
+
+/**
+ * Cuando el modelo usó herramientas pero su texto final salió vacío (DeepSeek a
+ * veces escribe la llamada como texto y se limpia), se le pide la respuesta
+ * otra vez SIN herramientas, con lo que ellas regresaron.
+ */
+async function rescatarRespuesta(
+  instrucciones: string,
+  input: EntradaDelAsistente,
+  toolResults: unknown[],
+): Promise<string> {
+  try {
+    const resultados = JSON.stringify(
+      (toolResults as Array<{ payload?: { toolName?: string; result?: unknown } }>).map((t) => ({
+        herramienta: t?.payload?.toolName,
+        resultado: t?.payload?.result,
+      })),
+    ).slice(0, 9000);
+    const r = await fetch(`${config.llm.baseUrl.replace(/\/$/, '')}/chat/completions`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${config.llm.apiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: config.llm.modelAgent,
+        temperature: 0.3,
+        max_tokens: 900,
+        messages: [
+          { role: 'system', content: instrucciones },
+          ...input.historia.slice(-6).map((m) => ({ role: m.role, content: m.content })),
+          {
+            role: 'user',
+            content: `${input.mensaje}\n\n[Ya consultaste tus herramientas y esto regresaron: ${resultados}]\nContesta ya al usuario con eso, en texto normal y sin llamar herramientas.`,
+          },
+        ],
+      }),
+    });
+    const d: any = await r.json().catch(() => ({}));
+    return limpiarMarcas(String(d?.choices?.[0]?.message?.content ?? '')).trim();
+  } catch {
+    return '';
+  }
+}
 
 function buildModel() {
   if (!config.llm.apiKey) throw new Error('MESH_API_KEY no está puesta.');
@@ -435,9 +499,17 @@ export async function* conversarEnVivo(
     if (completo) yield { tipo: 'texto', delta: completo };
   }
 
+  if (!limpiarMarcas(completo).trim() && toolResults.length > 0) {
+    const rescate = await rescatarRespuesta(instrucciones, input, toolResults as unknown[]);
+    if (rescate) {
+      completo = rescate;
+      yield { tipo: 'texto', delta: rescate };
+    }
+  }
+
   const comoResultado = { text: completo, toolResults };
 
-  if (!completo.trim()) {
+  if (!limpiarMarcas(completo).trim()) {
     yield { tipo: 'error', mensaje: 'El modelo no devolvió nada. Vuelve a intentarlo.' };
   }
 
