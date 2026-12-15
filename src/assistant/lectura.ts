@@ -93,8 +93,8 @@ export async function leerAdjunto(archivo: ArchivoALeer): Promise<Lectura> {
         return await leerPdf(bytes, archivo);
       case 'gemini-imagen':
       case 'gemini-medio':
-        // Sin Gemini, las fotos las mira Grok.
-        if (!geminiListo() && tipo.familia === 'imagen' && grokVeListo()) {
+        // Las fotos las mira Grok (la llave de Gemini murió el 15-dic).
+        if (tipo.familia === 'imagen' && grokVeListo()) {
           return recortar(
             await verConGrok({
               imagenes: [{ bytes, mime: mimeReal(archivo.mime, archivo.nombre) }],
@@ -102,7 +102,7 @@ export async function leerAdjunto(archivo: ArchivoALeer): Promise<Lectura> {
             }),
           );
         }
-        if (!geminiListo()) {
+        if (!geminiListo() || process.env.GEMINI_MEDIA !== 'si') {
           if (tipo.familia === 'video' || tipo.familia === 'audio') {
             return {
               estado: 'sin-lector',
@@ -224,8 +224,8 @@ async function leerPdf(bytes: Buffer, archivo: ArchivoALeer): Promise<Lectura> {
     };
   }
 
-  // PDF escaneado y sin Gemini: se pintan las primeras páginas y las mira Grok.
-  if (!geminiListo() && grokVeListo()) {
+  // PDF escaneado: se pintan las primeras páginas y las mira Grok.
+  if (grokVeListo()) {
     try {
       const { PDFParse } = await import('pdf-parse');
       const parser = new PDFParse({ data: new Uint8Array(bytes) });
