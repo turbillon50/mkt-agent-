@@ -47,7 +47,7 @@ export function topeMensualUsd(): number {
   return Number(process.env.GOSSIP_TOPE_MEDIA_USD || 15);
 }
 
-async function guardarMedia(input: {
+export async function guardarMedia(input: {
   project: Project;
   kit: ProjectBrandKit | null;
   red: string;

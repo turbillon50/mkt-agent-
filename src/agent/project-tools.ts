@@ -680,6 +680,49 @@ export function toolsParaProyecto(ctx: AgentContext) {
     },
   });
 
+  const hacerReel = createTool({
+    id: 'hacer-reel',
+    description:
+      'Reel vertical 9:16 con TEXTO ANIMADO (titular que entra palabra por palabra, subtítulo, lista que aparece renglón por renglón y botón al final), con el logo y el color de la marca. Lo renderiza el taller de la casa: NO cuesta (solo la foto base si no hay una). Úsalo para reels/historias en movimiento con mensaje; hacer-video es para video real generado. Puedes usar como fondo una pieza ya hecha (su url) y como audio un MP3 de hacer-audio. Titular máx 8 palabras.',
+    inputSchema: z.object({
+      tema: z.string().min(3),
+      titular: z.string().min(2),
+      subtitulo: z.string().optional(),
+      lista: z.array(z.string()).max(5).optional().describe('2 a 5 puntos cortos (precio, m², beneficio)'),
+      cta: z.string().optional(),
+      etiqueta: z.string().optional().describe('ej. PREVENTA, NUEVO'),
+      estilo: z.enum(['impacto', 'editorial', 'lista']).optional(),
+      segundos: z.union([z.number(), z.string()]).optional(),
+      red: z.string().optional(),
+      fondoUrl: z.string().optional().describe('url de una foto o video ya hecho'),
+      esVideo: z.boolean().optional(),
+      audioUrl: z.string().optional().describe('url del MP3 de hacer-audio'),
+      escena: z.string().optional().describe('qué se ve, si hay que generar la foto'),
+    }),
+    outputSchema: z.object({ id: z.string(), url: z.string(), segundos: z.number() }),
+    execute: async (input) => {
+      soloOperadores(ctx, 'hacer reels');
+      const { hacerReel: hacer } = await import('../creative/reels');
+      return hacer({
+        project,
+        kit: ctx.kit ?? null,
+        red: input.red ?? 'instagram',
+        tema: input.tema,
+        titular: input.titular,
+        subtitulo: input.subtitulo ?? null,
+        lista: input.lista ?? null,
+        cta: input.cta ?? null,
+        etiqueta: input.etiqueta ?? null,
+        estilo: input.estilo,
+        segundos: input.segundos ? Number(input.segundos) : undefined,
+        fondoUrl: input.fondoUrl ?? null,
+        esVideo: input.esVideo,
+        audioUrl: input.audioUrl ?? null,
+        escena: input.escena ?? null,
+      });
+    },
+  });
+
   // ---- Luis, 15-dic: la Suite ----
   const consultarSuite = createTool({
     id: 'consultar-suite',
@@ -1346,6 +1389,7 @@ export function toolsParaProyecto(ctx: AgentContext) {
     hacerVideo: hacerVideoTool,
     revisarVideo: revisarVideoTool,
     hacerAudio,
+    hacerReel,
     estudio: estudioTool,
     consultarSuite,
     estiloDeReferencia: estiloDeMarcaFamosa,
