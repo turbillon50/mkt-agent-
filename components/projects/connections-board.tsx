@@ -96,6 +96,14 @@ async function copiarTexto(texto: string): Promise<boolean> {
   }
 }
 
+/**
+ * Las redes sociales y WhatsApp ya se conectan arriba ("Tus redes" con
+ * Upload-Post y la tarjeta de WhatsApp con wuapi). Aquí abajo solo queda lo
+ * que sí se usa de Composio: anuncios, sitio y fuentes. Lo ya conectado por
+ * Composio sigue publicando igual; solo deja de verse doble.
+ */
+const POR_API_NUEVA = new Set(['facebook', 'instagram', 'tiktok', 'twitter', 'youtube', 'linkedin', 'whatsapp']);
+
 export function ConnectionsBoard({
   projectId,
   compact = false,
@@ -132,7 +140,7 @@ export function ConnectionsBoard({
       const res = await fetch(`/api/projects/${projectId}/connections`, { cache: 'no-store' });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? 'No se pudieron cargar las conexiones.');
-      setCards(data.cards ?? []);
+      setCards((data.cards ?? []).filter((c: Card) => !POR_API_NUEVA.has(String(c.id))));
       setEventos(data.eventos ?? []);
       setPuedeConectar(Boolean(data.puedeConectar));
     } catch (e) {
@@ -160,7 +168,7 @@ export function ConnectionsBoard({
   }, [search, push]);
 
   const aplicar = (data: { cards?: Card[] }) => {
-    if (data.cards) setCards(data.cards);
+    if (data.cards) setCards(data.cards.filter((c) => !POR_API_NUEVA.has(String(c.id))));
     void cargar();
     router.refresh();
   };
