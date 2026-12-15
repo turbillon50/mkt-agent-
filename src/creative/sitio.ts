@@ -94,7 +94,8 @@ export async function leerSitio(url: string): Promise<LecturaDeSitio> {
   const colores = [...(theme && /^#[0-9a-f]{6}$/i.test(theme) ? [theme.toUpperCase()] : []), ...coloresDe(html)]
     .filter((c, i, a) => a.indexOf(c) === i)
     .slice(0, 4);
-  return { url: base, titulo, descripcion, logo, imagenes, colores, texto: textoPlano(html).slice(0, 12000) };
+  const dec = (t: string | null) => t?.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'") ?? null;
+  return { url: base, titulo: dec(titulo), descripcion: dec(descripcion), logo, imagenes, colores, texto: textoPlano(html).slice(0, 12000) };
 }
 
 /** Lee uno o varios dominios y lo deja cargado en el proyecto. */
