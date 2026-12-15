@@ -76,7 +76,7 @@ export class MotorApagado extends Error {
 
 export function motorListo(): { ok: boolean; falta: string[] } {
   const falta: string[] = [];
-  if (!process.env.GEMINI_API_KEY) falta.push('GEMINI_API_KEY');
+  if (!process.env.GEMINI_API_KEY && !process.env.XAI_API_KEY) falta.push('XAI_API_KEY');
   if (!almacenListo()) falta.push('RELAY_SECRET');
   return { ok: falta.length === 0, falta };
 }

@@ -31,6 +31,9 @@ export async function generateImage(
   prompt: string,
   opts: { aspectRatio?: string } = {},
 ): Promise<GeneratedImage> {
+  // 15-dic-2026: la llave de Gemini quedó muerta (cuenta de servicio borrada).
+  // Si hay llave de xAI, las imágenes salen con Grok Imagine (0.02 USD c/u).
+  if (process.env.XAI_API_KEY) return generarConGrok(prompt, opts);
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error('GEMINI_API_KEY no está configurada.');
@@ -71,4 +74,34 @@ export async function generateImage(
   const mimeType = imagePart.inlineData.mimeType || 'image/png';
   const base64 = imagePart.inlineData.data as string;
   return { dataUrl: `data:${mimeType};base64,${base64}`, mimeType };
+}
+
+/** Grok Imagine (xAI). Acepta los mismos aspectos que pide la spec de cada red. */
+async function generarConGrok(prompt: string, opts: { aspectRatio?: string }): Promise<GeneratedImage> {
+  // Grok no tiene 4:5 ni 5:4: se pide el más cercano (3:4 / 4:3) y el motor
+  // recorta después al píxel exacto de la red, como ya hacía con Gemini.
+  const cercano: Record<string, string> = { '4:5': '3:4', '5:4': '4:3', '1.91:1': '2:1' };
+  const validos = new Set(['1:1', '3:4', '4:3', '9:16', '16:9', '2:3', '3:2', '2:1', '1:2', '21:9']);
+  const pedido = opts.aspectRatio ? cercano[opts.aspectRatio] ?? opts.aspectRatio : '1:1';
+  const aspecto = validos.has(pedido) ? pedido : 'auto';
+  const res = await fetch('https://api.x.ai/v1/images/generations', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.XAI_API_KEY}` },
+    body: JSON.stringify({
+      model: process.env.XAI_IMAGE_MODEL || 'grok-imagine-image',
+      prompt: prompt.slice(0, 3500),
+      n: 1,
+      aspect_ratio: aspecto,
+      response_format: 'b64_json',
+    }),
+  });
+  if (!res.ok) {
+    const t = await res.text().catch(() => '');
+    throw new Error(`Grok image error ${res.status}: ${t.slice(0, 300)}`);
+  }
+  const d = await res.json();
+  const b64 = d?.data?.[0]?.b64_json as string | undefined;
+  if (!b64) throw new Error('Grok no devolvió ninguna imagen.');
+  const mimeType = b64.startsWith('/9j/') ? 'image/jpeg' : 'image/png';
+  return { dataUrl: `data:${mimeType};base64,${b64}`, mimeType };
 }
