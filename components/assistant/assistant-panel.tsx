@@ -98,6 +98,7 @@ export function AssistantPanel({ inicialAutonomia }: { inicialAutonomia?: 'propo
   const [guia, setGuia] = useState<Guia | null>(null);
   const [historial, setHistorial] = useState(false);
   const [busqueda, setBusqueda] = useState('');
+  const [verAvisos, setVerAvisos] = useState(false);
   const [autonomia, setAutonomia] = useState<'propone' | 'publica'>(inicialAutonomia ?? 'propone');
 
   const pantalla = nombreDePantalla(pathname);
@@ -271,33 +272,6 @@ export function AssistantPanel({ inicialAutonomia }: { inicialAutonomia?: 'propo
           </div>
         </div>
 
-        {/* Los chips de contexto. El de la PANTALLA es el que faltaba: Gossip
-            sabe dónde estás parado y por eso "dale seguimiento a este" ya no
-            obliga a explicarle a qué. */}
-        <div className="mt-2 flex flex-wrap items-center gap-1 text-[11px]">
-          {pantalla && (
-            <Badge variant="outline" className="gap-1">
-              Estás en {pantalla}
-            </Badge>
-          )}
-          {guia && (
-            <>
-              <Badge variant="outline" className="gap-1">
-                <IconPlug className="h-3 w-3" />
-                {guia.conectados.length} conectados
-              </Badge>
-              {guia.leadsSinContactar > 0 && (
-                <Badge variant="outline" className="gap-1">
-                  <IconTarget className="h-3 w-3" />
-                  {guia.leadsSinContactar} sin contactar
-                </Badge>
-              )}
-              {pendientes > 0 && (
-                <Badge variant="outline">{pendientes} por atender</Badge>
-              )}
-            </>
-          )}
-        </div>
       </header>
 
       {!projectId ? (
@@ -361,48 +335,47 @@ export function AssistantPanel({ inicialAutonomia }: { inicialAutonomia?: 'propo
       ) : (
         <>
           {guia && guia.sugerencias.length > 0 && (
-            <div
-              /*
-                El alto va en PORCENTAJE del panel, no en píxeles. Con `max-h-44`
-                (176 px) y el panel angosto, la segunda sugerencia quedaba
-                cortada a media altura de su botón: se ve como un error de
-                pintura, no como "hay más abajo". Se vio en la captura de 1280.
-              */
-              className="max-h-[38%] shrink-0 space-y-1.5 overflow-y-auto border-b border-[var(--color-border)] p-2.5"
-            >
-              {guia.sugerencias.slice(0, 3).map((s) => (
-                <div
-                  key={s.id}
-                  className={cn(
-                    'rounded-r-lg border-l-2 bg-[var(--color-accent)]/40 py-1.5 pl-2.5 pr-2',
-                    URGENCIA_COLOR[s.urgencia],
-                  )}
-                >
-                  <p className="text-xs leading-snug">{s.texto}</p>
-                  <div className="mt-1">
-                    {s.accion.href ? (
-                      <Button asChild size="sm" variant="outline" className="h-6 text-[11px]">
-                        <Link href={s.accion.href}>{s.accion.etiqueta}</Link>
-                      </Button>
-                    ) : (
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        className="h-6 text-[11px]"
-                        disabled={asistente.pensando}
-                        onClick={() =>
-                          void asistente.enviar(s.accion.prompt ?? s.accion.etiqueta, {
-                            autonomia,
-                            pantalla: pathname,
-                          })
-                        }
-                      >
-                        {s.accion.etiqueta}
-                      </Button>
-                    )}
-                  </div>
-                </div>
-              ))}
+            <div className="shrink-0 border-b border-[var(--color-border)] px-3 py-2">
+              <button
+                type="button"
+                onClick={() => setVerAvisos((v) => !v)}
+                aria-expanded={verAvisos}
+                className="flex w-full items-center justify-between text-left text-xs text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)]"
+              >
+                <span>
+                  {guia.sugerencias.length === 1 ? '1 aviso' : `${Math.min(guia.sugerencias.length, 3)} avisos`}
+                </span>
+                <span aria-hidden>{verAvisos ? 'Ocultar' : 'Ver'}</span>
+              </button>
+              {verAvisos && (
+                <ul className="mt-2 space-y-1.5">
+                  {guia.sugerencias.slice(0, 3).map((s) => (
+                    <li key={s.id} className="flex items-start gap-2 text-xs leading-snug">
+                      <span className="min-w-0 flex-1">{s.texto}</span>
+                      {s.accion.href ? (
+                        <Link href={s.accion.href} className="shrink-0 font-medium underline underline-offset-2">
+                          {s.accion.etiqueta}
+                        </Link>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled={asistente.pensando}
+                          onClick={() => {
+                            setVerAvisos(false);
+                            void asistente.enviar(s.accion.prompt ?? s.accion.etiqueta, {
+                              autonomia,
+                              pantalla: pathname,
+                            });
+                          }}
+                          className="shrink-0 font-medium underline underline-offset-2 disabled:opacity-50"
+                        >
+                          {s.accion.etiqueta}
+                        </button>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           )}
 

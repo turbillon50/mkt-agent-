@@ -73,6 +73,7 @@ export function AssistantDrawer() {
   const [mensajes, setMensajes] = useState<Mensaje[]>([]);
   const [texto, setTexto] = useState('');
   const [pensando, setPensando] = useState(false);
+  const [verAvisos, setVerAvisos] = useState(false);
   const finRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
@@ -313,53 +314,50 @@ export function AssistantDrawer() {
           </div>
         ) : (
           <>
-            {/* ---- la guía activa ---- */}
-            {guia && (
-              <div className="shrink-0 space-y-2 border-b border-[var(--color-border)] p-3">
-                <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                  <Badge variant="outline" className="gap-1">
-                    <IconPlug className="h-3 w-3" />
-                    {guia.conectados.length} conectados
-                  </Badge>
-                  {guia.leadsSinContactar > 0 && (
-                    <Badge variant="outline" className="gap-1">
-                      <IconTarget className="h-3 w-3" />
-                      {guia.leadsSinContactar} sin contactar
-                    </Badge>
-                  )}
-                  <Badge variant="outline">{guia.kitCompleto ? 'Marca cargada' : 'Sin marca'}</Badge>
-                </div>
-
-                {guia.sugerencias.slice(0, 3).map((s) => (
-                  <div
-                    key={s.id}
-                    className={cn(
-                      'rounded-r-lg border-l-2 bg-[var(--color-accent)]/40 py-2 pl-2.5 pr-2',
-                      URGENCIA_COLOR[s.urgencia],
-                    )}
-                  >
-                    <p className="text-xs leading-snug">{s.texto}</p>
-                    <div className="mt-1.5">
-                      {s.accion.href ? (
-                        <Button asChild size="sm" variant="outline" className="h-7 text-[11px]">
-                          <Link href={s.accion.href} onClick={() => setAbierto(false)}>
+            {/* ---- avisos: una sola línea plegable; el chat manda ---- */}
+            {guia && guia.sugerencias.length > 0 && (
+              <div className="shrink-0 border-b border-[var(--color-border)] px-3 py-2">
+                <button
+                  type="button"
+                  onClick={() => setVerAvisos((v) => !v)}
+                  aria-expanded={verAvisos}
+                  className="flex w-full items-center justify-between text-left text-xs text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)]"
+                >
+                  <span>
+                    {guia.sugerencias.length === 1 ? '1 aviso' : `${Math.min(guia.sugerencias.length, 3)} avisos`}
+                  </span>
+                  <span aria-hidden>{verAvisos ? 'Ocultar' : 'Ver'}</span>
+                </button>
+                {verAvisos && (
+                  <ul className="mt-2 space-y-1.5">
+                    {guia.sugerencias.slice(0, 3).map((s) => (
+                      <li key={s.id} className="flex items-start gap-2 text-xs leading-snug">
+                        <span className="min-w-0 flex-1">{s.texto}</span>
+                        {s.accion.href ? (
+                          <Link
+                            href={s.accion.href}
+                            onClick={() => setAbierto(false)}
+                            className="shrink-0 font-medium underline underline-offset-2"
+                          >
                             {s.accion.etiqueta}
                           </Link>
-                        </Button>
-                      ) : (
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          className="h-7 text-[11px]"
-                          disabled={pensando}
-                          onClick={() => void mandar(s.accion.prompt ?? s.accion.etiqueta)}
-                        >
-                          {s.accion.etiqueta}
-                        </Button>
-                      )}
-                    </div>
-                  </div>
-                ))}
+                        ) : (
+                          <button
+                            type="button"
+                            disabled={pensando}
+                            onClick={() => {
+                              setVerAvisos(false);
+                              void mandar(s.accion.prompt ?? s.accion.etiqueta);
+                            }}
+                            className="shrink-0 font-medium underline underline-offset-2 disabled:opacity-50"
+                          >
+                            {s.accion.etiqueta}
+                          </button>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             )}
 
