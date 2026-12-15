@@ -64,3 +64,15 @@ export async function DELETE(req: NextRequest, ctx: { params: Promise<{ id: stri
   const ok = await borrarFuente(gate.ctx.project, String(cuerpo?.id ?? ''));
   return ok ? NextResponse.json({ ok }) : NextResponse.json({ error: 'No encontré esa fuente.' }, { status: 404 });
 }
+
+/** Lo que hay en el Cerebro de este proyecto (sin el contenido completo). */
+export async function GET(_req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
+  const { id } = await ctx.params;
+  const gate = await apiProject(id, { capability: 'ver' });
+  if (!gate.ok) return gate.res;
+  const { fuentesDelProyecto } = await import('@/src/creative/cerebro');
+  const filas = await fuentesDelProyecto(gate.ctx.project);
+  return NextResponse.json({
+    fuentes: filas.map((k) => ({ id: k.id, titulo: k.title, fuente: k.source, creado: k.createdAt, largo: k.content.length })),
+  });
+}
