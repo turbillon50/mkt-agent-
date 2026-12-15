@@ -22,6 +22,8 @@ export interface PublishForProjectInput {
   pieceId?: string | null;
   actor?: string | null;
   metadata?: Record<string, unknown>;
+  /** ISO: publicar después. */
+  cuando?: string | null;
 }
 
 /**
@@ -102,7 +104,7 @@ export async function publishForProject(input: PublishForProjectInput) {
       .set({ stage: 'provider' })
       .where(eq(publicationAttempts.id, attemptId));
 
-    const out = await publishTo(project, platform, { texto: text, media: input.media ?? null });
+    const out = await publishTo(project, platform, { texto: text, media: input.media ?? null, cuando: input.cuando ?? null });
 
     const [post] = await db
       .insert(posts)
@@ -114,7 +116,7 @@ export async function publishForProject(input: PublishForProjectInput) {
         topic: input.topic ?? null,
         externalId: out.id,
         externalUrl: out.url,
-        publishedAt: new Date(),
+        publishedAt: input.cuando ? new Date(input.cuando) : new Date(),
         metadata: {
           publicadoPor: input.actor ?? null,
           piezaId: input.pieceId ?? null,

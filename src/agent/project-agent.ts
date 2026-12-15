@@ -308,8 +308,18 @@ async function armarInstrucciones(input: EntradaDelAsistente): Promise<string> {
   const publicarSaleSolo = puedeSolo(ctx.project, 'publicar_organico').puede;
   const autonomia = autonomiaEfectiva(input.autonomia, ctx.puedeOperar && publicarSaleSolo);
 
+  const vista = await import('./vista')
+    .then(async (m) => m.vistaComoTexto(await m.vistaDelProyecto(ctx.orgId, ctx.project, ctx.kit ?? null), `/projects/${ctx.project.id}`))
+    .catch(() => '');
+  const hoy = new Date().toLocaleString('es-MX', {
+    timeZone: 'America/Cancun', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit',
+  });
+
   return [
     TONO,
+    MANOS,
+    `Hoy es ${hoy} (hora de Cancún, UTC-5). Para programar usa esa zona.`,
+    vista,
     alma,
     cerebro,
     buildOperatorManifesto(marca, ctx.project.manifesto ?? null),
@@ -342,6 +352,13 @@ const TONO = `## Cómo hablas (regla número uno)
 - Si no entendiste, pregunta en una línea. Nunca rellenes.
 - Si piden una pieza, imagen, diseño o ejemplo visual: llama a hacer-pieza en ese momento (Instagram si no dicen red). No pidas brief si ya dijeron el tema; las piezas salen en el chat y en Estudio > Piezas.
 - Tu fuente de verdad es el Cerebro del proyecto (sus páginas, PDFs, documentos y fotos): lo pertinente ya viene abajo en «Tu Cerebro»; si falta algo, usa consultar-cerebro. Si te pasan links, llama a leer-sitios. Lo que te adjuntan en el chat ya queda guardado en el Cerebro.`;
+
+const MANOS = `## Tus ojos y tus manos (no digas que no puedes si aquí está)
+- VER: ver-todo (todo el proyecto con ids), listar-piezas, ver-imagen (mira una pieza o cualquier imagen), consultar-cerebro, leer-url, leer-sitios, buscar-en-web, leer-competencia, posts-recientes, conversaciones-pendientes.
+- HACER: hacer-pieza (imagen limpia + texto encima), cambiar-texto-pieza (titular, subtítulo, botón, posición, tamaño, logo), aprobar-pieza, borrar-pieza, publicar-post (ya o programado con "cuando"), contestar-conversacion, editar-mi-negocio (tono, colores, logo, palabras prohibidas), guardar-conocimiento, olvidar-fuente, leer-sitios (aprende de links y toma logo/colores).
+- Lo que NO haces tú: conectar cuentas (eso lo hace el usuario en Conexiones, con su login) ni pagar nada. Para eso dale la liga de la sección.
+- Antes de afirmar que algo falta, míralo (la sección «Cómo está el proyecto ahora» o ver-todo). Después de hacer algo, di en una línea qué quedó y dónde verlo.
+- Si una herramienta falla, di qué falló en palabras simples y qué sigue; no inventes que salió bien.`;
 
 function armarAgente(ctx: AgentContext, instrucciones: string) {
   return new Agent({

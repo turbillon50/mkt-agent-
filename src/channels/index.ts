@@ -74,7 +74,10 @@ export async function publishTo(
   }
   const { publicaPorUploadPost, publicarPorUploadPost } = await import('./uploadpost');
   if (await publicaPorUploadPost(project.id, toolkit)) {
-    return publicarPorUploadPost(project, toolkit, input);
+    return publicarPorUploadPost(project, toolkit, input, { cuando: input.cuando ? new Date(input.cuando) : null });
+  }
+  if (input.cuando) {
+    throw new Error('Programar para después solo se puede en las redes conectadas desde Conexiones (Tus redes).');
   }
   const adapter = adapterOrThrow(toolkit);
   if (!adapter.publish) throw new Error(`Por ${toolkit} no se publica.`);

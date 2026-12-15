@@ -62,11 +62,22 @@ export async function pendientesDelProyecto(input: {
   const { orgId, project, kit } = input;
   const base = `/projects/${project.id}`;
 
-  const [cuentas, leads, piezas] = await Promise.all([
+  const [cuentas, leads, piezas, redesUP] = await Promise.all([
     composioAccountsOf(project).catch(() => []),
     leadsSinContactar(orgId, project.id).catch(() => 0),
     listarPiezas(orgId, project.id, { estado: 'propuesta', limite: 50 }).catch(() => []),
+    // 15-dic: las redes conectadas por la API nueva (Upload-Post) también cuentan.
+    import('../channels/uploadpost')
+      .then((m) => m.redesConectadas(project.id))
+      .catch(() => ({}) as Record<string, string>),
   ]);
+  const NOMBRE_RED: Record<string, string> = {
+    instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', x: 'X',
+    youtube: 'YouTube', linkedin: 'LinkedIn', threads: 'Threads',
+  };
+  const lineaWhatsApp = await import('../channels/wuapi')
+    .then((m) => Boolean(m.cuentaDe(project)))
+    .catch(() => false);
 
   const conectados: string[] = [];
   const porReconectar: string[] = [];
@@ -75,6 +86,12 @@ export async function pendientesDelProyecto(input: {
     if (c.status === 'connected' && verificacionFresca(c.verifiedAt)) conectados.push(etiqueta);
     else if (c.status === 'connected' || c.status === 'needs_reconnect') porReconectar.push(etiqueta);
   }
+
+  for (const red of Object.keys(redesUP)) {
+    const et = NOMBRE_RED[red] ?? red;
+    if (!conectados.includes(et)) conectados.push(et);
+  }
+  if (lineaWhatsApp && !conectados.includes('WhatsApp')) conectados.push('WhatsApp');
 
   const completo = kitCompleto(kit);
   const sugerencias: Sugerencia[] = [];
@@ -102,9 +119,10 @@ export async function pendientesDelProyecto(input: {
   }
 
   // --- lo que impide que Gossip trabaje ----------------------------------
-  const traeGente = cuentas.some(
-    (c) => CANALES_QUE_TRAEN_GENTE.includes(c.platform) && c.status === 'connected',
-  );
+  const traeGente =
+    lineaWhatsApp ||
+    Object.keys(redesUP).length > 0 ||
+    cuentas.some((c) => CANALES_QUE_TRAEN_GENTE.includes(c.platform) && c.status === 'connected');
   if (!traeGente) {
     sugerencias.push({
       id: 'sin-canales',

@@ -301,6 +301,10 @@ export function toolsParaProyecto(ctx: AgentContext) {
       texto: z.string().min(1),
       tema: z.string().optional(),
       piezaId: z.string().optional().describe('Id de la pieza que el usuario eligió, si eligió una.'),
+      cuando: z
+        .string()
+        .optional()
+        .describe('Para programar: fecha y hora ISO con zona (ej. 2026-12-16T10:00:00-05:00). Sin esto sale ya.'),
     }),
     /**
      * `publicado` y `externalUrl` son la REGLA DURA del issue #47.
@@ -354,7 +358,8 @@ export function toolsParaProyecto(ctx: AgentContext) {
         media: pieza?.url ?? null,
         pieceId: pieza?.id ?? null,
         actor: ctx.quien,
-        metadata: { origin: 'project-agent' },
+        metadata: { origin: 'project-agent', programadoPara: input.cuando ?? null },
+        cuando: input.cuando && !Number.isNaN(Date.parse(input.cuando)) ? new Date(input.cuando).toISOString() : null,
       });
 
       await remember({
@@ -481,6 +486,148 @@ export function toolsParaProyecto(ctx: AgentContext) {
       const { consultarCerebro: buscar } = await import('../creative/cerebro');
       const r = await buscar(project, input.pregunta, input.cuantos ?? 6);
       return { hallazgos: r.map((h) => ({ fuente: h.titulo, texto: h.texto })) };
+    },
+  });
+
+
+  // ---- Luis, 15-dic: ojos y manos completos ----
+  const verTodo = createTool({
+    id: 'ver-todo',
+    description:
+      'Mira TODO el proyecto de un jalón: redes conectadas (con qué cuenta), WhatsApp, Mi negocio (logo, colores, tono), las fuentes del Cerebro, las piezas con su id y estado, lo último publicado y los leads. Úsala antes de decir que algo falta o no existe, y cuando necesites el id de una pieza.',
+    inputSchema: z.object({}),
+    outputSchema: z.object({ vista: z.any() }),
+    execute: async () => {
+      const { vistaDelProyecto } = await import('./vista');
+      const kit = await import('../creative/brand-kit').then((m) => m.getBrandKit(orgId, project.id)).catch(() => null);
+      return { vista: await vistaDelProyecto(orgId, project, kit, true) };
+    },
+  });
+
+  const listarPiezasTool = createTool({
+    id: 'listar-piezas',
+    description:
+      'Lista las piezas del proyecto con su id, red, estado (propuesta, aprobada, programada, publicada…), titular e imagen. Filtra por red o estado. Úsala para saber cuál es "la segunda", "la de Tulum", etc.',
+    inputSchema: z.object({
+      red: z.string().optional(),
+      estado: z.string().optional(),
+      cuantas: z.union([z.number(), z.string()]).optional(),
+    }),
+    outputSchema: z.object({ piezas: z.array(z.any()) }),
+    execute: async (input) => {
+      const { listarPiezas } = await import('../creative/repo');
+      const filas = await listarPiezas(orgId, project.id, {
+        red: input.red as never,
+        estado: input.estado as never,
+        limite: Math.min(Number(input.cuantas) || 20, 60),
+      });
+      return {
+        piezas: filas.map((p, i) => ({
+          n: i + 1,
+          id: p.id,
+          red: p.red,
+          estado: p.estado,
+          titular: String((p.metadata as { capas?: { titular?: string } })?.capas?.titular ?? p.brief ?? '').slice(0, 100),
+          url: p.url,
+          creada: p.createdAt.toISOString().slice(0, 16),
+        })),
+      };
+    },
+  });
+
+  const verImagen = createTool({
+    id: 'ver-imagen',
+    description:
+      'Mira una imagen con tus propios ojos: una pieza (por su id) o cualquier imagen por su liga (un post de la competencia, una foto del cliente). Dile qué buscar: si el texto se lee, si respeta la marca, qué tiene, qué mejorar.',
+    inputSchema: z.object({
+      piezaId: z.string().optional(),
+      url: z.string().optional(),
+      queBuscar: z.string().optional(),
+    }),
+    outputSchema: z.object({ lo_que_veo: z.string() }),
+    execute: async (input) => {
+      let url = input.url ?? null;
+      if (input.piezaId) {
+        const { getPieza } = await import('../creative/repo');
+        const p = await getPieza(orgId, project.id, input.piezaId);
+        if (!p?.url) throw new Error('No encontré esa pieza o no tiene imagen.');
+        url = p.url;
+      }
+      if (!url || !/^https?:\/\//.test(url)) throw new Error('Dame el id de una pieza o la liga de una imagen.');
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(`No pude bajar la imagen (${r.status}).`);
+      const bytes = Buffer.from(await r.arrayBuffer());
+      const { verConGrok } = await import('../../lib/grok-vision');
+      const texto = await verConGrok({
+        imagenes: [{ bytes, mime: r.headers.get('content-type') || 'image/jpeg' }],
+        instruccion: `Eres el director de arte de Gossip. Mira esta imagen y contesta en español, claro y corto. ${
+          input.queBuscar ? `Lo que te piden revisar: ${input.queBuscar}.` : 'Describe qué se ve, transcribe el texto y di qué mejorarías.'
+        }`,
+      });
+      return { lo_que_veo: texto };
+    },
+  });
+
+  const editarMiNegocio = createTool({
+    id: 'editar-mi-negocio',
+    description:
+      'Cambia Mi negocio (el kit de marca de este proyecto): tono de voz, colores (hex), logo (liga de imagen) y palabras prohibidas. Lo que no mandes no se toca. Úsala cuando el usuario diga "mi color es…", "usa este logo", "no digas…", "habla más…".',
+    inputSchema: z.object({
+      tono: z.string().optional(),
+      colores: z.array(z.string()).optional().describe('Hex en orden: primario, secundario, acento, texto.'),
+      logoUrl: z.string().optional(),
+      palabrasProhibidas: z.array(z.string()).optional(),
+    }),
+    outputSchema: z.object({ ok: z.boolean(), cambiado: z.array(z.string()) }),
+    execute: async (input) => {
+      soloOperadores(ctx, 'cambiar Mi negocio');
+      const { saveBrandKit, esHex } = await import('../creative/brand-kit');
+      const cambio: Record<string, unknown> = {};
+      const cambiado: string[] = [];
+      if (input.tono) { cambio.tono = input.tono; cambiado.push('tono'); }
+      if (input.colores?.length) {
+        const roles = ['primario', 'secundario', 'acento', 'texto'] as const;
+        const hex = input.colores.map((c) => (c.startsWith('#') ? c : `#${c}`).toUpperCase()).filter((c) => esHex(c));
+        if (hex.length) { cambio.paleta = hex.slice(0, 6).map((h, i) => ({ rol: roles[i] ?? 'acento', hex: h })); cambiado.push('colores'); }
+      }
+      if (input.logoUrl && /^https?:\/\//.test(input.logoUrl)) { cambio.logoUrl = input.logoUrl; cambiado.push('logo'); }
+      if (input.palabrasProhibidas) { cambio.palabrasProhibidas = input.palabrasProhibidas; cambiado.push('palabras prohibidas'); }
+      if (!cambiado.length) throw new Error('No me dijiste qué cambiar.');
+      await saveBrandKit(orgId, project.id, cambio as never, ctx.quien ?? null);
+      return { ok: true, cambiado };
+    },
+  });
+
+  const aprobarPiezaTool = createTool({
+    id: 'aprobar-pieza',
+    description: 'Aprueba una pieza (por su id) para que sea la que se publica en su red. Las hermanas de su lote se descartan.',
+    inputSchema: z.object({ piezaId: z.string() }),
+    outputSchema: z.object({ ok: z.boolean(), red: z.string().nullable() }),
+    execute: async (input) => {
+      soloOperadores(ctx, 'aprobar piezas');
+      const { aprobarPieza } = await import('../creative/repo');
+      const p = await aprobarPieza(orgId, project.id, input.piezaId, ctx.quien ?? null);
+      if (!p) throw new Error('No encontré esa pieza.');
+      return { ok: true, red: p.red };
+    },
+  });
+
+  const olvidarFuente = createTool({
+    id: 'olvidar-fuente',
+    description: 'Quita una fuente del Cerebro de este proyecto (por su título o parte de él). Úsala cuando digan "olvida…", "eso ya no aplica".',
+    inputSchema: z.object({ titulo: z.string().min(2) }),
+    outputSchema: z.object({ quitadas: z.array(z.string()) }),
+    execute: async (input) => {
+      soloOperadores(ctx, 'quitar fuentes del Cerebro');
+      const { fuentesDelProyecto, borrarFuente } = await import('../creative/cerebro');
+      const q = input.titulo.toLowerCase();
+      const filas = (await fuentesDelProyecto(project)).filter((f) =>
+        `${f.title ?? ''} ${f.source ?? ''}`.toLowerCase().includes(q),
+      );
+      if (!filas.length) throw new Error('No encontré esa fuente en el Cerebro.');
+      if (filas.length > 3) throw new Error(`Hay ${filas.length} fuentes que coinciden; dime cuál exactamente.`);
+      for (const f of filas) await borrarFuente(project, f.id);
+      return { quitadas: filas.map((f) => f.title ?? f.source ?? 'fuente') };
     },
   });
 
@@ -945,6 +1092,12 @@ export function toolsParaProyecto(ctx: AgentContext) {
     borrarPieza: borrarPiezaTool,
     leerSitios,
     consultarCerebro,
+    verTodo,
+    listarPiezas: listarPiezasTool,
+    verImagen,
+    editarMiNegocio,
+    aprobarPieza: aprobarPiezaTool,
+    olvidarFuente,
     hacerPaqueteSocial,
     fotoDeProducto,
     publicarPost,

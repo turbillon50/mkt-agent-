@@ -159,6 +159,8 @@ export interface PublishInput {
   link?: string | null;
   /** Id de la página, canal o cuenta cuando el canal pide elegir. */
   target?: string | null;
+  /** ISO: cuándo debe salir (solo redes por Upload-Post). */
+  cuando?: string | null;
 }
 
 export interface PublishResult {
