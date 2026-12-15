@@ -14,7 +14,7 @@ const nextConfig = {
    * que es la peor de las dos opciones.
    */
   outputFileTracingIncludes: {
-    '/**': ['./assets/fonts/**'],
+    '/**': ['./assets/fonts/**', './node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs'],
   },
   serverExternalPackages: [
     'pg',
