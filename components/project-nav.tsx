@@ -58,15 +58,18 @@ const SECTION_ICON: Record<ProjectSection, React.ElementType> = {
 };
 
 /** Lo que hay ARRIBA del separador: el trabajo del día. */
+/**
+ * Luis, 14-dic-2026: Goossip es un estudio de campañas para redes. Se quitó
+ * del menú lo que estorba (Competencia, Automatizaciones). Las rutas siguen
+ * vivas por si alguien tiene un marcador, pero ya no se ofrecen.
+ */
 const SECCIONES: ProjectSection[] = [
   'inicio',
+  'contenido',
+  'campanas',
   'leads',
   'conversaciones',
-  'campanas',
-  'contenido',
   'marca',
-  'competencia',
-  'automatizaciones',
   'conocimiento',
 ];
 

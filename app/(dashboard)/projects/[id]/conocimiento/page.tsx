@@ -33,8 +33,8 @@ export default async function ConocimientoPage({ params }: { params: Promise<{ i
         name={project.name}
         kind={project.kind}
         role={projectRole}
-        section="Conocimiento"
-        description="Lo que tu vendedor sabe del negocio y puede contestar sin inventar."
+        section="Cerebro y fuentes"
+        description="Lo que el estudio sabe de tu negocio: tus textos, precios, preguntas frecuentes y fuentes. De aquí saca el contenido y contesta sin inventar."
       />
 
       {guard.ctx.can('operar') && (

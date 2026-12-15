@@ -67,19 +67,19 @@ export const PROJECT_SECTIONS = [
 export type ProjectSection = (typeof PROJECT_SECTIONS)[number];
 
 export const PROJECT_SECTION_LABEL: Record<ProjectSection, string> = {
-  inicio: 'Inicio',
+  inicio: 'Crear',
   leads: 'Leads',
-  conversaciones: 'Conversaciones',
+  conversaciones: 'Chats',
   campanas: 'Campañas',
   // Corrida 10: se renombró la sección, no la ruta. El id sigue siendo
   // `contenido` porque está guardado en los permisos por sección de cada
   // miembro y en la bitácora de todos los proyectos vivos; cambiarlo habría
   // dejado a la gente sin acceso a su propia Sala.
-  contenido: 'Sala de arte y comunicación',
-  marca: 'Marca',
+  contenido: 'Estudio creativo',
+  marca: 'Mi negocio',
   competencia: 'Competencia',
   automatizaciones: 'Automatizaciones',
-  conocimiento: 'Conocimiento',
+  conocimiento: 'Cerebro y fuentes',
   conexiones: 'Conexiones',
   equipo: 'Equipo',
   ajustes: 'Ajustes',
@@ -95,7 +95,8 @@ export const PROJECT_SECTION_LABEL: Record<ProjectSection, string> = {
  */
 export const PROJECT_SECTION_LABEL_CORTO: Record<ProjectSection, string> = {
   ...PROJECT_SECTION_LABEL,
-  contenido: 'Sala de arte',
+  contenido: 'Estudio',
+  conocimiento: 'Cerebro',
 };
 
 /** Las que solo manda el dueño del proyecto. */

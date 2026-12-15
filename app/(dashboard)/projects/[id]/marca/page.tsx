@@ -21,8 +21,8 @@ export default async function MarcaPage({ params }: { params: Promise<{ id: stri
         name={project.name}
         kind={project.kind}
         role={projectRole}
-        section="Marca"
-        description="Tu logo, tus colores y tu forma de hablar. Todo lo que Goossip haga para este proyecto sale de aquí."
+        section="Mi negocio"
+        description="Tu logo, tus colores y tu forma de hablar. Todo lo que el estudio haga para ti sale de aquí."
       />
 
       <BrandKitBoard

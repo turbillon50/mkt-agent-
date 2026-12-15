@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import { ConnectionsBoard } from '@/components/projects/connections-board';
+import { RedesPublicacion } from '@/components/redes/redes-publicacion';
 import { ProjectHeader } from '@/components/projects/project-header';
 import { guardProject } from '@/components/projects/project-guard';
 
@@ -19,8 +20,9 @@ export default async function ConexionesPage({ params }: { params: Promise<{ id:
         kind={project.kind}
         role={projectRole}
         section="Conexiones"
-        description="Por dónde entran tus leads y por dónde les contesta tu vendedor."
+        description="Tus redes para publicar y los canales por donde te llegan clientes."
       />
+      <RedesPublicacion projectId={id} />
       {/* `useSearchParams` lee la vuelta de Facebook: Next exige el Suspense. */}
       <Suspense>
         <ConnectionsBoard projectId={id} />

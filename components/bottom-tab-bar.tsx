@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname, useRouter } from 'next/navigation';
-import { IconHome, IconChat, IconPlug, IconTarget, IconMenu } from '@/components/icons';
+import { IconHome, IconChat, IconFile, IconMegaphone, IconMenu } from '@/components/icons';
 import { cn } from '@/lib/utils';
 import { useProjects } from './projects-provider';
 import { canSeeSection, type ProjectSection } from '@/src/projects/types';
@@ -15,10 +15,10 @@ import { canSeeSection, type ProjectSection } from '@/src/projects/types';
  * cuatro botones que le van a contestar 403.
  */
 const TABS: Array<{ section: ProjectSection; label: string; Icon: React.ElementType }> = [
-  { section: 'inicio', label: 'Inicio', Icon: IconHome },
-  { section: 'leads', label: 'Leads', Icon: IconTarget },
+  { section: 'inicio', label: 'Crear', Icon: IconHome },
+  { section: 'contenido', label: 'Estudio', Icon: IconFile },
+  { section: 'campanas', label: 'Campañas', Icon: IconMegaphone },
   { section: 'conversaciones', label: 'Chats', Icon: IconChat },
-  { section: 'conexiones', label: 'Conexiones', Icon: IconPlug },
 ];
 
 export function BottomTabBar({ onMore }: { onMore: () => void }) {

@@ -26,7 +26,7 @@ export default async function ConversacionesPage({ params }: { params: Promise<{
         name={project.name}
         kind={project.kind}
         role={projectRole}
-        section="Conversaciones"
+        section="Chats"
         description="Messenger, DMs de Instagram y WhatsApp en un solo lugar. Contesta desde aquí."
       />
       <BandejaSocial projectId={id} />

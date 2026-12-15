@@ -6,6 +6,7 @@ import { guardProject } from '@/components/projects/project-guard';
 import { GaleriaPiezas } from '@/components/marca/galeria-piezas';
 import { VistaSemana } from '@/components/contenido/semana';
 import { Sala } from '@/components/contenido/sala';
+import { TendenciasYCapacidades } from '@/components/contenido/tendencias-capacidades';
 import { getBrandKit, kitCompleto } from '@/src/creative/brand-kit';
 import { listPosts } from '@/lib/data';
 import { formatDate, cn } from '@/lib/utils';
@@ -54,7 +55,8 @@ export default async function ContenidoPage({
 
   const enSemana = vista === 'semana';
   const enPiezas = vista === 'piezas';
-  const enSala = !enSemana && !enPiezas;
+  const enTendencias = vista === 'tendencias';
+  const enSala = !enSemana && !enPiezas && !enTendencias;
 
   return (
     <div className="space-y-6">
@@ -63,8 +65,8 @@ export default async function ContenidoPage({
         name={project.name}
         kind={project.kind}
         role={projectRole}
-        section="Sala de arte y comunicación"
-        description="Cómo se va a ver tu pieza en cada red, si la red la va a aceptar, y cómo se postea ahí sin que te cierren la cuenta."
+        section="Estudio creativo"
+        description="Haz tus piezas, mira cómo se ven en cada red antes de que salgan y descubre lo que está funcionando esta semana."
       />
 
       <nav className="flex gap-1 border-b border-[var(--color-border)]">
@@ -75,11 +77,16 @@ export default async function ContenidoPage({
           Piezas
         </Pestana>
         <Pestana href={`/projects/${id}/contenido?vista=semana`} activo={enSemana}>
-          Semana
+          Calendario
+        </Pestana>
+        <Pestana href={`/projects/${id}/contenido?vista=tendencias`} activo={enTendencias}>
+          Tendencias
         </Pestana>
       </nav>
 
-      {enSemana ? (
+      {enTendencias ? (
+        <TendenciasYCapacidades />
+      ) : enSemana ? (
         <VistaSemana projectId={id} />
       ) : enPiezas ? (
         <GaleriaPiezas

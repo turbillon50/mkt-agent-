@@ -329,8 +329,20 @@ export function metaOwnAppEnabled(): boolean {
 }
 
 /** El catálogo que aplica hoy, con la bandera de Meta ya resuelta. */
+/**
+ * Lo que se ENSEÑA. Goossip es un estudio de campañas para redes (Luis,
+ * 14-dic-2026): redes, pauta, tu sitio como fuente y WhatsApp. Lo demás
+ * (Mailchimp, Canva, Sheets, Airtable, Notion, Drive, HubSpot, Analytics,
+ * Search Console, Semrush, Maps, Calendar, Gmail, Slack) se esconde; las
+ * conexiones viejas siguen guardadas, solo no estorban.
+ */
+const VISIBLES = new Set<string>([
+  'facebook', 'instagram', 'tiktok', 'twitter', 'youtube', 'linkedin',
+  'metaads', 'googleads', 'sitio', 'whatsapp', 'meta',
+]);
+
 export function activeConnectors(): Connector[] {
-  const base: Connector[] = [...CONNECTORS];
+  const base: Connector[] = CONNECTORS.filter((c) => VISIBLES.has(c.slug));
   if (metaOwnAppEnabled()) base.unshift(META_OWN_APP_CONNECTOR);
   return base;
 }

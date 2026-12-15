@@ -205,6 +205,9 @@ async function armarInstrucciones(input: EntradaDelAsistente): Promise<string> {
   ]);
 
   const { leccionesComoTexto } = await import('../autonomia/lecciones');
+  const tendencias = await import('../creative/tendencias')
+    .then((m) => m.tendenciasParaIA())
+    .catch(() => '');
   const { nivelComoTexto, puedeSolo } = await import('../autonomia/niveles');
 
   /*
@@ -237,6 +240,7 @@ async function armarInstrucciones(input: EntradaDelAsistente): Promise<string> {
     input.pantalla ? `## Dónde está mirando el usuario\n\nEstá en la pantalla \`${input.pantalla}\`.` : null,
     estado ? `## Cómo está el proyecto hoy\n\n${guiaComoTexto(estado)}` : null,
     lecciones.length ? `## Lo que ya te corrigieron aquí\n\n${leccionesComoTexto(lecciones)}` : null,
+    tendencias ? `## Lo que está funcionando ESTA SEMANA en cada red (México)\n\nÚsalo para el formato, el gancho, los hashtags y el tono de cada pieza; no lo copies literal.\n${tendencias}` : null,
     bloqueDeAdjuntos(input.adjuntos ?? []),
     input.menciones ?? null,
   ]

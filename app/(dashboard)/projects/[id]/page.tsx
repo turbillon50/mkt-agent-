@@ -3,7 +3,6 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { IconCheck } from '@/components/icons';
 import { guardProject } from '@/components/projects/project-guard';
-import { FranjaConexiones } from '@/components/projects/franja-conexiones';
 import { AsistenteEmbebido } from '@/components/assistant/asistente-embebido';
 import { projectHome } from '@/src/projects/home';
 import { PROJECT_EVENT_LABEL, type ProjectEventType } from '@/src/projects/types';
@@ -70,23 +69,11 @@ export default async function ProjectHomePage({ params }: { params: Promise<{ id
               <Link href={`${base}/campanas`}>Nueva campaña</Link>
             </Button>
             <Button asChild size="sm" variant="outline">
-              <Link href={`${base}/contenido`}>Publicar contenido</Link>
-            </Button>
-            <Button asChild size="sm" variant="outline">
-              <Link href={`${base}/equipo`}>Invitar</Link>
+              <Link href={`${base}/contenido`}>Ir al estudio</Link>
             </Button>
           </div>
         )}
       </header>
-
-      {/* ------------------------------------------------- franja de conexiones */}
-      <FranjaConexiones
-        projectId={project.id}
-        cards={connections.cards}
-        conectados={connections.conectados}
-        total={connections.total}
-        aviso={connections.reconciliado?.error ?? null}
-      />
 
       {/*
         `lg:items-start` y no el estirado por omisión.

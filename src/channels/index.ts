@@ -63,6 +63,12 @@ export async function publishTo(
   toolkit: string,
   input: PublishInput,
 ): Promise<PublishResult> {
+  // Si el proyecto conectó esta red por Upload-Post, sale por ahí: cubre
+  // TikTok, X y Threads, que Composio nunca tuvo, sin apps propias aprobadas.
+  const { publicaPorUploadPost, publicarPorUploadPost } = await import('./uploadpost');
+  if (await publicaPorUploadPost(project.id, toolkit)) {
+    return publicarPorUploadPost(project, toolkit, input);
+  }
   const adapter = adapterOrThrow(toolkit);
   if (!adapter.publish) throw new Error(`Por ${toolkit} no se publica.`);
   return adapter.publish(project, input);
