@@ -40,7 +40,7 @@ export function clampWidth(value: number): number {
  * servidor) pinta primero el menú de 264 px y luego lo corrige, y ese salto se
  * ve en cada navegación.
  *
- * Abajo de 1024 px no hace nada: el menú de celular es el cajón de siempre y
+ * Abajo de 768 px no hace nada: el menú de celular es el cajón de siempre y
  * esta corrida no lo toca.
  */
 export const SIDEBAR_BOOT = `(function(){try{

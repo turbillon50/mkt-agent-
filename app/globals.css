@@ -294,7 +294,7 @@ h1, h2, h3, h4 {
       264 px y luego saltaría al ancho guardado.
    2. El PLEGADO es CSS mirando `html[data-sidebar]`. Por lo mismo: sin
       parpadeo y sin desacuerdo entre el HTML del servidor y el del cliente.
-   3. Todo lo de plegado vive DENTRO de `min-width: 1024px`. Abajo de eso el
+   3. Todo lo de plegado vive DENTRO de `min-width: 768px`. Abajo de eso el
       menú es el cajón de siempre y esta corrida no lo toca.
 --------------------------------------------------------------------------- */
 
@@ -356,7 +356,7 @@ html[data-sidebar-drag='si'] .sidebar-aside {
   transition: transform 200ms ease-out;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   html[data-sidebar='plegado'] .sidebar-label,
   html[data-sidebar='plegado'] .sidebar-solo-abierto {
     display: none;
@@ -399,7 +399,7 @@ html[data-sidebar-drag='si'] .sidebar-aside {
 
 /* El selector de organización de Clerk, vestido como un control de la casa.
    Plegado se queda solo el ícono: el nombre de la org no cabe en 64 px. */
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   html[data-sidebar='plegado'] .org-switcher .cl-organizationSwitcherTrigger__organizationName,
   html[data-sidebar='plegado'] .org-switcher .cl-organizationSwitcherTriggerIcon {
     display: none;

@@ -40,7 +40,7 @@ const isClerkConfiguredClient =
  *    sección más), la lista de "Redes conectadas" con puntitos que no miraban
  *    ninguna conexión real, "Mi organización" suelto y la etiqueta PRO.
  *
- * Alcance: ESCRITORIO (≥1024 px). En celular este mismo componente se pinta
+ * Alcance: ESCRITORIO (≥768 px). En celular este mismo componente se pinta
  * dentro del cajón de siempre, con todo abierto, y la barra de abajo sigue
  * siendo la navegación principal. La adaptación móvil es otra corrida.
  */
@@ -58,7 +58,7 @@ export function Sidebar({
     // derecho y el globito del menú plegado sale entero fuera del menú. Con
     // overflow recortado, el tirador quedaba de 3 px (imposible de agarrar) y
     // el globito salía cortado a la mitad.
-    <div className="glass relative flex h-full w-full flex-col pb-24 lg:h-[100dvh] lg:pb-0">
+    <div className="glass relative flex h-full w-full flex-col pb-24 md:h-[100dvh] md:pb-0">
       {/* ---- cabecera: altura natural, no se mueve ---- */}
       <header className="shrink-0 space-y-3 p-3">
         <Link
@@ -129,7 +129,7 @@ export function Sidebar({
         aria-expanded={!collapsed}
         aria-label={collapsed ? 'Abrir el menú' : 'Plegar el menú'}
         title={collapsed ? 'Abrir el menú' : 'Plegar el menú'}
-        className="absolute -right-3 top-1/2 z-30 hidden h-6 w-6 -translate-y-1/2 place-items-center rounded-full border border-[var(--color-border)] bg-[var(--color-card)] text-[var(--color-muted-foreground)] shadow-sm transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] lg:grid"
+        className="absolute -right-3 top-1/2 z-30 hidden h-6 w-6 -translate-y-1/2 place-items-center rounded-full border border-[var(--color-border)] bg-[var(--color-card)] text-[var(--color-muted-foreground)] shadow-sm transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] md:grid"
       >
         <IconChevronDown
           className={cn('h-3.5 w-3.5 transition-transform', collapsed ? '-rotate-90' : 'rotate-90')}
@@ -143,7 +143,7 @@ export function Sidebar({
         aria-label="Ajustar el ancho del menú"
         data-arrastrando={dragging ? 'si' : 'no'}
         onPointerDown={startDrag}
-        className="sidebar-grip hidden lg:block"
+        className="sidebar-grip hidden md:block"
       />
     </div>
   );

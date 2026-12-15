@@ -246,7 +246,7 @@ export function AssistantDrawer() {
         className={cn(
           // En celular el Asistente vive en el centro de la barra de abajo
           // (Ley de la Casa §7): el flotante solo existe en escritorio mediano.
-          'btn-brand fixed bottom-6 right-6 z-40 hidden h-11 items-center gap-2 rounded-full px-4 text-white lg:flex',
+          'btn-brand fixed bottom-6 right-6 z-40 hidden h-11 items-center gap-2 rounded-full px-4 text-white md:flex',
           // En escritorio el panel vive abierto en su columna: un botón
           // flotante para abrir lo que ya está abierto solo tapa contenido.
           'panel:hidden',
@@ -271,7 +271,7 @@ export function AssistantDrawer() {
           type="button"
           aria-label="Cerrar el Asistente"
           onClick={() => setAbierto(false)}
-          className="fixed inset-0 z-40 bg-[var(--color-foreground)]/20 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-[var(--color-foreground)]/20 backdrop-blur-sm md:hidden"
         />
       )}
 

@@ -64,7 +64,7 @@ export function BottomTabBar({ onMore: _onMore }: { onMore: () => void }) {
   };
 
   return (
-    <nav className="tabbar-safe fixed inset-x-0 bottom-0 z-40 lg:hidden" aria-label="Navegación principal">
+    <nav className="tabbar-safe fixed inset-x-0 bottom-0 z-40 md:hidden" aria-label="Navegación principal">
       <div className="mx-3 mb-2 flex items-center justify-between gap-1 rounded-[24px] border border-white/60 bg-white/55 px-2 py-1.5 shadow-[0_1px_2px_rgba(17,18,20,0.08),0_12px_32px_-12px_rgba(17,18,20,0.25)] backdrop-blur-2xl backdrop-saturate-150">
         {izq.map((t) => (
           <Pestana key={t.href} {...t} />

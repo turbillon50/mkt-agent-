@@ -76,9 +76,9 @@ export function AppShell({
           }),
         }}
       />
-      <div className="flex min-h-screen flex-col lg:flex-row">
+      <div className="flex min-h-screen flex-col md:flex-row">
         {/* Barra superior en móvil — respeta el notch/isla dinámica de verdad */}
-        <header className="header-safe sticky top-0 z-30 grid grid-cols-[48px_1fr_48px] items-center border-b border-[var(--color-border)] bg-[var(--color-background)]/85 px-2 backdrop-blur-xl lg:hidden">
+        <header className="header-safe sticky top-0 z-30 grid grid-cols-[48px_1fr_48px] items-center border-b border-[var(--color-border)] bg-[var(--color-background)]/85 px-2 backdrop-blur-xl md:hidden">
           <button
             type="button"
             aria-label="Abrir el menú"
@@ -101,7 +101,7 @@ export function AppShell({
         {/*
           Menú lateral. En celular es el cajón de siempre (se abre desde el
           botón "Más" de la barra de abajo) con su ancho fijo: esta corrida no
-          toca el móvil. De 1024 px para arriba el ancho lo manda
+          toca el móvil. De 768 px para arriba el ancho lo manda
           `--sidebar-w`, que escribe el script de arranque y mueve el arrastre
           del borde — por eso va en `style` y no en una clase de Tailwind: es un
           número que cambia en tiempo real, no uno de doce que existan de antes.
@@ -115,9 +115,9 @@ export function AppShell({
             // escritorio y encima del contenido se vuelve ilegible: en la
             // captura de móvil se leían los números del panel ATRAVESADOS
             // entre los renglones del menú.
-            'bg-[var(--color-background-elevated)] lg:bg-transparent',
-            'lg:sticky lg:top-0 lg:h-[100dvh] lg:w-[var(--aside-w)] lg:max-w-none lg:translate-x-0',
-            open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0',
+            'bg-[var(--color-background-elevated)] md:bg-transparent',
+            'md:sticky md:top-0 md:h-[100dvh] md:w-[var(--aside-w)] md:max-w-none md:translate-x-0',
+            open ? 'translate-x-0' : '-translate-x-full md:translate-x-0',
           )}
         >
           <div className="flex h-full flex-col">
@@ -125,7 +125,7 @@ export function AppShell({
               <button
                 aria-label="Cerrar menú"
                 onClick={() => setOpen(false)}
-                className="absolute right-2 top-2 z-10 grid h-8 w-8 place-items-center rounded-md text-[var(--color-muted-foreground)] hover:bg-[var(--color-accent)] lg:hidden"
+                className="absolute right-2 top-2 z-10 grid h-8 w-8 place-items-center rounded-md text-[var(--color-muted-foreground)] hover:bg-[var(--color-accent)] md:hidden"
                 style={{ marginTop: 'env(safe-area-inset-top)' }}
               >
                 <IconClose className="h-4 w-4" />
@@ -139,11 +139,11 @@ export function AppShell({
           <button
             aria-label="Cerrar"
             onClick={() => setOpen(false)}
-            className="fixed inset-0 z-30 bg-[var(--color-foreground)]/30 backdrop-blur-sm lg:hidden"
+            className="fixed inset-0 z-30 bg-[var(--color-foreground)]/30 backdrop-blur-sm md:hidden"
           />
         )}
 
-        <main className="flex-1 overflow-x-hidden px-4 py-6 pb-28 lg:p-8 lg:pb-8">{children}</main>
+        <main className="flex-1 overflow-x-hidden px-4 py-6 pb-28 md:p-8 md:pb-8">{children}</main>
 
         <BottomTabBar onMore={() => setOpen(true)} />
 
