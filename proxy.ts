@@ -55,6 +55,8 @@ const isPublicRoute = createRouteMatcher([
   '/api/admin/append-soul',
   '/api/admin/backfill-embeddings',
   '/api/webhooks/(.*)',
+  // Copia del conocimiento de la casa: entra con su propia llave (x-casa-token).
+  '/api/admin/casa',
   '/api/whatsapp/inbound',
 ]);
 
