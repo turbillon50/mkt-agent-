@@ -20,6 +20,20 @@ export function getMastraMemory(): Memory | null {
   try {
     cachedMemory = new Memory({
       storage: new PostgresStore({ id: 'goossip-pg', connectionString: config.db.url }),
+      // Luis, 15-dic: memoria de trabajo por proyecto (el resourceId ya es usuario:proyecto).
+      options: {
+        lastMessages: 20,
+        workingMemory: {
+          enabled: true,
+          scope: 'resource',
+          template: `# Lo que sé de este proyecto (memoria de trabajo)
+- Lo que el usuario quiere lograr:
+- Decisiones de marca que me dio (colores, tono, lo que NO quiere):
+- Campañas y publicaciones en curso:
+- Lo que le gustó / lo que no le gustó de mis piezas:
+- Pendientes que quedamos:`,
+        },
+      },
     });
     return cachedMemory;
   } catch {

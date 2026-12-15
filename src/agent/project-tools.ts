@@ -568,6 +568,33 @@ export function toolsParaProyecto(ctx: AgentContext) {
     },
   });
 
+  // ---- Luis, 15-dic: el flujo de publicación ----
+  const armarPublicacionTool = createTool({
+    id: 'armar-publicacion',
+    description:
+      'LA FORMA BUENA de hacer una publicación completa: consulta el Cerebro y la Suite, revisa la tendencia y los límites de la red, escribe gancho + copy + hashtags + CTA, arma la pieza en el Estudio y la revisa con la vista antes de entregarla. formato: post, carrusel, historia, anuncio (A/B), cartel o ficha. Termina en PROPUESTA (no publica). Úsala cuando pidan "hazme una publicación/post/campaña".',
+    inputSchema: z.object({
+      red: z.string().optional(),
+      tema: z.string().min(3),
+      formato: z.enum(['post', 'carrusel', 'historia', 'anuncio', 'cartel', 'ficha']).optional(),
+      objetivo: z.string().optional(),
+    }),
+    outputSchema: z.object({ propuesta: z.any() }),
+    execute: async (input) => {
+      soloOperadores(ctx, 'armar publicaciones');
+      const { armarPublicacion } = await import('./flujo-publicacion');
+      const r = await armarPublicacion({
+        project,
+        kit: ctx.kit ?? null,
+        red: (input.red ?? 'instagram').toLowerCase(),
+        tema: input.tema,
+        formato: input.formato ?? 'post',
+        objetivo: input.objetivo,
+      });
+      return { propuesta: { ...r, donde: `/projects/${project.id}/contenido?vista=piezas` } };
+    },
+  });
+
   // ---- Luis, 15-dic: video y voz ----
   const hacerVideoTool = createTool({
     id: 'hacer-video',
@@ -1301,6 +1328,7 @@ export function toolsParaProyecto(ctx: AgentContext) {
     leerSitios,
     consultarCerebro,
     verTodo,
+    armarPublicacion: armarPublicacionTool,
     hacerVideo: hacerVideoTool,
     revisarVideo: revisarVideoTool,
     hacerAudio,
