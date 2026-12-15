@@ -12,7 +12,7 @@ export const dynamic = 'force-dynamic';
  * La pantalla del enlace de conexión.
  *
  * Es para alguien de FUERA — el community manager o el dueño de la página del
- * cliente. No ve el menú, ni los leads, ni ninguna otra cosa de Goossip: una
+ * cliente. No ve el menú, ni los leads, ni ninguna otra cosa de Gossip: una
  * sola frase, un solo botón, y se acabó.
  *
  * El enlace NO se quema aquí. Abrirlo no es usarlo: un prefetch del navegador o
@@ -58,7 +58,7 @@ export default async function ConectarPage({ params }: { params: Promise<{ token
   const user = isClerkConfigured() ? await currentUserOrNull() : null;
 
   // Casi todo el catálogo se conecta por Composio. Las dos excepciones salen de
-  // la app de Meta de Goossip: las PÁGINAS de la corrida 3 (detrás de su
+  // la app de Meta de Gossip: las PÁGINAS de la corrida 3 (detrás de su
   // bandera, no se borra, se dejó de usar) y las CUENTAS PUBLICITARIAS de la
   // corrida 11, que es el camino vivo — Composio no tiene auth administrada
   // para `metaads` y la app propia sí puede leerlas.

@@ -11,12 +11,12 @@ import { Card, CardContent } from '@/components/ui/card';
  * campañas que están corriendo.
  *
  * Es de SOLO LECTURA a propósito y se dice en pantalla. Meta Ads vive en la
- * cuenta del cliente: Goossip la lee para poder contestar "¿cómo vamos?", y
+ * cuenta del cliente: Gossip la lee para poder contestar "¿cómo vamos?", y
  * prender, apagar o repartir el presupuesto se sigue haciendo allá. Un botón
- * de "pausar" aquí haría creer que Goossip administra la pauta, y no es así.
+ * de "pausar" aquí haría creer que Gossip administra la pauta, y no es así.
  *
  * Igual que la sección de Google: separada y abajo, para que nadie piense que
- * las campañas de arriba (las de Goossip) son las mismas.
+ * las campañas de arriba (las de Gossip) son las mismas.
  */
 
 interface Campaña {
@@ -114,7 +114,7 @@ export function MetaAds({ projectId }: { projectId: string }) {
             : '—'}
           pie={
             resumen.cpl
-              ? `${resumen.cpl.leads} leads entraron a Goossip · Meta reporta ${resumen.cpl.leadsSegunMeta}`
+              ? `${resumen.cpl.leads} leads entraron a Gossip · Meta reporta ${resumen.cpl.leadsSegunMeta}`
               : undefined
           }
         />
@@ -149,7 +149,7 @@ export function MetaAds({ projectId }: { projectId: string }) {
       )}
 
       <p className="text-[11px] text-[var(--color-muted-foreground)]">
-        Goossip solo lee esta cuenta. Para crear campañas o mover el presupuesto, entra a tu
+        Gossip solo lee esta cuenta. Para crear campañas o mover el presupuesto, entra a tu
         Administrador de anuncios de Meta.
       </p>
     </div>

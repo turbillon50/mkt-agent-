@@ -8,7 +8,7 @@ export const runtime = 'nodejs';
  * pantalla, buscables.
  *
  * Por qué son de (proyecto, usuario) y no solo del proyecto: en una agencia,
- * el hilo en el que alguien le dictó a Goossip el tono de una campaña es SUYO.
+ * el hilo en el que alguien le dictó a Gossip el tono de una campaña es SUYO.
  * Compartirlo con todo el equipo por omisión es publicar borradores que nadie
  * publicó. Lo que sí es del proyecto —las piezas, los posts, el conocimiento—
  * ya vive en sus propias tablas y se ve en sus propias pantallas.

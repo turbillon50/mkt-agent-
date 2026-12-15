@@ -95,7 +95,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string
       if (cabecera) mandar('texto', { delta: cabecera });
       // Los adjuntos ya se leyeron (eso pasó en `prepararTurno`); lo que sigue
       // es el modelo. Decirlo cambia "se colgó" por "está trabajando".
-      mandar('estado', { texto: 'Goossip está escribiendo…' });
+      mandar('estado', { texto: 'Gossip está escribiendo…' });
 
       let completo = cabecera;
       let textoFinal = cabecera;

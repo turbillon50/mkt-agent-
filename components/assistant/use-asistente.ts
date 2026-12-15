@@ -64,7 +64,7 @@ export interface Asistente {
   mensajes: MensajeUI[];
   conversationId: string | null;
   pensando: boolean;
-  /** "Goossip está leyendo brochure.pdf…" — lo que se enseña mientras trabaja. */
+  /** "Gossip está leyendo brochure.pdf…" — lo que se enseña mientras trabaja. */
   trabajando: string | null;
   enviar: (texto: string, extra?: EnvioExtra) => Promise<void>;
   detener: () => void;
@@ -77,9 +77,9 @@ export interface Asistente {
 
 /** Lo que se enseña mientras el servidor lee los adjuntos. */
 function fraseDeTrabajo(adjuntos: AdjuntoUI[]): string {
-  if (!adjuntos.length) return 'Goossip está pensando…';
-  if (adjuntos.length === 1) return `Goossip está leyendo ${adjuntos[0]!.nombre}…`;
-  return `Goossip está leyendo ${adjuntos.length} archivos…`;
+  if (!adjuntos.length) return 'Gossip está pensando…';
+  if (adjuntos.length === 1) return `Gossip está leyendo ${adjuntos[0]!.nombre}…`;
+  return `Gossip está leyendo ${adjuntos.length} archivos…`;
 }
 
 export function useAsistente(projectId: string | null): Asistente {

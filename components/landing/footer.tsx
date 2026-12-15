@@ -8,7 +8,7 @@ export function LandingFooter() {
           <div className="grid h-5 w-5 place-items-center rounded bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-secondary)] text-[10px] font-bold text-[#04130d]">
             G
           </div>
-          <span>Goossip · {new Date().getFullYear()}</span>
+          <span>Gossip · {new Date().getFullYear()}</span>
         </div>
         <div className="flex flex-wrap items-center gap-4">
           <Link href="/sign-in" className="hover:text-[var(--color-foreground)]">Entrar</Link>

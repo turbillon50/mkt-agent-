@@ -25,7 +25,7 @@ export function LegalShell({
         <span className="grid h-5 w-5 place-items-center rounded bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-secondary)] text-[10px] font-bold text-[#04130d]">
           G
         </span>
-        Goossip
+        Gossip
       </Link>
 
       <h1 className="mt-6 text-3xl font-semibold tracking-tight sm:text-4xl">{titulo}</h1>
@@ -39,7 +39,7 @@ export function LegalShell({
 
       <div className="mt-14 border-t border-[var(--color-border)] pt-6 text-xs text-[var(--color-muted-foreground)]">
         <p>
-          All Global Holding LLC · Goossip ·{' '}
+          All Global Holding LLC · Gossip ·{' '}
           <a href="mailto:luisdelator@vmomentums.info" className="hover:text-[var(--color-foreground)]">
             luisdelator@vmomentums.info
           </a>

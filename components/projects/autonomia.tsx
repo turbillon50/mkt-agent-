@@ -10,12 +10,12 @@ import { IconShield } from '@/components/icons';
 import { cn } from '@/lib/utils';
 
 /**
- * Cuánta libertad tiene Goossip en este proyecto, y qué se ha ganado.
+ * Cuánta libertad tiene Gossip en este proyecto, y qué se ha ganado.
  *
  * Dos cosas que esta pantalla deja claras porque son las que hacen que alguien
  * firme esto:
  *
- *   1. **Subir de nivel lo hace el dueño, no Goossip.** El contador SUGIERE
+ *   1. **Subir de nivel lo hace el dueño, no Gossip.** El contador SUGIERE
  *      cuando lleva N acciones seguidas sin corrección; el botón lo aprieta una
  *      persona. Un sistema que se da permisos a sí mismo por buen
  *      comportamiento es exactamente lo que nadie quiere firmar.
@@ -116,7 +116,7 @@ export function PanelAutonomia({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="flex items-center gap-2 text-sm font-semibold">
               <IconShield className="h-4 w-4 text-[var(--color-primary)]" />
-              Cuánto hace Goossip solo
+              Cuánto hace Gossip solo
             </h2>
             <Badge variant="outline" className="text-[10px]">
               {a.sinCorreccion} acciones sin que nadie corrija
@@ -215,10 +215,10 @@ export function PanelAutonomia({
         </CardContent>
       </Card>
 
-      {/* ------------------------------------------------- Goossip como empleado */}
+      {/* ------------------------------------------------- Gossip como empleado */}
       <Card>
         <CardContent className="space-y-3 py-4">
-          <h2 className="text-sm font-semibold">Goossip en los últimos {m.dias} días</h2>
+          <h2 className="text-sm font-semibold">Gossip en los últimos {m.dias} días</h2>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
             <Dato valor={m.piezasPublicadas} label="publicaciones" />
             <Dato valor={m.leadsContactados} label="leads contactados" />

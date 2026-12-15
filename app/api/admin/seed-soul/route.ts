@@ -77,7 +77,7 @@ export async function POST(req: NextRequest) {
       at: new Date().toISOString(),
       field: 'awakening',
       by: 'operator' as const,
-      note: 'Identity seeded from first conversation between Luis and Goossip.',
+      note: 'Identity seeded from first conversation between Luis and Gossip.',
     },
   ];
 

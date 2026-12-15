@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
  * Donde cae el invitado al terminar.
  *
  * A propósito no enseña ni el nombre del proyecto ni un botón para entrar a
- * Goossip: esta persona vino a hacer una cosa, ya la hizo, y no tiene por qué
+ * Gossip: esta persona vino a hacer una cosa, ya la hizo, y no tiene por qué
  * quedarse dentro de la cuenta de alguien más.
  */
 export default async function ListoPage({

@@ -19,7 +19,7 @@ export function Hero() {
         </h1>
 
         <p className="fade-up delay-200 mx-auto mt-6 max-w-2xl text-balance text-base text-[var(--color-foreground-muted)] sm:mt-8 sm:text-lg lg:text-xl">
-          Goossip recibe a la gente de tus anuncios, la califica, le contesta con tu tono y te
+          Gossip recibe a la gente de tus anuncios, la califica, le contesta con tu tono y te
           avisa cuando alguien está listo para comprar. Un proyecto, sus canales y su equipo.
         </p>
 

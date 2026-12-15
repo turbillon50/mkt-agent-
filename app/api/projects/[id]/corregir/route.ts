@@ -6,7 +6,7 @@ export const runtime = 'nodejs';
 export const maxDuration = 120;
 
 /**
- * "Corregir con Goossip": reescribe el texto para que pase la compuerta.
+ * "Corregir con Gossip": reescribe el texto para que pase la compuerta.
  *
  * Devuelve el texto nuevo; la pantalla lo pone en el editor y vuelve a pasar la
  * compuerta ella misma. Aquí NO se aprueba nada: corregir y aprobar son dos

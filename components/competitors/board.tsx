@@ -91,7 +91,7 @@ export function CompetitorsBoard() {
         <CardHeader>
           <CardTitle className="text-base">Agregar para comparar</CardTitle>
           <CardDescription>
-            Marca tus propias redes o sitio, y las de la competencia. Goossip trae el título y
+            Marca tus propias redes o sitio, y las de la competencia. Gossip trae el título y
             descripción pública de cada uno cada vez que entras a esta pantalla.
           </CardDescription>
         </CardHeader>

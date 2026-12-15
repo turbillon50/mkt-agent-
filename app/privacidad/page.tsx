@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { LegalShell, Seccion } from '@/components/legal/legal-shell';
 
 export const metadata: Metadata = {
-  title: 'Aviso de Privacidad — Goossip',
+  title: 'Aviso de Privacidad — Gossip',
   description:
-    'Qué datos recoge Goossip, para qué los usa, con quién los comparte y cómo pedir que se borren.',
+    'Qué datos recoge Gossip, para qué los usa, con quién los comparte y cómo pedir que se borren.',
 };
 
 export const dynamic = 'force-static';
@@ -13,7 +13,7 @@ export default function PrivacidadPage() {
   return (
     <LegalShell titulo="Aviso de Privacidad" actualizado="16 de septiembre de 2026">
       <p>
-        Goossip es un producto de <strong>All Global Holding LLC</strong>. Este aviso explica qué
+        Gossip es un producto de <strong>All Global Holding LLC</strong>. Este aviso explica qué
         datos recogemos, por qué, con quién los compartimos y cómo puedes pedir que los borremos.
         Escrito en español simple a propósito: si algo no se entiende, no sirve.
       </p>
@@ -41,7 +41,7 @@ export default function PrivacidadPage() {
         </p>
         <p>
           <strong>Del contenido que creas.</strong> Los textos, imágenes, campañas y calendarios
-          que produces dentro de Goossip.
+          que produces dentro de Gossip.
         </p>
         <p>
           <strong>De tus prospectos.</strong> Si conectas formularios de anuncios o un canal de
@@ -55,7 +55,7 @@ export default function PrivacidadPage() {
         <p>
           <strong>No recogemos</strong> datos de tarjetas ni cuentas bancarias, ni tu contraseña de
           ninguna red social. La autorización siempre ocurre en el sitio de la plataforma, nunca
-          dentro de Goossip.
+          dentro de Gossip.
         </p>
       </Seccion>
 
@@ -115,7 +115,7 @@ export default function PrivacidadPage() {
         <p>
           Puedes pedir acceso a tus datos, su corrección, su borrado, o que dejemos de usarlos.
           Puedes revocar el acceso a cualquier red conectada en dos lugares: desde la sección de
-          conexiones dentro de Goossip, o desde los ajustes de aplicaciones autorizadas de la
+          conexiones dentro de Gossip, o desde los ajustes de aplicaciones autorizadas de la
           propia plataforma.
         </p>
         <p>
@@ -130,14 +130,14 @@ export default function PrivacidadPage() {
         <p>
           Si cargas o recibes datos de otras personas — tus prospectos, tus clientes — tú eres
           responsable de tener el derecho de tratarlos y de haberles dado su propio aviso de
-          privacidad. Goossip actúa como encargado de esos datos y los trata únicamente según tus
+          privacidad. Gossip actúa como encargado de esos datos y los trata únicamente según tus
           instrucciones.
         </p>
       </Seccion>
 
       <Seccion n="9" titulo="Menores de edad">
         <p>
-          Goossip no está dirigido a menores de 18 años y no recogemos datos de menores a
+          Gossip no está dirigido a menores de 18 años y no recogemos datos de menores a
           sabiendas. Si detectamos una cuenta de un menor, la cerramos y borramos sus datos.
         </p>
       </Seccion>

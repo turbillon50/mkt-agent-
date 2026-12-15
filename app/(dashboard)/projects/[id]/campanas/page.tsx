@@ -98,7 +98,7 @@ export default async function CampanasPage({ params }: { params: Promise<{ id: s
         Corrida 11. Los anuncios de Meta van ANTES que los de Google porque es
         donde está la pauta de los clientes de hoy, y por lo mismo que los de
         Google: son de la cuenta del cliente, se leen de allá y se administran
-        allá. Goossip aquí solo contesta "¿cuánto llevo gastado y cuánto me está
+        allá. Gossip aquí solo contesta "¿cuánto llevo gastado y cuánto me está
         costando cada lead?", que es la pregunta de cada mañana.
       */}
       {metaAdsListo && (
@@ -115,7 +115,7 @@ export default async function CampanasPage({ params }: { params: Promise<{ id: s
       )}
 
       {/*
-        Los anuncios de Google son de la CUENTA de Google Ads, no de Goossip: se
+        Los anuncios de Google son de la CUENTA de Google Ads, no de Gossip: se
         leen de allá y se prenden y apagan allá. Van abajo y separados a
         propósito — mezclarlos con las campañas de arriba haría creer que
         borrarlas aquí las apaga en Google, que no es así.

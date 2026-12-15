@@ -24,11 +24,11 @@ import { enEscritorio, usePanelPrefs } from './panel-prefs';
 import { useAsistente } from './use-asistente';
 
 /**
- * Goossip SIEMPRE abierto: la tercera columna del escritorio.
+ * Gossip SIEMPRE abierto: la tercera columna del escritorio.
  *
  * Hasta la corrida 7 el Asistente era un cajón que se montaba ENCIMA del
  * contenido. Eso convertía cada pregunta en una interrupción: para ver tus
- * leads mientras Goossip te contesta sobre ellos había que cerrarlo. Aquí el
+ * leads mientras Gossip te contesta sobre ellos había que cerrarlo. Aquí el
  * panel es una columna de verdad —el contenido se reacomoda, no se tapa— y por
  * eso puede quedarse abierto todo el día sin estorbar.
  *
@@ -118,7 +118,7 @@ export function AssistantPanel({ inicialAutonomia }: { inicialAutonomia?: 'propo
   }, [prefs]);
 
   /**
-   * Cualquier pantalla le puede DICTAR algo a Goossip (`goossip:dictar`).
+   * Cualquier pantalla le puede DICTAR algo a Gossip (`goossip:dictar`).
    *
    * Lo trajo la corrida 7 para el botón "Generar pieza" de la auditoría de
    * marca, que vive tres componentes más abajo y en otro árbol. Ahí lo
@@ -189,8 +189,8 @@ export function AssistantPanel({ inicialAutonomia }: { inicialAutonomia?: 'propo
         <button
           type="button"
           onClick={prefs.desplegar}
-          aria-label="Abrir Goossip (Ctrl+K)"
-          title="Goossip · Ctrl+K"
+          aria-label="Abrir Gossip (Ctrl+K)"
+          title="Gossip · Ctrl+K"
           className="relative grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-[var(--color-brand-1)] to-[var(--color-brand-3)] text-white"
         >
           <IconSparkles className="h-4.5 w-4.5" />
@@ -205,7 +205,7 @@ export function AssistantPanel({ inicialAutonomia }: { inicialAutonomia?: 'propo
           )}
         </button>
         <span className="mt-1 text-[10px] [writing-mode:vertical-rl] text-[var(--color-muted-foreground)]">
-          Goossip
+          Gossip
         </span>
       </aside>
     );
@@ -214,7 +214,7 @@ export function AssistantPanel({ inicialAutonomia }: { inicialAutonomia?: 'propo
   return (
     <aside
       className="asistente-aside relative hidden shrink-0 border-l border-[var(--color-border)] bg-[var(--color-background-elevated)] panel:sticky panel:top-0 panel:flex panel:h-[100dvh] panel:w-[var(--asistente-w,360px)] panel:flex-col"
-      aria-label="Goossip"
+      aria-label="Gossip"
     >
       {/* El tirador del borde IZQUIERDO. Invisible hasta que lo tocas: una
           línea permanente se lee como un error de alineación. */}
@@ -233,7 +233,7 @@ export function AssistantPanel({ inicialAutonomia }: { inicialAutonomia?: 'propo
             <div className="flex items-center gap-1.5">
               <IconSparkles className="h-4 w-4 shrink-0 text-[var(--color-primary)]" />
               <h2 className="truncate text-sm font-semibold">
-                Goossip · {guia?.proyecto.nombre ?? active?.name ?? 'sin proyecto'}
+                Gossip · {guia?.proyecto.nombre ?? active?.name ?? 'sin proyecto'}
               </h2>
             </div>
           </div>
@@ -271,7 +271,7 @@ export function AssistantPanel({ inicialAutonomia }: { inicialAutonomia?: 'propo
           </div>
         </div>
 
-        {/* Los chips de contexto. El de la PANTALLA es el que faltaba: Goossip
+        {/* Los chips de contexto. El de la PANTALLA es el que faltaba: Gossip
             sabe dónde estás parado y por eso "dale seguimiento a este" ya no
             obliga a explicarle a qué. */}
         <div className="mt-2 flex flex-wrap items-center gap-1 text-[10px]">
@@ -302,7 +302,7 @@ export function AssistantPanel({ inicialAutonomia }: { inicialAutonomia?: 'propo
 
       {!projectId ? (
         <div className="flex flex-1 items-center justify-center p-6 text-center text-sm text-[var(--color-muted-foreground)]">
-          <p>Goossip siempre trabaja dentro de un proyecto. Elige uno en el menú.</p>
+          <p>Gossip siempre trabaja dentro de un proyecto. Elige uno en el menú.</p>
         </div>
       ) : historial ? (
         <div className="flex min-h-0 flex-1 flex-col">

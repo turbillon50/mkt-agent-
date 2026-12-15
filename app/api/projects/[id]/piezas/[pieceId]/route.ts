@@ -27,7 +27,7 @@ const ESTADOS: PieceState[] = [
  *      pieza publicada de vuelta a borrador.
  *   2. **La corrección se guarda como LECCIÓN.** Rechazar una pieza o pedirle
  *      cambios es exactamente el momento en que el cliente le está enseñando
- *      algo a Goossip, y es el único momento en que se guarda: los aciertos no
+ *      algo a Gossip, y es el único momento en que se guarda: los aciertos no
  *      se apuntan solos.
  *
  * `accion: 'aprobar' | 'descartar'` sigue funcionando: es lo que manda la

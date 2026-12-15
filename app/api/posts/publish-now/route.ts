@@ -10,7 +10,7 @@ export const maxDuration = 60;
  * CORRIDA 6: ya no hay camino alterno. Antes esta ruta tenía dos mitades —la
  * del proyecto por Composio y la de las "cuentas de la casa" con tokens del
  * entorno, que se encendía con `META_OWN_APP=true` y que además daba al `admin`
- * un atajo para publicar en la página de Goossip desde cualquier proyecto—.
+ * un atajo para publicar en la página de Gossip desde cualquier proyecto—.
  * Esa segunda mitad se fue entera.
  *
  * Por qué se fue y no se dejó apagada: era la única forma que le quedaba a un

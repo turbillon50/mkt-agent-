@@ -2,51 +2,54 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  /* Goossip Bloom — claro, premium, acento rosa. No todo dark. */
-  --color-background: #fbf7f8;
+  /* Gossip — sistema neutro y serio (Luis, 14-dic-2026): estudio de
+     marketing que no choca con la marca de cada cliente. Claro puro como
+     base, grafito para el modo oscuro, un solo acento: la tinta. */
+  --color-background: #f6f7f9;
   --color-background-elevated: #ffffff;
-  --color-foreground: #221821;
-  --color-foreground-muted: #6b5b66;
+  --color-foreground: #111214;
+  --color-foreground-muted: #5d626b;
 
   --color-card: #ffffff;
-  --color-card-elevated: #fffafb;
-  --color-card-foreground: #221821;
+  --color-card-elevated: #ffffff;
+  --color-card-foreground: #111214;
 
-  --color-muted: #f3e9ec;
-  --color-muted-foreground: #6b5b66;
+  --color-muted: #eef0f3;
+  --color-muted-foreground: #5d626b;
 
-  --color-border: #ecdde2;
-  --color-border-strong: #e0c9d2;
+  --color-border: #e4e6ea;
+  --color-border-strong: #d3d6dc;
 
   --color-input: #ffffff;
-  --color-ring: #d6336c;
+  --color-ring: #111214;
 
-  --color-primary: #d6336c;
+  --color-primary: #111214;
   --color-primary-foreground: #ffffff;
 
-  --color-secondary: #4a2f3f;
+  --color-secondary: #2a2d33;
   --color-secondary-foreground: #ffffff;
 
-  --color-accent: #fbe8ee;
-  --color-accent-foreground: #221821;
+  --color-accent: #eef0f3;
+  --color-accent-foreground: #111214;
 
-  --color-destructive: oklch(0.6 0.22 25);
+  --color-destructive: #c8372d;
   --color-destructive-foreground: #ffffff;
 
-  --color-success: #2ba87a;
-  --color-warning: #d6336c;
+  --color-success: #1f8a5b;
+  --color-warning: #b26a00;
 
-  /* Brand gradient — rosa profundo a ciruela */
-  --color-brand-1: #ff5d8f;
-  --color-brand-2: #d6336c;
-  --color-brand-3: #6b2545;
+  /* Antes eran el degradado rosa. Ahora tres tintas del mismo grafito:
+     todo lo que pintaba degradado de marca queda sobrio sin tocar cada pieza. */
+  --color-brand-1: #2a2d33;
+  --color-brand-2: #17181b;
+  --color-brand-3: #0b0c0e;
 
   --radius: 0.875rem;
   --radius-lg: 1.25rem;
   --radius-xl: 1.75rem;
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --font-sans: var(--font-texto), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
   /*
     Corte de las TRES COLUMNAS (corrida 8). El spec dice "escritorio ≥ 1280" y
@@ -83,10 +86,6 @@ body {
   padding-right: env(safe-area-inset-right);
   overflow-x: hidden;
   overscroll-behavior-x: none;
-  background-image:
-    radial-gradient(at 0% 0%, rgba(214, 51, 108, 0.06) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(107, 37, 69, 0.05) 0px, transparent 50%);
-  background-attachment: fixed;
 }
 
 button, a { touch-action: manipulation; }
@@ -116,35 +115,35 @@ button, a { touch-action: manipulation; }
 
 .btn-brand {
   position: relative;
-  background: linear-gradient(135deg, #ff5d8f 0%, #d6336c 60%, #6b2545 100%);
+  background: linear-gradient(135deg, #2a2d33 0%, #111214 60%, #0b0c0e 100%);
   color: #ffffff;
   isolation: isolate;
   transition: transform 200ms ease, box-shadow 200ms ease;
   box-shadow:
     0 1px 0 0 rgba(255, 255, 255, 0.25) inset,
     0 -1px 0 0 rgba(0, 0, 0, 0.08) inset,
-    0 4px 20px -4px rgba(214, 51, 108, 0.35);
+    0 4px 20px -4px rgba(17, 18, 20, 0.35);
 }
 .btn-brand:hover {
   transform: translateY(-1px);
   box-shadow:
     0 1px 0 0 rgba(255, 255, 255, 0.3) inset,
     0 -1px 0 0 rgba(0, 0, 0, 0.08) inset,
-    0 6px 28px -4px rgba(214, 51, 108, 0.45);
+    0 6px 28px -4px rgba(17, 18, 20, 0.45);
 }
 .btn-brand:active { transform: translateY(0); }
 
 .card-glow {
   background:
-    radial-gradient(140% 100% at 0% 0%, rgba(214, 51, 108, 0.04), transparent 55%),
+    radial-gradient(140% 100% at 0% 0%, rgba(17, 18, 20, 0.04), transparent 55%),
     var(--color-card);
   border: 1px solid var(--color-border);
-  box-shadow: 0 1px 2px rgba(34, 24, 33, 0.04), 0 8px 24px -12px rgba(214, 51, 108, 0.08);
+  box-shadow: 0 1px 2px rgba(34, 24, 33, 0.04), 0 8px 24px -12px rgba(17, 18, 20, 0.08);
   transition: border-color 200ms ease, box-shadow 200ms ease;
 }
 .card-glow:hover {
   border-color: var(--color-border-strong);
-  box-shadow: 0 1px 2px rgba(34, 24, 33, 0.05), 0 12px 32px -12px rgba(214, 51, 108, 0.14);
+  box-shadow: 0 1px 2px rgba(34, 24, 33, 0.05), 0 12px 32px -12px rgba(17, 18, 20, 0.14);
 }
 
 .card-premium {
@@ -194,12 +193,12 @@ button, a { touch-action: manipulation; }
 }
 .mesh::before {
   width: 520px; height: 520px;
-  background: radial-gradient(circle, #ff5d8f, transparent 70%);
+  background: radial-gradient(circle, #2a2d33, transparent 70%);
   top: -120px; left: 15%;
 }
 .mesh::after {
   width: 480px; height: 480px;
-  background: radial-gradient(circle, #6b2545, transparent 70%);
+  background: radial-gradient(circle, #0b0c0e, transparent 70%);
   bottom: -100px; right: 10%;
   animation-delay: -9s;
 }
@@ -274,7 +273,7 @@ h1, h2, h3, h4 {
 }
 
 ::selection {
-  background: rgba(214, 51, 108, 0.25);
+  background: rgba(17, 18, 20, 0.25);
   color: #221821;
 }
 
@@ -531,4 +530,86 @@ html[data-asistente-drag='si'] .asistente-aside {
   .piezas-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+
+/* ======================================================================
+   Gossip v2 — Ley de la Casa + Impeccable (14-dic-2026)
+   ====================================================================== */
+h1, h2, h3, .titulo {
+  font-family: var(--font-titulo), var(--font-sans);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+p, li { text-wrap: pretty; }
+
+/* Texto de marca: sólido. Impeccable marca el texto con degradado como señal de IA. */
+.brand-gradient {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: var(--color-foreground);
+  animation: none;
+}
+
+/* Botón principal: tinta con profundidad (Diales §8): degradado leve, brillo
+   de borde superior, sombra en 2 capas, hundimiento al presionar. */
+.btn-brand {
+  background: linear-gradient(180deg, #2a2d33 0%, #111214 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 1px 2px rgba(17, 18, 20, 0.12),
+    0 8px 24px -10px rgba(17, 18, 20, 0.35);
+  transition: transform 90ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-brand:hover {
+  transform: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 1px 2px rgba(17, 18, 20, 0.14),
+    0 10px 28px -10px rgba(17, 18, 20, 0.42);
+}
+.btn-brand:active {
+  transform: scale(0.96);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 1px rgba(17, 18, 20, 0.16);
+}
+button:not(:disabled):active, a[role='button']:active { transform: scale(0.97); }
+button, a[role='button'] { transition: transform 90ms cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* Fondos vivos: sin manchas de color. */
+.mesh::before, .mesh::after { display: none; }
+
+/* Líneas finas en todo. */
+.border, .border-t, .border-b, .border-l, .border-r { border-width: 1px; }
+
+/* Selección de texto neutra. */
+::selection { background: rgba(17, 18, 20, 0.14); }
+
+/* Foco visible y sobrio. */
+:focus-visible { outline: 2px solid var(--color-foreground); outline-offset: 2px; }
+
+/* Splash de la casa */
+#gossip-splash {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-content: center; justify-items: center; gap: 22px;
+  background: var(--color-background);
+  animation: gs-salida 420ms cubic-bezier(0.16, 1, 0.3, 1) 1100ms forwards;
+}
+#gossip-splash .gs-marca { display: flex; align-items: center; gap: 10px;
+  animation: gs-entrada 520ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+#gossip-splash .gs-g { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+  background: linear-gradient(180deg, #2a2d33, #111214); color: #fff; font-weight: 700; font-size: 18px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 8px 24px -10px rgba(17,18,20,.45); }
+#gossip-splash .gs-nombre { font-family: var(--font-titulo), var(--font-sans); font-size: 26px; font-weight: 600;
+  letter-spacing: -0.03em; color: var(--color-foreground); }
+#gossip-splash .gs-linea { width: 120px; height: 2px; border-radius: 2px; background: var(--color-border); overflow: hidden; }
+#gossip-splash .gs-linea span { display: block; width: 40%; height: 100%; background: var(--color-foreground);
+  animation: gs-carga 900ms cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+@keyframes gs-entrada { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes gs-carga { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+@keyframes gs-salida { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+@media (prefers-reduced-motion: reduce) {
+  #gossip-splash { animation-delay: 300ms; }
+  #gossip-splash .gs-marca, #gossip-splash .gs-linea span { animation: none; }
 }

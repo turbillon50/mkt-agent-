@@ -133,7 +133,7 @@ export async function GET(req: NextRequest) {
 function mensajeAmable(e: unknown): string {
   const raw = e instanceof Error ? e.message : String(e);
   if (/Multiple connected accounts/i.test(raw)) return 'Había intentos anteriores sin terminar. Vuelve a dar Conectar.';
-  if (/unauthorized|401|api key/i.test(raw)) return 'Goossip no pudo hablar con el proveedor de conexiones. Avísanos.';
+  if (/unauthorized|401|api key/i.test(raw)) return 'Gossip no pudo hablar con el proveedor de conexiones. Avísanos.';
   if (/no está disponible/i.test(raw)) return raw;
   console.error('[composio/start]', raw);
   return 'No se pudo iniciar la conexión. Intenta de nuevo.';

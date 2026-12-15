@@ -129,7 +129,7 @@ async function conectar(
     case 'sitio': {
       // El token viaja DENTRO de la URL que el usuario pega en su sitio, así
       // que tiene que poder verlo: no es un secreto de terceros, es la puerta
-      // de entrada que Goossip le genera y que puede rehacer cuando quiera.
+      // de entrada que Gossip le genera y que puede rehacer cuando quiera.
       const token = randomBytes(24).toString('base64url');
       await saveConnection({
         orgId: ctx.orgId,
@@ -170,7 +170,7 @@ export async function DELETE(
   const { orgId, project, clerkUserId, user } = gate.ctx;
 
   // Lo de Composio se borra TAMBIÉN allá. Quitarlo solo de nuestra tabla
-  // dejaría al cliente con un permiso vivo en Facebook que Goossip ya no
+  // dejaría al cliente con un permiso vivo en Facebook que Gossip ya no
   // enseña: lo peor de los dos mundos.
   let borradaEnComposio = false;
   try {

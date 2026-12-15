@@ -11,7 +11,7 @@ import type { MensajeUI } from './use-asistente';
 /**
  * El hilo: lo dicho y lo hecho.
  *
- * Las respuestas son RICAS y no un bloque de texto, porque lo que Goossip
+ * Las respuestas son RICAS y no un bloque de texto, porque lo que Gossip
  * devuelve casi nunca es una frase: son tres piezas para elegir, una tabla de
  * leads o una publicación que ya salió. Una pieza que solo se puede ver
  * abriéndola en otra pestaña es una pieza que nadie aprueba.
@@ -146,7 +146,7 @@ export function Hilo({ mensajes, pensando, trabajando, vacio, projectId }: Props
       ))}
 
       {/*
-        El "está trabajando" dice QUÉ está haciendo cuando se sabe. "Goossip
+        El "está trabajando" dice QUÉ está haciendo cuando se sabe. "Gossip
         está leyendo brochure.pdf…" es información; "Cargando…" es un reloj de
         arena con otra tipografía.
       */}

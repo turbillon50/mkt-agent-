@@ -24,7 +24,7 @@ export default async function AjustesPage({ params }: { params: Promise<{ id: st
 
       {/*
         La autonomía va ARRIBA de los ajustes de siempre. Es la decisión más
-        grande que se toma en esta pantalla —cuánto puede hacer Goossip sin
+        grande que se toma en esta pantalla —cuánto puede hacer Gossip sin
         preguntar— y tenerla al final, después de la ciudad y el sitio web, la
         enterraba.
       */}

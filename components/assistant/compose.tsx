@@ -224,7 +224,7 @@ export function Compose({
       texto: limpio,
       adjuntos: adjuntos.listos,
       // Solo se mandan las menciones que SIGUEN escritas. Si alguien borró
-      // "@Ana" del texto, mandar su ficha al modelo haría que Goossip conteste
+      // "@Ana" del texto, mandar su ficha al modelo haría que Gossip conteste
       // sobre alguien que el usuario ya había quitado.
       menciones: menciones.filter((m) => limpio.includes(`@${m.etiqueta}`)),
       autonomia,
@@ -257,7 +257,7 @@ export function Compose({
         e.preventDefault();
         // Escape cierra el MENÚ, no el panel. Se para la propagación porque el
         // panel también escucha Escape: sin esto, quitar el menú de menciones
-        // te cerraba Goossip entero.
+        // te cerraba Gossip entero.
         e.stopPropagation();
         setDisparador(null);
         return;
@@ -413,7 +413,7 @@ export function Compose({
           onPaste={alPegar}
           rows={compacto ? 2 : 3}
           placeholder={placeholder}
-          aria-label="Mensaje para Goossip"
+          aria-label="Mensaje para Gossip"
           className="w-full resize-none rounded-lg border border-[var(--color-border)] bg-[var(--color-card)] px-3 py-2.5 text-sm leading-relaxed focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-ring)]"
         />
 
@@ -520,8 +520,8 @@ export function Compose({
             <select
               value={autonomia}
               onChange={(e) => onAutonomia(e.target.value as 'propone' | 'publica')}
-              aria-label="Qué tanto puede hacer Goossip solo"
-              title="Qué tanto puede hacer Goossip solo"
+              aria-label="Qué tanto puede hacer Gossip solo"
+              title="Qué tanto puede hacer Gossip solo"
               className="rounded-md border border-[var(--color-border)] bg-[var(--color-card)] px-1.5 py-1 text-[11px] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-ring)]"
             >
               <option value="propone">Propone</option>

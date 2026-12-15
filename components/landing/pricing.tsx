@@ -58,7 +58,7 @@ export function Pricing() {
             Plan simple, <span className="brand-gradient">honesto</span>
           </h2>
           <p className="mt-4 text-base text-[var(--color-muted-foreground)]">
-            Goossip apenas está empezando. Mientras tanto es gratis para quien lo quiera usar.
+            Gossip apenas está empezando. Mientras tanto es gratis para quien lo quiera usar.
           </p>
         </div>
 

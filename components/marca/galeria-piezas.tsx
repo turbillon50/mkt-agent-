@@ -235,12 +235,12 @@ export function GaleriaPiezas({
    * "Pedir cambios" OBLIGA a escribir cuáles.
    *
    * Sin el porqué no es una corrección, es un no — y es justo el texto que se
-   * guarda como lección del proyecto para que Goossip no repita el error. Un
+   * guarda como lección del proyecto para que Gossip no repita el error. Un
    * rechazo mudo no le enseña nada a nadie.
    */
   const pedirCambios = useCallback(
     async (id: string) => {
-      const comentario = window.prompt('¿Qué quieres distinto? Esto se lo guardo a Goossip como lección.');
+      const comentario = window.prompt('¿Qué quieres distinto? Esto se lo guardo a Gossip como lección.');
       if (comentario === null) return;
       if (comentario.trim().length < 3) {
         toast.push({ title: 'Dime qué cambiar', variant: 'error' });
@@ -401,7 +401,7 @@ export function GaleriaPiezas({
                 />
               ) : (
                 <p className="rounded-md bg-[var(--color-accent)]/60 px-3 py-2 text-xs text-[var(--color-muted-foreground)]">
-                  Goossip escribirá un titular y un copy diferentes para cada red.
+                  Gossip escribirá un titular y un copy diferentes para cada red.
                 </p>
               )}
               <Input

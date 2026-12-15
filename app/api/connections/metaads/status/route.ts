@@ -18,7 +18,7 @@ export const dynamic = 'force-dynamic';
  *               sí es verde.
  *
  * Sin el paso de en medio, la ventana se quedaría abierta mirando a Facebook
- * mientras la respuesta que falta la tiene que dar el usuario en Goossip.
+ * mientras la respuesta que falta la tiene que dar el usuario en Gossip.
  *
  * Nunca devuelve el token: lo que sale son ids públicos, nombres y booleanos.
  */

@@ -12,7 +12,7 @@ import { CONNECTION_STATE_LABEL } from '@/src/projects/types';
  * La regla que la define, y que es lo que Luis señaló: **nada se esconde por no
  * estar conectado.** El Inicio viejo enseñaba una lista de pendientes; lo que
  * un cliente nuevo veía era "te falta esto, te falta lo otro" y nunca supo que
- * Goossip habla con veinticuatro cosas. Aquí están las veinticuatro: las verdes
+ * Gossip habla con veinticuatro cosas. Aquí están las veinticuatro: las verdes
  * porque ya están, las de acento porque se pueden conectar HOY con un clic, y
  * las apagadas porque todavía no — y esas también se ven, porque saber que
  * TikTok viene es parte de saber qué compraste.

@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { IconClose, IconLogoMark } from '@/components/icons';
+import { IconClose, IconLogoMark, IconMenu } from '@/components/icons';
+import { UserButton } from '@clerk/nextjs';
 import { Sidebar } from './sidebar';
 import { BottomTabBar } from './bottom-tab-bar';
 import { ProjectsProvider } from './projects-provider';
@@ -11,6 +12,9 @@ import { AssistantPanel } from './assistant/assistant-panel';
 import { panelBoot, PANEL_DEFAULT } from './assistant/panel-prefs';
 import { SIDEBAR_BOOT } from './sidebar-prefs';
 import { cn } from '@/lib/utils';
+
+const clerkPK = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ?? '';
+const clerkListo = /^pk_(test|live)_[A-Za-z0-9_-]{10,}$/.test(clerkPK) && !clerkPK.includes('REPLACE_ME');
 
 /** Lo que el servidor sabe del panel antes de que el navegador diga nada. */
 export interface PanelInicial {
@@ -59,7 +63,7 @@ export function AppShell({
       */}
       <script dangerouslySetInnerHTML={{ __html: SIDEBAR_BOOT }} />
       {/*
-        Lo mismo para el panel de Goossip, con una diferencia: aquí el valor de
+        Lo mismo para el panel de Gossip, con una diferencia: aquí el valor de
         respaldo lo manda el SERVIDOR (`users.settings`). `localStorage` no
         existe la primera vez que alguien entra desde otra máquina, y ahí es
         donde el panel tiene que nacer como lo dejó, no en 360 px.
@@ -74,18 +78,24 @@ export function AppShell({
       />
       <div className="flex min-h-screen flex-col lg:flex-row">
         {/* Barra superior en móvil — respeta el notch/isla dinámica de verdad */}
-        <header className="header-safe sticky top-0 z-30 flex items-center justify-between border-b border-[var(--color-border)] bg-[var(--color-background)]/90 backdrop-blur-xl lg:hidden">
-          <div className="flex items-center gap-2 px-4 py-3">
-            <div className="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-[var(--color-brand-1)] to-[var(--color-brand-3)] text-white">
-              <IconLogoMark className="h-4 w-4" />
+        <header className="header-safe sticky top-0 z-30 grid grid-cols-[48px_1fr_48px] items-center border-b border-[var(--color-border)] bg-[var(--color-background)]/85 px-2 backdrop-blur-xl lg:hidden">
+          <button
+            type="button"
+            aria-label="Abrir el menú"
+            onClick={() => setOpen(true)}
+            className="grid h-12 w-12 place-items-center rounded-xl text-[var(--color-foreground)]"
+          >
+            <IconMenu className="h-5 w-5" />
+          </button>
+          <div className="flex items-center justify-center gap-2 py-3">
+            <div className="grid h-6 w-6 place-items-center rounded-md bg-[var(--color-foreground)] text-white">
+              <IconLogoMark className="h-3.5 w-3.5" />
             </div>
-            <span className="text-lg font-semibold tracking-tight brand-gradient">goossip</span>
+            <span className="text-[17px] font-semibold tracking-tight">Gossip</span>
           </div>
-          {orgName && (
-            <span className="max-w-[45%] truncate px-4 py-3 text-xs text-[var(--color-muted-foreground)]">
-              {orgName}
-            </span>
-          )}
+          <div className="grid h-12 w-12 place-items-center">
+            {clerkListo ? <UserButton /> : null}
+          </div>
         </header>
 
         {/*
@@ -138,9 +148,9 @@ export function AppShell({
         <BottomTabBar onMore={() => setOpen(true)} />
 
         {/*
-          Goossip vive AQUÍ, en el shell, y no en una sección: por eso está en
+          Gossip vive AQUÍ, en el shell, y no en una sección: por eso está en
           las diez pantallas. Va dentro del `ProjectsProvider` porque siempre es
-          el Goossip de un proyecto — el activo.
+          el Gossip de un proyecto — el activo.
 
           Son DOS montajes y uno solo se ve a la vez, lo decide CSS:
           · `AssistantPanel` es la tercera columna, de 1280 px para arriba. Es

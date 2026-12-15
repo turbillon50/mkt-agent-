@@ -18,9 +18,9 @@ import {
  *
  * Dos formas de meter gente, y son distintas a propósito:
  *
- *   · INVITAR — la persona entra a Goossip, a este proyecto, con un rol. Se usa
+ *   · INVITAR — la persona entra a Gossip, a este proyecto, con un rol. Se usa
  *     para quien va a trabajar aquí.
- *   · ENLACE DE CONEXIÓN — la persona NO entra a Goossip. Abre un enlace, da
+ *   · ENLACE DE CONEXIÓN — la persona NO entra a Gossip. Abre un enlace, da
  *     permiso a su Facebook y se acabó. Es para el community manager del
  *     cliente, que no tiene por qué ver los leads de nadie.
  */
@@ -257,7 +257,7 @@ export function TeamBoard({ projectId }: { projectId: string }) {
                   <h2 className="font-medium">Pedirle a alguien que conecte su Facebook</h2>
                   <p className="text-xs text-[var(--color-muted-foreground)]">
                     Mándale este enlace. Da permiso a su página y listo — no entra al resto de
-                    Goossip. Sirve una vez y dura {horas} horas.
+                    Gossip. Sirve una vez y dura {horas} horas.
                   </p>
                 </div>
                 <Button variant="outline" disabled={trabajando} onClick={() => void crearEnlace()}>

@@ -200,7 +200,7 @@ export function Sala({
     }
   }, [projectId, elegida, revisar, toast]);
 
-  // --- corregir con Goossip --------------------------------------------------
+  // --- corregir con Gossip --------------------------------------------------
   const corregir = useCallback(async () => {
     setCorrigiendo(true);
     try {

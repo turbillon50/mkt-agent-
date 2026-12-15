@@ -2,20 +2,23 @@ import './globals.css';
 import { ClerkProvider } from '@clerk/nextjs';
 import { esMX } from '@clerk/localizations';
 import type { Metadata, Viewport } from 'next';
-import { GeistSans } from 'geist/font/sans';
-import { GeistMono } from 'geist/font/mono';
+import { Instrument_Sans, Schibsted_Grotesk } from 'next/font/google';
+
+const texto = Instrument_Sans({ subsets: ['latin'], variable: '--font-texto', display: 'swap' });
+const titulo = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-titulo', display: 'swap' });
 import { isClerkConfigured } from '@/lib/clerk-config';
 import { PWABoot } from '@/components/pwa';
 import { ToastProvider } from '@/components/ui/toast-provider';
+import { TAMANO_BOOT } from '@/components/tamano-letra';
 
 export const metadata: Metadata = {
-  title: 'Goossip — Tu agente social autónomo',
-  description: 'Goossip AI: planea, redacta, publica y aprende en tus redes 24/7.',
-  applicationName: 'Goossip',
+  title: 'Gossip — Tu estudio de campañas',
+  description: 'Crea, planea y publica tus campañas en cada red, con el estilo de cada una.',
+  applicationName: 'Gossip',
   manifest: '/manifest.webmanifest',
   appleWebApp: {
     capable: true,
-    title: 'Goossip',
+    title: 'Gossip',
     statusBarStyle: 'black-translucent',
   },
   formatDetection: { telephone: false },
@@ -25,7 +28,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0c0a18',
+  themeColor: '#f6f7f9',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -37,9 +40,29 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="es"
       suppressHydrationWarning
-      className={`${GeistSans.variable} ${GeistMono.variable}`}
+      className={`${texto.variable} ${titulo.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: TAMANO_BOOT }} />
+      </head>
       <body className="min-h-screen antialiased">
+        {/*
+          Splash de la casa (Ley de la Casa §1): la marca al centro y una línea
+          que carga. Es HTML puro, se pinta en el cuadro cero, sale sola y se
+          salta una vez por sesión. Respeta "menos movimiento".
+        */}
+        <div id="gossip-splash" aria-hidden="true">
+          <div className="gs-marca">
+            <span className="gs-g">G</span>
+            <span className="gs-nombre">Gossip</span>
+          </div>
+          <span className="gs-linea"><span /></span>
+        </div>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem('gossip:splash')){document.getElementById('gossip-splash').remove()}else{sessionStorage.setItem('gossip:splash','1')}}catch(e){}`,
+          }}
+        />
         <ToastProvider>
           {children}
           <PWABoot />

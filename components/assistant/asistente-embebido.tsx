@@ -210,7 +210,7 @@ export function AsistenteEmbebido({
           ))}
 
           {pensando && (
-            <p className="text-xs text-[var(--color-muted-foreground)]">Goossip está trabajando…</p>
+            <p className="text-xs text-[var(--color-muted-foreground)]">Gossip está trabajando…</p>
           )}
           <div ref={finRef} />
         </div>

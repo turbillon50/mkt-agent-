@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { LegalShell, Seccion } from '@/components/legal/legal-shell';
 
 export const metadata: Metadata = {
-  title: 'Términos del Servicio — Goossip',
-  description: 'Las reglas de uso de Goossip: qué hace, qué puedes hacer con él y qué no.',
+  title: 'Términos del Servicio — Gossip',
+  description: 'Las reglas de uso de Gossip: qué hace, qué puedes hacer con él y qué no.',
 };
 
 export const dynamic = 'force-static';
@@ -12,19 +12,19 @@ export default function TerminosPage() {
   return (
     <LegalShell titulo="Términos del Servicio" actualizado="16 de septiembre de 2026">
       <p>
-        Estos términos rigen el uso de Goossip, un producto de{' '}
+        Estos términos rigen el uso de Gossip, un producto de{' '}
         <strong>All Global Holding LLC</strong>, disponible en vliving.life. Al crear una cuenta
         aceptas lo que sigue.
       </p>
 
-      <Seccion n="1" titulo="Qué es Goossip">
+      <Seccion n="1" titulo="Qué es Gossip">
         <p>
           Una herramienta de marketing. Conecta las cuentas de redes sociales que tú autorizas,
           publica en ellas el contenido que tú apruebas, recibe los mensajes y prospectos que esas
           cuentas generan, y te ayuda a organizarlos y responderlos.
         </p>
         <p>
-          Goossip no compra publicidad por su cuenta, no publica sin tu autorización previa y no
+          Gossip no compra publicidad por su cuenta, no publica sin tu autorización previa y no
           opera cuentas que no te pertenezcan o que no administres legítimamente.
         </p>
       </Seccion>
@@ -44,7 +44,7 @@ export default function TerminosPage() {
           básico y publicar el contenido que tú apruebas.
         </p>
         <p>
-          Puedes revocar ese permiso cuando quieras, desde la sección de conexiones de Goossip o
+          Puedes revocar ese permiso cuando quieras, desde la sección de conexiones de Gossip o
           desde los ajustes de la propia plataforma. Al revocarlo, borramos los tokens
           correspondientes.
         </p>
@@ -56,14 +56,14 @@ export default function TerminosPage() {
 
       <Seccion n="4" titulo="Reglas de las plataformas">
         <p>
-          El uso de Goossip está sujeto además a los términos de cada red que conectes. No puedes
-          usar Goossip para saltarte sus reglas: nada de spam, cuentas falsas, interacción
+          El uso de Gossip está sujeto además a los términos de cada red que conectes. No puedes
+          usar Gossip para saltarte sus reglas: nada de spam, cuentas falsas, interacción
           artificial, contenido engañoso, ni automatización que esas plataformas prohíban.
         </p>
       </Seccion>
 
       <Seccion n="5" titulo="Uso aceptable">
-        <p>No puedes usar Goossip para:</p>
+        <p>No puedes usar Gossip para:</p>
         <ul className="list-disc space-y-1 pl-5">
           <li>Publicar contenido ilegal, violento, de odio, sexual con menores, o que acose a alguien.</li>
           <li>Enviar mensajes masivos no solicitados a personas que no te dieron sus datos.</li>
@@ -75,7 +75,7 @@ export default function TerminosPage() {
 
       <Seccion n="6" titulo="Tu contenido">
         <p>
-          Lo que subes y lo que Goossip genera para ti es tuyo. Nos das únicamente el permiso
+          Lo que subes y lo que Gossip genera para ti es tuyo. Nos das únicamente el permiso
           técnico necesario para almacenarlo, procesarlo y publicarlo donde tú indiques. No lo
           usamos para otra cosa, no lo vendemos y no entrenamos modelos propios con él.
         </p>
@@ -87,7 +87,7 @@ export default function TerminosPage() {
 
       <Seccion n="7" titulo="Contenido generado por inteligencia artificial">
         <p>
-          Goossip produce borradores con modelos de lenguaje. Esos borradores pueden contener
+          Gossip produce borradores con modelos de lenguaje. Esos borradores pueden contener
           errores. La revisión y la aprobación antes de publicar son tuyas, y la responsabilidad
           por lo publicado también.
         </p>
@@ -105,7 +105,7 @@ export default function TerminosPage() {
         <p>
           Trabajamos para que el servicio esté siempre arriba, pero no garantizamos operación
           ininterrumpida. Dependemos de plataformas de terceros que pueden cambiar sus reglas, sus
-          límites o sus interfaces sin avisarnos, y eso puede afectar funciones de Goossip.
+          límites o sus interfaces sin avisarnos, y eso puede afectar funciones de Gossip.
         </p>
       </Seccion>
 

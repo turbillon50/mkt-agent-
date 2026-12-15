@@ -96,7 +96,7 @@ export function QueueBoard() {
       <header>
         <h1 className="text-2xl font-semibold">Automatizaciones</h1>
         <p className="text-sm text-[var(--color-muted-foreground)]">
-          Todo lo que Goossip quiere hacer pasa por aquí antes de salir. El runner corre cada
+          Todo lo que Gossip quiere hacer pasa por aquí antes de salir. El runner corre cada
           minuto y solo ejecuta lo aprobado o lo automático.
         </p>
       </header>

@@ -17,7 +17,7 @@ const TODAS = ['instagram', 'facebook', 'tiktok', 'x', 'youtube', 'linkedin', 't
 
 /**
  * Las redes donde publica este proyecto. Se conectan con el login de cada red
- * (Upload-Post) y desde ahí Goossip publica con el estilo de cada una.
+ * (Upload-Post) y desde ahí Gossip publica con el estilo de cada una.
  */
 export function RedesPublicacion({ projectId }: { projectId: string }) {
   const [redes, setRedes] = useState<Record<string, string> | null>(null);

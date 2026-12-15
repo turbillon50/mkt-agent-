@@ -30,7 +30,7 @@ import { normalizeXHandle } from '@/src/projects/account-selection';
  *
  * Todo lo que se conecta pasa por Composio con su app administrada: el usuario
  * aprieta "Conectar", ve la pantalla de permisos del proveedor y vuelve. No hay
- * app de developer de Goossip de por medio, ni tokens que nadie copie a mano.
+ * app de developer de Gossip de por medio, ni tokens que nadie copie a mano.
  *
  * El orden y el estado los decide el SERVIDOR. Aquí solo se pinta lo que llega
  * y se disparan las acciones. Cero notas internas: si algo no está listo dice
@@ -316,7 +316,7 @@ export function ConnectionsBoard({
       // La ventana de permisos se abre APARTE y esta pantalla se queda donde
       // está. Quien conecta no pierde su lugar, y si el proveedor manda a la
       // persona a iniciar sesión —pasa con Slack y con Google— el regreso no
-      // depende de que el navegador acierte a volver a Goossip.
+      // depende de que el navegador acierte a volver a Gossip.
       const ventana = window.open(
         data.redirectUrl,
         `goossip-conexion-${canal}`,
@@ -507,7 +507,7 @@ export function ConnectionsBoard({
                     {typeof e.detalle?.canal === 'string' && ` · ${e.detalle.canal}`}
                   </span>
                   <span className="shrink-0 text-[var(--color-muted-foreground)]">
-                    {e.quien ?? 'Goossip'} ·{' '}
+                    {e.quien ?? 'Gossip'} ·{' '}
                     {new Date(e.cuando).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' })}
                   </span>
                 </li>
@@ -602,7 +602,7 @@ function XAccountSwitchDialog({
               {busy ? 'Generando enlace…' : `Generar enlace para ${normalized ?? 'esa cuenta'}`}
             </Button>
             <p className="text-[11px] text-[var(--color-muted-foreground)]">
-              Goossip comprobará el @ real antes de aceptar la conexión. Si X devuelve otro,
+              Gossip comprobará el @ real antes de aceptar la conexión. Si X devuelve otro,
               lo rechazará y retirará automáticamente.
             </p>
           </>
@@ -662,7 +662,7 @@ function XAccountSwitchDialog({
             </div>
 
             <p className="text-[11px] text-[var(--color-muted-foreground)]">
-              Si al terminar la ventana de incógnito pide iniciar sesión en Goossip, ciérrala y
+              Si al terminar la ventana de incógnito pide iniciar sesión en Gossip, ciérrala y
               vuelve aquí: esta pantalla completa la verificación. No autorices si X muestra otro
               @usuario. Si X insiste con una sesión vieja, repite el enlace en un perfil Invitado
               de Chrome.
@@ -855,7 +855,7 @@ function IconoPropio({ slug }: { slug: string }) {
 }
 
 // ---------------------------------------------------------------------------
-// Lo que se abre al ajustar los canales propios de Goossip
+// Lo que se abre al ajustar los canales propios de Gossip
 // ---------------------------------------------------------------------------
 
 function Detalle({

@@ -205,7 +205,7 @@ export function TableroProspeccion({ projectId }: { projectId: string }) {
             )}
             {via === 'places' && (
               <Badge variant="outline" className="text-[10px]">
-                sale por la cuenta de Goossip · conecta Google Maps para usar la tuya
+                sale por la cuenta de Gossip · conecta Google Maps para usar la tuya
               </Badge>
             )}
             {via === null && (

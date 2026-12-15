@@ -16,7 +16,7 @@ import { useToast } from '@/components/ui/toast-provider';
  * cosas: casi nadie tiene su manual de marca a la mano, pero TODO EL MUNDO
  * tiene su logo. Se sube el logo, el sistema lo mira y propone, y el usuario
  * corrige lo que no le cuadre. Pedirle seis hex de entrada es pedirle que abra
- * Illustrator antes de poder usar Goossip.
+ * Illustrator antes de poder usar Gossip.
  *
  * Lo que la propuesta NO hace es guardarse sola: mientras el usuario no
  * apriete "Guardar el kit", la marca del proyecto no ha cambiado. Una marca que
@@ -126,7 +126,7 @@ export function BrandKitBoard({
       });
       const d = await r.json();
       if (!r.ok) throw new Error(d?.error ?? 'No se pudo guardar.');
-      toast.push({ title: 'Kit guardado', description: 'Todo lo que Goossip haga para este proyecto lo va a usar.', variant: 'success' });
+      toast.push({ title: 'Kit guardado', description: 'Todo lo que Gossip haga para este proyecto lo va a usar.', variant: 'success' });
     } catch (e) {
       toast.push({ title: 'No se pudo guardar', description: e instanceof Error ? e.message : undefined, variant: 'error' });
     } finally {

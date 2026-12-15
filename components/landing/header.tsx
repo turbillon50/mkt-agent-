@@ -10,7 +10,7 @@ export function LandingHeader() {
             <IconLogoMark className="relative z-10 h-5 w-5" />
             <span className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent" />
           </div>
-          <span className="text-[1.4rem] font-semibold leading-none tracking-tight brand-gradient">goossip</span>
+          <span className="text-[1.4rem] font-semibold leading-none tracking-tight brand-gradient">gossip</span>
         </Link>
         <nav className="hidden items-center gap-7 text-sm text-[var(--color-foreground-muted)] md:flex">
           <a href="#features" className="transition-colors hover:text-[var(--color-foreground)]">Funciones</a>

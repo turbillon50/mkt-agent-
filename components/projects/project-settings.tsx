@@ -194,7 +194,7 @@ export function ProjectSettings({
 
               La QA del 16-sep encontró los 4 avisos de MOMENTUM en `failed`
               porque este proyecto no tenía teléfono y no había ningún otro
-              camino. Ahora hay dos y Goossip baja al que exista — pero alguien
+              camino. Ahora hay dos y Gossip baja al que exista — pero alguien
               tiene que poder llenarlos, y este es el lugar.
             */}
             <Campo

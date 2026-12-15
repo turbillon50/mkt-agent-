@@ -205,7 +205,7 @@ export function Compuerta({
                 onClick={onCorregir}
                 disabled={corrigiendo || revisando}
               >
-                {corrigiendo ? 'Corrigiendo…' : 'Corregir con Goossip'}
+                {corrigiendo ? 'Corrigiendo…' : 'Corregir con Gossip'}
               </Button>
             )}
 

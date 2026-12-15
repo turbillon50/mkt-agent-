@@ -12,13 +12,14 @@ import { cn } from '@/lib/utils';
 import { OrgSwitcher } from './orgs/org-switcher';
 import { ProjectNav } from './project-nav';
 import { useSidebarPrefs } from './sidebar-prefs';
+import { TamanoLetra } from './tamano-letra';
 
 const clerkPK = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ?? '';
 const isClerkConfiguredClient =
   /^pk_(test|live)_[A-Za-z0-9_-]{10,}$/.test(clerkPK) && !clerkPK.includes('REPLACE_ME');
 
 /**
- * El menú lateral, de arriba abajo, ES la arquitectura de Goossip:
+ * El menú lateral, de arriba abajo, ES la arquitectura de Gossip:
  *
  *   ORGANIZACIÓN → PROYECTO → las secciones de ESE proyecto
  *
@@ -107,8 +108,8 @@ export function Sidebar({
             <Link
               href="/admin"
               onClick={onNavigate}
-              title="Administración de Goossip"
-              aria-label="Administración de Goossip"
+              title="Administración de Gossip"
+              aria-label="Administración de Gossip"
               className="sidebar-solo-abierto grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[var(--color-muted-foreground)] transition-colors hover:bg-[var(--color-accent)] hover:text-[var(--color-primary)]"
             >
               <IconShield className="h-4 w-4" />
@@ -176,11 +177,14 @@ function Usuario() {
     user?.fullName ?? user?.username ?? user?.primaryEmailAddress?.emailAddress ?? null;
 
   return (
-    <div className="sidebar-fila flex min-w-0 flex-1 items-center gap-2">
-      <UserButton />
-      <span className="sidebar-label min-w-0 flex-1 truncate text-xs text-[var(--color-muted-foreground)]">
-        {isLoaded ? (nombre ?? 'Tu cuenta') : ''}
-      </span>
+    <div className="sidebar-fila flex min-w-0 flex-1 flex-col gap-2">
+      <TamanoLetra />
+      <div className="flex min-w-0 items-center gap-2">
+        <UserButton />
+        <span className="sidebar-label min-w-0 flex-1 truncate text-xs text-[var(--color-muted-foreground)]">
+          {isLoaded ? (nombre ?? 'Tu cuenta') : ''}
+        </span>
+      </div>
     </div>
   );
 }

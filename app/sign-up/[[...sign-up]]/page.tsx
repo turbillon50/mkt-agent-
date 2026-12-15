@@ -24,7 +24,7 @@ export default async function Page() {
             <div className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-[var(--color-brand-1)] to-[var(--color-brand-3)] text-white">
               <IconLogoMark className="h-4 w-4" />
             </div>
-            <span className="text-xl font-semibold tracking-tight brand-gradient">goossip</span>
+            <span className="text-xl font-semibold tracking-tight brand-gradient">gossip</span>
           </Link>
           <Link
             href="/"
@@ -49,7 +49,7 @@ export default async function Page() {
               Empieza a operar tus redes <span className="brand-gradient">en automático</span>
             </h1>
             <p className="mt-3 text-balance text-[var(--color-muted-foreground)]">
-              Crea tu cuenta y en 10 minutos Goossip está planeando, redactando y publicando por ti.
+              Crea tu cuenta y en 10 minutos Gossip está planeando, redactando y publicando por ti.
               Sin tarjeta, y te puedes ir cuando quieras.
             </p>
             <ul className="mt-6 space-y-2 text-sm">
@@ -98,7 +98,7 @@ async function renderForm() {
           signInUrl="/sign-in"
           appearance={{
             variables: {
-              colorPrimary: '#d6336c',
+              colorPrimary: '#111214',
               colorBackground: '#ffffff',
               colorText: '#221821',
               colorTextSecondary: '#6b5b66',

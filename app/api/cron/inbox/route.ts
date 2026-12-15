@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
  *
  * Poll y no webhook a propósito: los webhooks de Messenger exigen una app
  * propia REVISADA por Meta, con su `verify_token` y su suscripción por página.
- * Goossip conecta por la app administrada de Composio justo para que un cliente
+ * Gossip conecta por la app administrada de Composio justo para que un cliente
  * nuevo no tenga que pasar por eso. Dos minutos es más que suficiente para una
  * bandeja que atiende un humano, y el día que haya app propia aprobada el
  * webhook entra por la misma puerta de abajo y esto se apaga.

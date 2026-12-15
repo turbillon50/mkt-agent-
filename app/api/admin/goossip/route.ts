@@ -6,9 +6,9 @@ export const dynamic = 'force-dynamic';
 export const maxDuration = 120;
 
 /**
- * Goossip como empleado, en TODOS los proyectos.
+ * Gossip como empleado, en TODOS los proyectos.
  *
- * Es la vista de dueño: qué tanto está trabajando Goossip en cada cliente y a
+ * Es la vista de dueño: qué tanto está trabajando Gossip en cada cliente y a
  * costa de cuántas correcciones. El mismo cálculo que ve cada cliente en sus
  * Ajustes — si el número del admin y el del cliente no fueran el mismo, uno de
  * los dos estaría mintiendo.

@@ -11,7 +11,7 @@ import { useToast } from '@/components/ui/toast-provider';
  *
  * Hasta la corrida 12 esta pantalla solo leía `whatsapp / sms / email` y por eso
  * la QA la marcó en rojo: el cliente tenía 8 conversaciones vivas en Instagram y
- * un hilo en Messenger que Goossip no enseñaba. Ahora entran todos.
+ * un hilo en Messenger que Gossip no enseñaba. Ahora entran todos.
  *
  * Dos decisiones de pantalla que no son estéticas:
  *

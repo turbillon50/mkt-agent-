@@ -5,8 +5,7 @@ import { IconCheck } from '@/components/icons';
 import { guardProject } from '@/components/projects/project-guard';
 import { AsistenteEmbebido } from '@/components/assistant/asistente-embebido';
 import { projectHome } from '@/src/projects/home';
-import { PROJECT_EVENT_LABEL, type ProjectEventType } from '@/src/projects/types';
-import { PROJECT_KIND_LABEL } from '@/src/sales/types';
+import { tendencias } from '@/src/creative/tendencias';
 
 export const dynamic = 'force-dynamic';
 
@@ -35,40 +34,30 @@ export default async function ProjectHomePage({ params }: { params: Promise<{ id
   if ('denied' in guard) return guard.denied;
   const { project, projectRole, can } = guard.ctx;
 
-  const { numbers, connections, checklist, listos, herramientas, actividad, vendedor } =
-    await projectHome(project);
+  const { numbers, checklist, listos } = await projectHome(project);
   const base = `/projects/${project.id}`;
   const faltan = checklist.filter((s) => !s.done);
 
   return (
     <div className="space-y-5">
-      {/* ---------------------------------------------------------- cabecera */}
-      <header className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h1 className="text-2xl font-semibold">{project.name}</h1>
-          <p className="text-sm text-[var(--color-muted-foreground)]">
-            {PROJECT_KIND_LABEL[project.kind] ?? project.kind}
+      {/* ------------------------------------------------------------- hero */}
+      <header className="flex flex-wrap items-end justify-between gap-4 pt-2">
+        <div className="min-w-0 space-y-2">
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--color-muted-foreground)]">
+            {project.name}
             {project.city ? ` · ${project.city}` : ''}
-            {project.country ? `, ${project.country}` : ''}
-            {' · Vendedor: '}
-            {vendedor ? (
-              <Link href={`${base}/ajustes`} className="hover:underline">
-                {vendedor}
-              </Link>
-            ) : (
-              <Link href={`${base}/ajustes`} className="text-[var(--color-primary)] hover:underline">
-                sin definir
-              </Link>
-            )}
+          </p>
+          <h1 className="text-[2rem] font-semibold leading-[1.05] sm:text-[2.6rem]">Planifica. Crea. Publica.</h1>
+          <p className="max-w-[52ch] text-[15px] text-[var(--color-muted-foreground)]">
+            Dile al Asistente qué quieres vender o contar. Arma cada pieza con el estilo que funciona esta semana en cada red.
           </p>
         </div>
-
         {can('operar') && (
           <div className="flex flex-wrap gap-2">
-            <Button asChild size="sm" className="btn-brand">
+            <Button asChild size="sm" className="btn-brand h-10 rounded-xl px-4">
               <Link href={`${base}/campanas`}>Nueva campaña</Link>
             </Button>
-            <Button asChild size="sm" variant="outline">
+            <Button asChild size="sm" variant="outline" className="h-10 rounded-xl px-4">
               <Link href={`${base}/contenido`}>Ir al estudio</Link>
             </Button>
           </div>
@@ -84,7 +73,7 @@ export default async function ProjectHomePage({ params }: { params: Promise<{ id
         exactamente como lo que es: una caja sin terminar.
 
         Y de 1250 px para arriba la columna del Asistente DESAPARECE: ahí
-        Goossip ya está abierto en su propia columna (corrida 8), y dejar el
+        Gossip ya está abierto en su propia columna (corrida 8), y dejar el
         embebido sería enseñar el mismo chat dos veces en la misma pantalla,
         con dos historiales que se pintan por separado. La caja se esconde y la
         rejilla se vuelve de una columna para que el centro de mando —los
@@ -100,6 +89,7 @@ export default async function ProjectHomePage({ params }: { params: Promise<{ id
         </div>
 
         <div className="space-y-4">
+          <TendenciasMini base={base} />
           <section className="grid grid-cols-2 gap-3">
             <Numero
               label="Leads sin contactar"
@@ -115,7 +105,7 @@ export default async function ProjectHomePage({ params }: { params: Promise<{ id
             <Numero
               label="Acciones por aprobar"
               valor={numbers.accionesPendientes}
-              href={`${base}/automatizaciones`}
+              href={`${base}/contenido?vista=semana`}
               destacar={numbers.accionesPendientes > 0}
             />
             <Numero
@@ -168,71 +158,6 @@ export default async function ProjectHomePage({ params }: { params: Promise<{ id
         </div>
       </div>
 
-      {/* ------------------------------------------------------- herramientas */}
-      <section className="space-y-2">
-        <h2 className="text-sm font-semibold">Herramientas</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {herramientas.map((h) => (
-            <Link key={h.id} href={h.href} className="group">
-              <Card className="h-full transition-colors hover:border-[var(--color-primary)]/50">
-                <CardContent className="space-y-1 py-4">
-                  <p className="text-sm font-medium group-hover:text-[var(--color-primary)]">
-                    {h.label}
-                  </p>
-                  <p className="text-[11px] leading-snug text-[var(--color-muted-foreground)]">
-                    {h.blurb}
-                  </p>
-                  <p
-                    className={
-                      h.conContenido
-                        ? 'pt-0.5 text-[11px] font-medium'
-                        : 'pt-0.5 text-[11px] font-medium text-[var(--color-primary)]'
-                    }
-                  >
-                    {h.estado}
-                  </p>
-                </CardContent>
-              </Card>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* ----------------------------------------------------------- actividad */}
-      <section className="space-y-2">
-        <h2 className="text-sm font-semibold">Actividad</h2>
-        <Card>
-          <CardContent className="p-0">
-            {actividad.length === 0 ? (
-              <p className="px-4 py-6 text-center text-xs text-[var(--color-muted-foreground)]">
-                Todavía no ha pasado nada en este proyecto.
-              </p>
-            ) : (
-              <ul className="divide-y divide-[var(--color-border)]">
-                {actividad.map((e) => (
-                  <li key={e.id} className="flex items-center gap-3 px-4 py-2 text-xs">
-                    <span className="shrink-0 tabular-nums text-[var(--color-muted-foreground)]">
-                      {e.createdAt.toLocaleString('es-MX', {
-                        day: '2-digit',
-                        month: 'short',
-                        hour: '2-digit',
-                        minute: '2-digit',
-                      })}
-                    </span>
-                    <span className="min-w-0 flex-1 truncate">
-                      {PROJECT_EVENT_LABEL[e.type as ProjectEventType] ?? e.type}
-                    </span>
-                    <span className="shrink-0 truncate text-[var(--color-muted-foreground)]">
-                      {e.actorEmail ?? e.actor}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </CardContent>
-        </Card>
-      </section>
-
       {projectRole === 'lector' && (
         <p className="text-xs text-[var(--color-muted-foreground)]">
           En este proyecto miras sin cambiar nada.
@@ -268,5 +193,37 @@ function Numero({
         </CardContent>
       </Card>
     </Link>
+  );
+}
+
+const RED: Record<string, string> = {
+  tiktok: 'TikTok', instagram: 'Instagram', facebook: 'Facebook', youtube: 'YouTube', x: 'X', linkedin: 'LinkedIn', threads: 'Threads',
+};
+
+/** Lo que funciona esta semana, en tres renglones. El detalle vive en Estudio. */
+async function TendenciasMini({ base }: { base: string }) {
+  const ts = (await tendencias()).filter((t) => ['tiktok', 'instagram', 'x'].includes(t.red));
+  if (!ts.length) return null;
+  return (
+    <Card>
+      <CardContent className="space-y-3 py-4">
+        <div className="flex items-baseline justify-between gap-2">
+          <h2 className="text-sm font-semibold">Tendencias de esta semana</h2>
+          <Link href={`${base}/contenido?vista=tendencias`} className="text-xs font-medium hover:underline">
+            Ver todas
+          </Link>
+        </div>
+        <ul className="divide-y divide-[var(--color-border)]">
+          {ts.map((t) => (
+            <li key={t.red} className="py-2.5">
+              <p className="text-[13px] font-semibold">{RED[t.red] ?? t.red}</p>
+              <p className="line-clamp-2 text-[13px] text-[var(--color-muted-foreground)]">
+                {t.datos.formatos?.[0] ?? t.datos.resumen}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </CardContent>
+    </Card>
   );
 }

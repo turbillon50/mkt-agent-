@@ -11,13 +11,13 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 /**
- * Arranca la conexión de Meta Ads con la app propia de Goossip.
+ * Arranca la conexión de Meta Ads con la app propia de Gossip.
  *
  * Dos puertas al mismo baile, las mismas que Composio y que el Meta de páginas:
  *   · POST `{project}` — alguien del proyecto con permiso de conectar. Devuelve
  *     la URL, y la pantalla abre la ventana APARTE (patrón de la corrida 5): si
  *     Facebook manda a la persona a iniciar sesión, quien conecta no pierde su
- *     lugar en Goossip.
+ *     lugar en Gossip.
  *   · GET `?link=<token>` — alguien de FUERA con un enlace de un solo uso. El
  *     enlace ES su permiso. No se quema aquí sino en el callback, cuando el
  *     permiso ya está dado: gastarlo al arrancar dejaría al cliente sin enlace

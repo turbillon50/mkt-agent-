@@ -1,7 +1,7 @@
 import { IconBolt, IconBrain, IconChat, IconPlug, IconTarget, IconUsers } from '@/components/icons';
 
 /**
- * Lo que Goossip hace, dicho como lo diría quien vende.
+ * Lo que Gossip hace, dicho como lo diría quien vende.
  *
  * La versión anterior enseñaba la maquinaria: "Cron en Vercel", "Postgres en
  * Neon bajo tu cuenta", "Claude Sonnet donde importa, modelos rápidos para
@@ -53,7 +53,7 @@ export function Features() {
             Un equipo de ventas entero, <span className="brand-gradient">en un agente</span>
           </h2>
           <p className="mt-4 text-base text-[var(--color-muted-foreground)]">
-            Goossip no es un programador de publicaciones. Atiende a tu gente, la califica y te
+            Gossip no es un programador de publicaciones. Atiende a tu gente, la califica y te
             avisa cuando alguien está listo para comprar.
           </p>
         </div>

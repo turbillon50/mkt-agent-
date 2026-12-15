@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 /**
- * Ancho y plegado del panel de Goossip.
+ * Ancho y plegado del panel de Gossip.
  *
  * Es el mismo patrón del menú lateral de la corrida 4 y por las mismas dos
  * razones, que aquí pesan más porque el panel es lo primero que se ve:

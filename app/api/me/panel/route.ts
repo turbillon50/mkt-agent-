@@ -4,7 +4,7 @@ import { apiOrg } from '@/lib/org';
 export const runtime = 'nodejs';
 
 /**
- * El ancho y el plegado del panel de Goossip, por usuario.
+ * El ancho y el plegado del panel de Gossip, por usuario.
  *
  * No lleva `projectId` a propósito: el panel es del USUARIO, no del cliente en
  * el que esté parado. Que el panel cambie de ancho al cambiar de proyecto sería

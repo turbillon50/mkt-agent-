@@ -54,7 +54,7 @@ export default async function OnboardingPage() {
           <div className="w-full max-w-lg space-y-3 text-center">
             <h1 className="text-2xl font-semibold">Organización suspendida</h1>
             <p className="text-sm text-[var(--color-muted-foreground)]">
-              Esta organización está suspendida. Escríbele al administrador de Goossip para
+              Esta organización está suspendida. Escríbele al administrador de Gossip para
               reactivarla.
             </p>
           </div>
@@ -68,7 +68,7 @@ export default async function OnboardingPage() {
           <Logo />
           <div>
             <h1 className="text-2xl font-semibold">
-              ¡Bienvenido, {user.firstName ?? 'a Goossip'}!
+              ¡Bienvenido, {user.firstName ?? 'a Gossip'}!
             </h1>
             <p className="mt-2 text-sm text-[var(--color-muted-foreground)]">
               Primero, tu <strong>organización</strong>: es la cuenta que agrupa a tu equipo, tus

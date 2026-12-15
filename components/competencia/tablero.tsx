@@ -256,7 +256,7 @@ export function TableroCompetencia({ projectId }: { projectId: string }) {
         {rivales.length === 0 && !alta && (
           <Card>
             <CardContent className="py-6 text-center text-sm text-[var(--color-muted-foreground)]">
-              Todavía no hay rivales. Agrega dos o tres y Goossip los lee cada vez que se lo pidas.
+              Todavía no hay rivales. Agrega dos o tres y Gossip los lee cada vez que se lo pidas.
             </CardContent>
           </Card>
         )}

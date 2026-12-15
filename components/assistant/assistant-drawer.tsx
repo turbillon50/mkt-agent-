@@ -22,12 +22,12 @@ import { enEscritorio } from './panel-prefs';
  * El Asistente, en TODA la app.
  *
  * Es un cajón a la derecha con ⌘K / Ctrl+K, no una pantalla. La diferencia
- * importa: preguntarle algo a Goossip mientras miras tus leads no debería
+ * importa: preguntarle algo a Gossip mientras miras tus leads no debería
  * costarte perder de vista tus leads. Hasta la corrida 5 el chat era una
  * sección: entrar a preguntar era salirte de donde estabas.
  *
  * El cajón SIEMPRE es de un proyecto — el activo. Sin proyecto no hay
- * Asistente, y eso no es una limitación: es la corrección. El Goossip que no
+ * Asistente, y eso no es una limitación: es la corrección. El Gossip que no
  * sabía de qué cliente le hablaban acababa publicando con la cuenta de la casa.
  *
  * Arriba del hilo va la GUÍA ACTIVA: lo que el proyecto necesita hoy, con su
@@ -113,7 +113,7 @@ export function AssistantDrawer() {
    * Desde la corrida 8 el mismo evento lo escucha también el panel de tres
    * columnas, y los dos están montados a la vez. Sin el candado de
    * `enEscritorio()`, un clic en "Generar pieza" en una ventana de 1440
-   * mandaría el prompt DOS veces —una por cada oyente— y Goossip cobraría dos
+   * mandaría el prompt DOS veces —una por cada oyente— y Gossip cobraría dos
    * piezas por un solo clic.
    */
   useEffect(() => {
@@ -125,7 +125,13 @@ export function AssistantDrawer() {
       void mandarRef.current?.(prompt);
     };
     window.addEventListener('goossip:dictar', onDictar);
-    return () => window.removeEventListener('goossip:dictar', onDictar);
+    // El botón central de la barra de abajo (orbe del Asistente) abre el cajón.
+    const onAbrir = () => setAbierto(true);
+    window.addEventListener('gossip:abrir-asistente', onAbrir);
+    return () => {
+      window.removeEventListener('goossip:dictar', onDictar);
+      window.removeEventListener('gossip:abrir-asistente', onAbrir);
+    };
   }, []);
 
   useEffect(() => {
@@ -238,7 +244,9 @@ export function AssistantDrawer() {
         aria-label="Abrir el Asistente (Ctrl+K)"
         title="Asistente · Ctrl+K"
         className={cn(
-          'fixed bottom-24 right-4 z-40 flex h-12 items-center gap-2 rounded-full bg-gradient-to-br from-[var(--color-brand-1)] to-[var(--color-brand-3)] px-4 text-white shadow-lg transition-transform hover:scale-105 lg:bottom-6',
+          // En celular el Asistente vive en el centro de la barra de abajo
+          // (Ley de la Casa §7): el flotante solo existe en escritorio mediano.
+          'btn-brand fixed bottom-6 right-6 z-40 hidden h-11 items-center gap-2 rounded-full px-4 text-white lg:flex',
           // En escritorio el panel vive abierto en su columna: un botón
           // flotante para abrir lo que ya está abierto solo tapa contenido.
           'panel:hidden',
@@ -252,7 +260,7 @@ export function AssistantDrawer() {
         <IconSparkles className="h-5 w-5" />
         <span className="hidden text-sm font-medium sm:inline">Asistente</span>
         {pendientes > 0 && (
-          <span className="grid h-5 min-w-5 place-items-center rounded-full bg-white px-1 text-[10px] font-bold text-[var(--color-primary)]">
+          <span className="grid h-5 min-w-5 place-items-center rounded-full bg-white px-1 text-[11px] font-bold text-[var(--color-primary)]">
             {pendientes}
           </span>
         )}

@@ -30,7 +30,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
  * Invitar a alguien al proyecto.
  *
  * La invitación la manda CLERK, con `{ project_id, role }` en la metadata
- * pública. Goossip no manda su propio correo de invitación: serían dos verdades
+ * pública. Gossip no manda su propio correo de invitación: serían dos verdades
  * sobre quién pertenece a la org, y tarde o temprano se contradicen.
  *
  * La fila local se crea igual y en estado `invitado`: es lo que hace que al

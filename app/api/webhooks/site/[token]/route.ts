@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic';
  * El formulario del sitio del cliente entra por aquí.
  *
  * El token va en la URL porque es lo que el cliente pega en su página: no es la
- * credencial de un tercero, es la puerta que Goossip le generó y que puede
+ * credencial de un tercero, es la puerta que Gossip le generó y que puede
  * rehacer cuando quiera desde Conexiones.
  *
  * Acepta JSON y también `application/x-www-form-urlencoded`, que es lo que

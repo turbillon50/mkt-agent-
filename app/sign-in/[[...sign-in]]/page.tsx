@@ -11,7 +11,7 @@ export default async function Page() {
             <div className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-[var(--color-brand-1)] to-[var(--color-brand-3)] text-white">
               <IconLogoMark className="h-4 w-4" />
             </div>
-            <span className="text-xl font-semibold tracking-tight brand-gradient">goossip</span>
+            <span className="text-xl font-semibold tracking-tight brand-gradient">gossip</span>
           </Link>
           <Link
             href="/"
@@ -30,7 +30,7 @@ export default async function Page() {
         <div className="grid w-full max-w-5xl items-center gap-12 lg:grid-cols-2">
           <div className="hidden lg:block">
             <h1 className="text-balance text-3xl font-semibold leading-tight">
-              Bienvenido a <span className="brand-gradient">Goossip</span>
+              Bienvenido a <span className="brand-gradient">Gossip</span>
             </h1>
             <p className="mt-3 text-balance text-[var(--color-muted-foreground)]">
               Tu vendedor que no duerme. Entra para volver a tus leads, a tu plan de contenido
@@ -79,7 +79,7 @@ async function renderForm() {
           signUpUrl="/sign-up"
           appearance={{
             variables: {
-              colorPrimary: '#d6336c',
+              colorPrimary: '#111214',
               colorBackground: '#ffffff',
               colorText: '#221821',
               colorTextSecondary: '#6b5b66',

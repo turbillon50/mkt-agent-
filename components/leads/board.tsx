@@ -202,7 +202,7 @@ export function LeadsBoard() {
         <CardHeader>
           <CardTitle className="text-base">Agregar prospecto manual</CardTitle>
           <CardDescription>
-            Pega el link de un perfil público (LinkedIn, X, sitio web). Goossip saca nombre, cargo
+            Pega el link de un perfil público (LinkedIn, X, sitio web). Gossip saca nombre, cargo
             y resumen automáticamente de la información pública de esa página.
           </CardDescription>
         </CardHeader>
