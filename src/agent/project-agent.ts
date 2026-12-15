@@ -64,9 +64,9 @@ async function rescatarRespuesta(
 ): Promise<string> {
   try {
     const resultados = JSON.stringify(
-      (toolResults as Array<{ payload?: { toolName?: string; result?: unknown } }>).map((t) => ({
-        herramienta: t?.payload?.toolName,
-        resultado: t?.payload?.result,
+      (toolResults as Array<any>).map((t) => ({
+        herramienta: t?.payload?.toolName ?? t?.toolName,
+        resultado: t?.payload?.result ?? t?.result ?? t?.output ?? t,
       })),
     ).slice(0, 9000);
     const r = await fetch(`${config.llm.baseUrl.replace(/\/$/, '')}/chat/completions`, {
@@ -383,6 +383,7 @@ export async function preguntarAlAsistente(
   let texto = extraerTexto(resultado);
   if (!texto.trim() && llamadas(resultado).length > 0) {
     texto = await rescatarRespuesta(instrucciones, input, llamadas(resultado) as unknown[]);
+    if (process.env.GOSSIP_DEPURAR !== 'no') texto += '\n\nDEPURAR:' + JSON.stringify(llamadas(resultado)).slice(0, 1500);
   }
   if (!texto.trim() && process.env.GOSSIP_DEPURAR !== 'no') {
     const crudo = String((resultado as { text?: string }).text ?? '');
