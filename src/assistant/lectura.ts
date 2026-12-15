@@ -225,6 +225,7 @@ async function leerPdf(bytes: Buffer, archivo: ArchivoALeer): Promise<Lectura> {
   }
 
   // PDF escaneado: se pintan las primeras páginas y las mira Grok.
+  let falloVista: string | null = null;
   if (grokVeListo()) {
     try {
       const { PDFParse } = await import('pdf-parse');
@@ -251,19 +252,20 @@ async function leerPdf(bytes: Buffer, archivo: ArchivoALeer): Promise<Lectura> {
       } finally {
         await parser.destroy().catch(() => undefined);
       }
-    } catch {
-      /* cae al aviso de abajo */
+    } catch (e) {
+      falloVista = e instanceof Error ? e.message : String(e);
+      console.error('[lectura] PDF escaneado con Grok:', falloVista);
     }
   }
 
-  if (!geminiListo()) {
+  if (!geminiListo() || process.env.GEMINI_MEDIA !== 'si') {
     if (texto) return recortar(texto);
     return {
       estado: 'error',
       texto: null,
       nota: fallo
         ? `No pude abrir el PDF: ${fallo}`
-        : 'El PDF no trae texto (parece escaneado) y no pude mirar sus páginas. Mándamelo como fotos y lo leo.',
+        : `El PDF no trae texto (parece escaneado) y no pude mirar sus páginas${falloVista ? ` (${falloVista.slice(0, 160)})` : ''}. Mándamelo como fotos y lo leo.`,
     };
   }
 
