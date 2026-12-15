@@ -684,14 +684,23 @@ export function toolsParaProyecto(ctx: AgentContext) {
     outputSchema: z.object({ hallazgos: z.array(z.any()) }),
     execute: async (input) => {
       const { llamarSuite } = await import('../suite/cliente');
-      const r: any = await llamarSuite('conocimiento_buscar', { pregunta: input.pregunta, n: Math.min(Number(input.cuantos) || 6, 12) });
+      const { consultarCasa } = await import('../creative/cerebro');
+      const n = Math.min(Number(input.cuantos) || 6, 12);
+      // La Suite en vivo + la copia local de la casa (si la Suite no contesta, queda la copia).
+      const [r, local] = await Promise.all([
+        llamarSuite('conocimiento_buscar', { pregunta: input.pregunta, n }).catch(() => null) as Promise<any>,
+        consultarCasa(input.pregunta, 4).catch(() => []),
+      ]);
       return {
-        hallazgos: (r?.piezas ?? []).map((p: any) => ({
-          titulo: p.titulo,
-          verdad: p.verdad,
-          fecha: p.fecha,
-          texto: String(p.contenido ?? '').slice(0, 1200),
-        })),
+        hallazgos: [
+          ...((r?.piezas ?? []) as any[]).map((p: any) => ({
+            titulo: p.titulo,
+            verdad: p.verdad,
+            fecha: p.fecha,
+            texto: String(p.contenido ?? '').slice(0, 1200),
+          })),
+          ...local.map((l) => ({ titulo: `Copia de la casa: ${l.titulo ?? ''}`, verdad: 'comprobado', fecha: null, texto: l.texto.slice(0, 1200) })),
+        ],
       };
     },
   });

@@ -77,19 +77,23 @@ export async function armarPublicacion(input: {
     outputSchema: entrada.extend({ contexto: z.string(), fuentes: z.array(z.string()) }),
     execute: async ({ inputData }) => {
       const red = inputData.red.toLowerCase().replace('twitter', 'x');
-      const [cerebro, suite, tendencia, cap] = await Promise.all([
+      const [cerebro, suite, tendencia, cap, casa] = await Promise.all([
         import('../creative/cerebro').then((m) => m.consultarCerebro(project, inputData.tema, 5)).catch(() => []),
         import('../suite/cliente')
           .then((m) => m.llamarSuite('conocimiento_buscar', { pregunta: `cómo publicar ${inputData.formato} en ${red}: ${inputData.tema}`, n: 4 }))
           .catch(() => null),
         import('../creative/tendencias').then((m) => m.tendenciaDeLaRed(red === 'x' ? 'twitter' : red)).catch(() => ''),
         import('../creative/capacidades-redes').then((m) => m.CAPACIDADES[red] ?? null),
+        import('../creative/cerebro')
+          .then((m) => m.consultarCasa(`${inputData.formato} para ${red}: gancho, copy y diseño. ${inputData.tema}`, 4))
+          .catch(() => []),
       ]);
       const piezasSuite: any[] = (suite as any)?.piezas ?? [];
       const partes = [
         `MARCA: ${project.name}. Tono: ${kit?.tono ?? 'claro, cercano y profesional'}. Palabras prohibidas: ${(kit?.palabrasProhibidas ?? []).join(', ') || 'ninguna'}.`,
         cerebro.length ? `CEREBRO (fuente de verdad):\n${cerebro.map((c) => `- ${c.titulo ?? ''}: ${c.texto.slice(0, 700)}`).join('\n')}` : 'CEREBRO: vacío; no inventes datos concretos (precios, direcciones, cifras).',
         piezasSuite.length ? `CÓMO SE HACE EN LA CASA:\n${piezasSuite.map((p) => `- ${p.titulo}: ${String(p.contenido).slice(0, 500)}`).join('\n')}` : '',
+        casa.length ? `MÉTODO (biblioteca de la casa):\n${casa.map((c) => `- ${c.titulo ?? ''}: ${c.texto.slice(0, 600)}`).join('\n')}` : '',
         tendencia ? `TENDENCIA DE ${red.toUpperCase()}: ${tendencia}` : '',
         cap ? `LO QUE ACEPTA ${cap.nombre}: ${cap.limites.join(' ')} No se puede: ${cap.noSePuede.join(' ')}` : '',
       ].filter(Boolean);
@@ -147,7 +151,12 @@ Devuelve este JSON:
       return {
         datos: d,
         fuentes: inputData.fuentes,
-        piezas: r.piezas.map((p) => ({ id: p.id, url: p.url, angulo: String((p.metadata as any)?.angulo ?? '') })),
+        piezas: r.piezas.map((p) => ({
+          id: p.id,
+          url: p.url,
+          angulo: String((p.metadata as any)?.angulo ?? ''),
+          calidad: (p.metadata as any)?.calidad ?? null,
+        })),
       };
     },
   });
@@ -159,6 +168,10 @@ Devuelve este JSON:
     execute: async ({ inputData }) => {
       const primera = inputData.piezas[0];
       if (!primera?.url) return { ...inputData, revision: 'Sin imagen que revisar.' };
+      const reglas = inputData.piezas
+        .map((p: any, i: number) => (p.calidad && !p.calidad.cumple ? `Pieza ${i + 1}: ${p.calidad.fallas.join('; ')}` : null))
+        .filter(Boolean);
+      const lineaReglas = reglas.length ? `Reglas medibles por revisar: ${reglas.join(' | ')}.` : 'Reglas medibles: todas cumplen (contraste, tamaño, largo del titular, cobertura del texto).';
       try {
         const { verConGrok } = await import('../../lib/grok-vision');
         const r = await fetch(primera.url);
@@ -179,11 +192,11 @@ Devuelve este JSON:
             cta: inputData.datos?.cta ?? null,
           }).catch(() => null);
           if (nuevo) inputData.piezas[0] = { ...primera, url: nuevo.url };
-          return { ...inputData, revision: `La revisé y acorté el titular a «${v.titular_mas_corto}» para que se lea. ${(v.problemas ?? []).join(' ')}`.trim() };
+          return { ...inputData, revision: `${lineaReglas} La revisé y acorté el titular a «${v.titular_mas_corto}» para que se lea. ${(v.problemas ?? []).join(' ')}`.trim() };
         }
         return {
           ...inputData,
-          revision: v?.ok === false || (v?.problemas?.length ?? 0) > 0 ? `Revisión: ${(v?.problemas ?? []).join(' ')}` : 'La revisé: se lee bien y respeta la marca.',
+          revision: `${lineaReglas} ${v?.ok === false || (v?.problemas?.length ?? 0) > 0 ? `Vista: ${(v?.problemas ?? []).join(' ')}` : 'Vista: se lee bien y respeta la marca.'}`,
         };
       } catch {
         return { ...inputData, revision: 'No pude revisarla con la vista; échale un ojo.' };

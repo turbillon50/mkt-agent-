@@ -48,7 +48,19 @@ export interface TextosDePieza {
   etiqueta?: string | null;
 }
 
+/** Lo que se midió al componer: con esto se califica contra las reglas. */
+export interface MedidasDePieza {
+  contraste?: number;
+  contrasteMinimo?: number;
+  tamTitularPct?: number;
+  tamSubPct?: number;
+  renglonesTitular?: number;
+  coberturaTexto?: number;
+  logoAnchoPct?: number;
+}
+
 export interface ResultadoComposicion {
+  medidas: MedidasDePieza;
   buf: Buffer;
   ancho: number;
   alto: number;
@@ -186,6 +198,7 @@ export async function componer(input: {
 
   const capas: sharp.OverlayOptions[] = [];
   const puso = { titular: false, cta: false, logo: false };
+  const medidas: MedidasDePieza = {};
 
   // Techo del bloque de texto. El logo se dibuja DESPUES del titular y hasta
   // el 22-sep lo hacia a ciegas: en lienzo ancho y bajo (1200x628 de LinkedIn
@@ -298,12 +311,37 @@ export async function componer(input: {
     // parejo y suave cuando el texto va al centro.
     const veloTop = Math.max(0, franja.top - Math.round(H * 0.04));
     const veloAlto = Math.min(H, franja.height + Math.round(H * 0.12));
-    const velo =
-      posicion === 'centro'
-        ? `<rect x="0" y="0" width="${W}" height="${H}" fill="rgba(${colorVelo},0.38)"/>`
+    // 15-dic (reglas medibles): el velo se refuerza solo hasta que el texto
+    // cumpla contraste WCAG (4.5:1; 3:1 si el titular es grande). Se MIDE sobre
+    // la foto ya con velo, en la franja donde va el texto.
+    const veloSvg = (k: number) => {
+      const a = (x: number) => Math.min(0.94, x * k).toFixed(2);
+      return posicion === 'centro'
+        ? `<rect x="0" y="0" width="${W}" height="${H}" fill="rgba(${colorVelo},${a(0.38)})"/>`
         : posicion === 'arriba'
-          ? `<defs><linearGradient id="velo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(${colorVelo},0.82)"/><stop offset="60%" stop-color="rgba(${colorVelo},0.5)"/><stop offset="100%" stop-color="rgba(${colorVelo},0)"/></linearGradient></defs><rect x="0" y="0" width="${W}" height="${veloTop + veloAlto}" fill="url(#velo)"/>`
-          : `<defs><linearGradient id="velo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(${colorVelo},0)"/><stop offset="45%" stop-color="rgba(${colorVelo},0.55)"/><stop offset="100%" stop-color="rgba(${colorVelo},0.82)"/></linearGradient></defs><rect x="0" y="${veloTop}" width="${W}" height="${H - veloTop}" fill="url(#velo)"/>`;
+          ? `<defs><linearGradient id="velo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(${colorVelo},${a(0.82)})"/><stop offset="60%" stop-color="rgba(${colorVelo},${a(0.5)})"/><stop offset="100%" stop-color="rgba(${colorVelo},0)"/></linearGradient></defs><rect x="0" y="0" width="${W}" height="${veloTop + veloAlto}" fill="url(#velo)"/>`
+          : `<defs><linearGradient id="velo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(${colorVelo},0)"/><stop offset="45%" stop-color="rgba(${colorVelo},${a(0.55)})"/><stop offset="100%" stop-color="rgba(${colorVelo},${a(0.82)})"/></linearGradient></defs><rect x="0" y="${veloTop}" width="${W}" height="${H - veloTop}" fill="url(#velo)"/>`;
+    };
+    const minimo = tamTitular >= ref * 0.06 && !renglonesSub.length ? 3 : 4.5;
+    let velo = veloSvg(1);
+    let contrasteMedido = 0;
+    for (const k of [1, 1.35, 1.7, 2.1, 2.5]) {
+      velo = veloSvg(k);
+      const conVelo = await sharp(lienzo)
+        .composite([{ input: Buffer.from(`<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">${velo}</svg>`), top: 0, left: 0 }])
+        .png()
+        .toBuffer();
+      const b = Math.round(await brilloDe(sharp(conVelo), franja));
+      const gris = '#' + b.toString(16).padStart(2, '0').repeat(3);
+      contrasteMedido = contraste(colorTexto, gris);
+      if (contrasteMedido >= minimo) break;
+    }
+    medidas.contraste = Math.round(contrasteMedido * 10) / 10;
+    medidas.contrasteMinimo = minimo;
+    medidas.tamTitularPct = Math.round((tamTitular / ref) * 1000) / 10;
+    medidas.tamSubPct = Math.round((tamSub / ref) * 1000) / 10;
+    medidas.renglonesTitular = renglones.length;
+    medidas.coberturaTexto = Math.round(((franja.width * altoBloque) / (W * H)) * 100);
     let etiqueta = '';
     if (textos.etiqueta) {
       const t = textos.etiqueta.slice(0, 18);
@@ -340,7 +378,7 @@ export async function componer(input: {
         if (alto >= minimo) {
           const logo = await sharp(bytes)
             .resize({
-              width: Math.round(W * 0.2),
+              width: Math.round(W * 0.11),
               height: alto,
               fit: 'inside',
               withoutEnlargement: true,
@@ -349,6 +387,8 @@ export async function componer(input: {
             .toBuffer();
           capas.push({ input: logo, left: margen, top: topLogo });
           puso.logo = true;
+          const meta = await sharp(logo).metadata().catch(() => null);
+          if (meta?.width) medidas.logoAnchoPct = Math.round((meta.width / W) * 1000) / 10;
         }
       } catch {
         // Un logo que sharp no sabe leer (un SVG raro, un archivo a medias) no
@@ -366,6 +406,7 @@ export async function componer(input: {
     ancho: W,
     alto: H,
     puso,
+    medidas,
     fuentes: { listo: fuentes.listo, familia, falta: fuentes.falta },
   };
 }

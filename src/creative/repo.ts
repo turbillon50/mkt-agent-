@@ -55,6 +55,7 @@ export async function guardarLote(input: {
           nota: p.nota,
           notaCompositor: resultado.notaCompositor,
           capas: p.capas ?? null,
+          calidad: p.calidad ?? null,
           ...(input.metadata ?? {}),
         },
       })),

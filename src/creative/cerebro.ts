@@ -14,6 +14,9 @@ import { remember } from '../memory/index';
  */
 const PEDAZO = 1600;
 
+/** El "proyecto" donde vive la copia del conocimiento de la casa (diseño y marketing para redes). */
+export const CASA = { id: '00000000-0000-0000-0000-00000000ca5a', orgId: 'casa' } as const;
+
 function partir(texto: string): string[] {
   const limpio = texto.replace(/\r/g, '').replace(/\n{3,}/g, '\n\n').trim();
   const out: string[] = [];
@@ -130,4 +133,9 @@ export async function consultarCerebro(
     for (const { k } of puntuadas) out.push({ titulo: k.title, texto: k.content.slice(0, 3000) });
   }
   return out.slice(0, cuantos);
+}
+
+/** Busca en la copia del conocimiento de la casa (diseño, copy, video, tipografía). */
+export async function consultarCasa(pregunta: string, cuantos = 4) {
+  return consultarCerebro(CASA, pregunta, cuantos);
 }

@@ -61,6 +61,8 @@ export interface PiezaGenerada {
    * imagen.
    */
   capas?: { base: string; titular: string | null; cta: string | null } | null;
+  /** Calificación contra las reglas de diseño medibles. */
+  calidad?: import('./reglas-diseno').Calificacion | null;
 }
 
 export interface ResultadoMotor {
@@ -208,12 +210,15 @@ async function unaPieza(input: {
     }
   }
 
-  const compuesta = await componer({
-    baseBuf: bytes.buf,
-    formato,
-    kit: encargo.kit,
-    textos: { titular: encargo.titular ?? null, cta: encargo.cta ?? null },
-  });
+  const { calificar, titularQueCumple } = await import('./reglas-diseno');
+  let textosPieza = { titular: encargo.titular ?? null, cta: encargo.cta ?? null };
+  let compuesta = await componer({ baseBuf: bytes.buf, formato, kit: encargo.kit, textos: textosPieza });
+  let calidad = calificar(compuesta.medidas, textosPieza);
+  if (!calidad.cumple && titularQueCumple(textosPieza.titular) !== textosPieza.titular) {
+    textosPieza = { ...textosPieza, titular: titularQueCumple(textosPieza.titular) };
+    compuesta = await componer({ baseBuf: bytes.buf, formato, kit: encargo.kit, textos: textosPieza });
+    calidad = calificar(compuesta.medidas, textosPieza);
+  }
   const final = await alFormatoDeLaRed(compuesta.buf, formato);
   const url = await subirImagen(final.buf, final.ext);
   // Capa 1 (la imagen sola) se guarda aparte para poder rehacer el texto.
@@ -236,7 +241,8 @@ async function unaPieza(input: {
     modelo: MODELO_IMAGEN,
     prompt: p.prompt,
     nota: faltas.length ? faltas.join(' y ') : null,
-    capas: baseUrl ? { base: baseUrl, titular: encargo.titular ?? null, cta: encargo.cta ?? null } : null,
+    capas: baseUrl ? { base: baseUrl, titular: textosPieza.titular, cta: encargo.cta ?? null } : null,
+    calidad,
   };
 }
 

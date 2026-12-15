@@ -81,7 +81,15 @@ async function armar(
       brief: escena,
       opcion: { angulo, direccion: pedido.tipo === 'carrusel' || pedido.tipo === 'presentacion' ? SERIE : 'Foto real, limpia, sin texto.' },
     }));
-  const compuesta = await componer({ baseBuf: b.buf, formato, kit: pedido.kit, textos });
+  const { calificar, titularQueCumple } = await import('./reglas-diseno');
+  let compuesta = await componer({ baseBuf: b.buf, formato, kit: pedido.kit, textos });
+  let calidad = calificar(compuesta.medidas, textos, pedido.tipo);
+  // Si el titular rompe la regla de largo, se corrige antes de enseñarla.
+  if (!calidad.cumple && titularQueCumple(textos.titular) !== textos.titular) {
+    textos = { ...textos, titular: titularQueCumple(textos.titular) };
+    compuesta = await componer({ baseBuf: b.buf, formato, kit: pedido.kit, textos });
+    calidad = calificar(compuesta.medidas, textos, pedido.tipo);
+  }
   const final = await alFormatoDeLaRed(compuesta.buf, formato);
   const url = await subirImagen(final.buf, final.ext);
   const baseFinal = await alFormatoDeLaRed(b.buf, formato);
@@ -96,6 +104,7 @@ async function armar(
     prompt: b.prompt,
     nota: null,
     capas: baseUrl ? { base: baseUrl, titular: textos.titular ?? null, cta: textos.cta ?? null } : null,
+    calidad,
     _base: b,
   };
 }

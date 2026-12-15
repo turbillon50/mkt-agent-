@@ -49,6 +49,7 @@ export interface PiezaUI {
   comentario?: string | null;
   programadaPara?: string | null;
   /** Capas: si la pieza las tiene, el texto se cambia sin rehacer la imagen. */
+  calidad?: { cumple: boolean; puntos: number; fallas: string[]; aciertos: string[] } | null;
   capas?: {
     base: string;
     titular: string | null;
@@ -548,6 +549,17 @@ export function GaleriaPiezas({
                   {p.ancho && p.alto && (
                     <span className="text-[11px] text-[var(--color-muted-foreground)]">
                       {p.ancho} × {p.alto}
+                    </span>
+                  )}
+                  {p.calidad && (
+                    <span
+                      title={[...(p.calidad.fallas ?? []), ...(p.calidad.aciertos ?? []).map((a) => `✓ ${a}`)].join('\n')}
+                      className={cn(
+                        'rounded-full px-2 py-0.5 text-[11px] font-semibold',
+                        p.calidad.cumple ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800',
+                      )}
+                    >
+                      {p.calidad.cumple ? `✓ Reglas ${p.calidad.puntos}%` : `${p.calidad.fallas.length} por revisar`}
                     </span>
                   )}
                 </div>
