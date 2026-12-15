@@ -201,7 +201,8 @@ export async function hacerEnEstudio(pedido: PedidoEstudio) {
       pedido.tipo === 'historia'
         ? { posicion: 'centro', tamano: 'grande', alineacion: 'centro' }
         : pedido.tipo === 'cartel'
-          ? { posicion: 'centro', tamano: 'grande', alineacion: 'centro', etiqueta: 'EVENTO' }
+          ? // "EVENTO" solo en el cartel clásico; un dato o una cita no son eventos.
+            { posicion: 'centro', tamano: 'grande', alineacion: 'centro', etiqueta: plantillaUna === 'dato' || plantillaUna === 'cita' ? null : 'EVENTO' }
           : { posicion: 'abajo', tamano: 'normal', alineacion: 'izquierda' };
     piezas.push(
       await armar(
