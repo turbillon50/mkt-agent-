@@ -274,6 +274,20 @@ async function armarInstrucciones(input: EntradaDelAsistente): Promise<string> {
     .then((m) => m.tendenciasParaIA())
     .catch(() => '');
   const { nivelComoTexto, puedeSolo } = await import('../autonomia/niveles');
+  // Luis, 15-dic: el Cerebro es la fuente de verdad. Lo pertinente al mensaje
+  // entra SIEMPRE en las instrucciones: no depende de que el modelo se acuerde
+  // de llamar una herramienta (DeepSeek a veces la escribe mal).
+  const cerebro = input.mensaje
+    ? await import('../creative/cerebro')
+        .then((m) => m.consultarCerebro(ctx.project, input.mensaje, 5))
+        .then((hs) =>
+          hs.length
+            ? `## Tu Cerebro (fuente de verdad de ${ctx.project.name})\nUsa esto y no inventes lo que no diga.\n\n` +
+              hs.map((h) => `### ${h.titulo ?? 'Fuente'}\n${h.texto.slice(0, 1400)}`).join('\n\n').slice(0, 6500)
+            : '',
+        )
+        .catch(() => '')
+    : '';
 
   /*
    * DOS autonomías que no son la misma, y aquí es donde se juntan.
@@ -297,6 +311,7 @@ async function armarInstrucciones(input: EntradaDelAsistente): Promise<string> {
   return [
     TONO,
     alma,
+    cerebro,
     buildOperatorManifesto(marca, ctx.project.manifesto ?? null),
     reglasDelProyecto(ctx),
     `## Hasta dónde puedes llegar solo\n\n${nivelComoTexto(ctx.project)}`,
@@ -326,7 +341,7 @@ const TONO = `## Cómo hablas (regla número uno)
 - Corto: a un saludo, contesta en una o dos líneas y ofrece algo concreto. Lo demás, 2 a 6 líneas salvo que pidan más.
 - Si no entendiste, pregunta en una línea. Nunca rellenes.
 - Si piden una pieza, imagen, diseño o ejemplo visual: llama a hacer-pieza en ese momento (Instagram si no dicen red). No pidas brief si ya dijeron el tema; las piezas salen en el chat y en Estudio > Piezas.
-- Tu fuente de verdad es el Cerebro del proyecto (sus páginas, PDFs, documentos y fotos): consúltalo con consultar-cerebro antes de escribir sobre la marca. Si te pasan links, llama a leer-sitios. Lo que te adjuntan en el chat ya queda guardado en el Cerebro.`;
+- Tu fuente de verdad es el Cerebro del proyecto (sus páginas, PDFs, documentos y fotos): lo pertinente ya viene abajo en «Tu Cerebro»; si falta algo, usa consultar-cerebro. Si te pasan links, llama a leer-sitios. Lo que te adjuntan en el chat ya queda guardado en el Cerebro.`;
 
 function armarAgente(ctx: AgentContext, instrucciones: string) {
   return new Agent({
@@ -383,11 +398,6 @@ export async function preguntarAlAsistente(
   let texto = extraerTexto(resultado);
   if (!texto.trim() && llamadas(resultado).length > 0) {
     texto = await rescatarRespuesta(instrucciones, input, llamadas(resultado) as unknown[]);
-    if (process.env.GOSSIP_DEPURAR !== 'no') texto += '\n\nDEPURAR:' + JSON.stringify(llamadas(resultado)).slice(0, 1500);
-  }
-  if (!texto.trim() && process.env.GOSSIP_DEPURAR !== 'no') {
-    const crudo = String((resultado as { text?: string }).text ?? '');
-    texto = 'DEPURAR:' + JSON.stringify({ crudo: crudo.slice(0, 1500), tools: llamadas(resultado).length, pasos: ((resultado as any).steps ?? []).length });
   }
   return {
     // La instrucción de arriba pide la verdad; esto la GARANTIZA. Un system
@@ -523,7 +533,7 @@ export async function* conversarEnVivo(
   }
 
   const publicado = extraerPublicado(comoResultado);
-  const textoFinal = !limpiarMarcas(completo).trim() && process.env.GOSSIP_DEPURAR !== 'no' ? 'DEPURAR:' + JSON.stringify({ crudo: completo.slice(0, 1500), tools: (toolResults as unknown[]).length }) : garantizarVerdad(limpiarMarcas(completo), publicado);
+  const textoFinal = garantizarVerdad(limpiarMarcas(completo), publicado);
 
   yield {
     tipo: 'fin',
