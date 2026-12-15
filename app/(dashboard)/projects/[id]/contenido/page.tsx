@@ -7,6 +7,7 @@ import { GaleriaPiezas } from '@/components/marca/galeria-piezas';
 import { VistaSemana } from '@/components/contenido/semana';
 import { Sala } from '@/components/contenido/sala';
 import { TendenciasYCapacidades } from '@/components/contenido/tendencias-capacidades';
+import { EstudioProduccion } from '@/components/estudio/estudio';
 import { getBrandKit, kitCompleto } from '@/src/creative/brand-kit';
 import { listPosts } from '@/lib/data';
 import { formatDate, cn } from '@/lib/utils';
@@ -53,10 +54,12 @@ export default async function ContenidoPage({
     getBrandKit(orgId, id).catch(() => null),
   ]);
 
+  // Luis, 15-dic: el Estudio abre en la MESA DE PRODUCCIÓN, no en la sala de revisión.
   const enSemana = vista === 'semana';
   const enPiezas = vista === 'piezas';
   const enTendencias = vista === 'tendencias';
-  const enSala = !enSemana && !enPiezas && !enTendencias;
+  const enSala = vista === 'sala';
+  const enProducir = !enSemana && !enPiezas && !enTendencias && !enSala;
 
   return (
     <div className="space-y-6">
@@ -65,16 +68,19 @@ export default async function ContenidoPage({
         name={project.name}
         kind={project.kind}
         role={projectRole}
-        section="Estudio creativo"
-        description="Haz tus piezas, mira cómo se ven en cada red antes de que salgan y descubre lo que está funcionando esta semana."
+        section="Estudio"
+        description="Produce anuncios con voz, reels, carruseles y presentaciones con tu marca; revisa cómo se ven en cada red y publica."
       />
 
       <nav className="flex gap-1 border-b border-[var(--color-border)]">
-        <Pestana href={`/projects/${id}/contenido`} activo={enSala}>
-          Sala
+        <Pestana href={`/projects/${id}/contenido`} activo={enProducir}>
+          Producir
         </Pestana>
         <Pestana href={`/projects/${id}/contenido?vista=piezas`} activo={enPiezas}>
           Piezas
+        </Pestana>
+        <Pestana href={`/projects/${id}/contenido?vista=sala`} activo={enSala}>
+          Vista por red
         </Pestana>
         <Pestana href={`/projects/${id}/contenido?vista=semana`} activo={enSemana}>
           Calendario
@@ -84,7 +90,9 @@ export default async function ContenidoPage({
         </Pestana>
       </nav>
 
-      {enTendencias ? (
+      {enProducir ? (
+        <EstudioProduccion projectId={id} puedeEditar={can('operar')} nombreProyecto={project.name} />
+      ) : enTendencias ? (
         <TendenciasYCapacidades />
       ) : enSemana ? (
         <VistaSemana projectId={id} />

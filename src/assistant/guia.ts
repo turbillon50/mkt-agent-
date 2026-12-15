@@ -152,7 +152,7 @@ export async function pendientesDelProyecto(input: {
           ? 'Hay 1 pieza esperando que elijas si sirve o no.'
           : `Hay ${piezas.length} piezas esperando que elijas cuáles sirven.`,
       urgencia: 'media',
-      accion: { etiqueta: 'Ver las piezas', href: `${base}/contenido` },
+      accion: { etiqueta: 'Ver las piezas', href: `${base}/contenido?vista=piezas` },
     });
   }
 
