@@ -320,6 +320,7 @@ export async function recomponerTexto(input: {
   kit: ProjectBrandKit | null;
   titular: string | null;
   cta: string | null;
+  estilo?: Omit<import('./compose').TextosDePieza, 'titular' | 'cta'>;
 }): Promise<string> {
   const base = await bajarImagen(input.baseUrl);
   if (!base) throw new Error('No encontré la imagen base de esta pieza.');
@@ -327,7 +328,7 @@ export async function recomponerTexto(input: {
     baseBuf: base,
     formato: input.formato,
     kit: input.kit,
-    textos: { titular: input.titular, cta: input.cta },
+    textos: { titular: input.titular, cta: input.cta, ...(input.estilo ?? {}) },
   });
   const final = await alFormatoDeLaRed(compuesta.buf, input.formato);
   return subirImagen(final.buf, final.ext);

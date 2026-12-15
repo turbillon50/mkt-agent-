@@ -47,7 +47,16 @@ export interface PiezaUI {
   comentario?: string | null;
   programadaPara?: string | null;
   /** Capas: si la pieza las tiene, el texto se cambia sin rehacer la imagen. */
-  capas?: { base: string; titular: string | null; cta: string | null } | null;
+  capas?: {
+    base: string;
+    titular: string | null;
+    cta: string | null;
+    subtitulo?: string | null;
+    posicion?: 'arriba' | 'centro' | 'abajo';
+    tamano?: 'chico' | 'normal' | 'grande';
+    alineacion?: 'izquierda' | 'centro';
+    logo?: boolean;
+  } | null;
 }
 
 const REDES: Array<{ slug: string; label: string }> = [
@@ -691,7 +700,7 @@ function Pestana({
   );
 }
 
-/** Capa 2: cambia titular y botón sin volver a generar la imagen. */
+/** Editor del cartel (capas 2 y 3): texto, posición, tamaño, alineación y logo, sin rehacer la imagen. */
 function EditarTexto({
   projectId,
   pieza,
@@ -701,15 +710,21 @@ function EditarTexto({
   pieza: PiezaUI;
   alCambiar: (url: string, capas: NonNullable<PiezaUI['capas']>) => void;
 }) {
+  const c = pieza.capas;
   const [abierto, setAbierto] = useState(false);
-  const [titular, setTitular] = useState(pieza.capas?.titular ?? '');
-  const [cta, setCta] = useState(pieza.capas?.cta ?? '');
+  const [titular, setTitular] = useState(c?.titular ?? '');
+  const [subtitulo, setSubtitulo] = useState(c?.subtitulo ?? '');
+  const [cta, setCta] = useState(c?.cta ?? '');
+  const [posicion, setPosicion] = useState<'arriba' | 'centro' | 'abajo'>(c?.posicion ?? 'abajo');
+  const [tamano, setTamano] = useState<'chico' | 'normal' | 'grande'>(c?.tamano ?? 'normal');
+  const [alineacion, setAlineacion] = useState<'izquierda' | 'centro'>(c?.alineacion ?? 'izquierda');
+  const [logo, setLogo] = useState(c?.logo !== false);
   const [ocupado, setOcupado] = useState(false);
   const [error, setError] = useState<string | null>(null);
   if (!abierto) {
     return (
-      <button type="button" onClick={() => setAbierto(true)} className="text-[11px] font-medium text-[var(--color-primary)] underline underline-offset-2">
-        Cambiar texto
+      <button type="button" onClick={() => setAbierto(true)} className="text-[11px] font-semibold text-[var(--color-primary)] underline underline-offset-2">
+        Editar cartel
       </button>
     );
   }
@@ -720,27 +735,53 @@ function EditarTexto({
       const r = await fetch(`/api/projects/${projectId}/piezas/${pieza.id}/capas`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ titular, cta }),
+        body: JSON.stringify({ titular, subtitulo, cta, posicion, tamano, alineacion, logo }),
       });
       const d = await r.json();
       if (!r.ok) throw new Error(d.error ?? 'No se pudo.');
       alCambiar(d.url, d.capas);
-      setAbierto(false);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'No se pudo.');
     } finally {
       setOcupado(false);
     }
   }
+  const campo = 'w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-card)] px-2.5 py-1.5 text-xs';
+  function Grupo<T extends string>({ valor, opciones, cambiar }: { valor: T; opciones: Array<[T, string]>; cambiar: (v: T) => void }) {
+    return (
+      <div className="flex rounded-lg border border-[var(--color-border)] p-0.5">
+        {opciones.map(([v, etiqueta]) => (
+          <button
+            key={v}
+            type="button"
+            onClick={() => cambiar(v)}
+            className={cn(
+              'flex-1 rounded-md px-1.5 py-1 text-[11px] font-medium transition-colors',
+              valor === v ? 'bg-[var(--color-primary)] text-white' : 'text-[var(--color-muted-foreground)] hover:bg-[var(--color-accent)]',
+            )}
+          >
+            {etiqueta}
+          </button>
+        ))}
+      </div>
+    );
+  }
   return (
-    <div className="space-y-1.5 rounded-lg border border-[var(--color-border)] p-2">
-      <input value={titular} onChange={(e) => setTitular(e.target.value)} placeholder="Texto grande (vacío = sin texto)" className="w-full rounded-md border border-[var(--color-border)] bg-transparent px-2 py-1 text-xs" />
-      <input value={cta} onChange={(e) => setCta(e.target.value)} placeholder="Botón (opcional)" className="w-full rounded-md border border-[var(--color-border)] bg-transparent px-2 py-1 text-xs" />
+    <div className="space-y-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-background)] p-2.5">
+      <input value={titular} onChange={(e) => setTitular(e.target.value)} placeholder="Titular (vacío = sin titular)" className={campo} />
+      <input value={subtitulo} onChange={(e) => setSubtitulo(e.target.value)} placeholder="Subtítulo (opcional)" className={campo} />
+      <input value={cta} onChange={(e) => setCta(e.target.value)} placeholder="Botón (opcional)" className={campo} />
+      <Grupo valor={posicion} cambiar={setPosicion} opciones={[['arriba', 'Arriba'], ['centro', 'Centro'], ['abajo', 'Abajo']]} />
+      <Grupo valor={tamano} cambiar={setTamano} opciones={[['chico', 'Chico'], ['normal', 'Normal'], ['grande', 'Grande']]} />
+      <Grupo valor={alineacion} cambiar={setAlineacion} opciones={[['izquierda', 'Izquierda'], ['centro', 'Centrado']]} />
+      <label className="flex items-center gap-2 text-[11px] text-[var(--color-muted-foreground)]">
+        <input type="checkbox" checked={logo} onChange={(e) => setLogo(e.target.checked)} /> Poner mi logo
+      </label>
       <div className="flex gap-1.5">
-        <button type="button" disabled={ocupado} onClick={guardar} className="btn-brand rounded-md px-2.5 py-1 text-[11px] font-medium">
-          {ocupado ? 'Aplicando…' : 'Aplicar'}
+        <button type="button" disabled={ocupado} onClick={guardar} className="btn-brand flex-1 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold">
+          {ocupado ? 'Armando…' : 'Aplicar'}
         </button>
-        <button type="button" onClick={() => setAbierto(false)} className="btn-vidrio rounded-md px-2.5 py-1 text-[11px]">Cancelar</button>
+        <button type="button" onClick={() => setAbierto(false)} className="btn-vidrio rounded-lg px-2.5 py-1.5 text-[11px]">Cerrar</button>
       </div>
       {error && <p className="text-[11px] text-[var(--color-destructive)]">{error}</p>}
     </div>

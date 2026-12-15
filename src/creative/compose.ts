@@ -35,6 +35,15 @@ import { colorDe, type ProjectBrandKit } from './brand-kit';
 export interface TextosDePieza {
   titular?: string | null;
   cta?: string | null;
+  /** Línea chica bajo el titular (capa de texto). */
+  subtitulo?: string | null;
+  /** Dónde va el bloque de texto. */
+  posicion?: 'arriba' | 'centro' | 'abajo';
+  /** Tamaño del titular. */
+  tamano?: 'chico' | 'normal' | 'grande';
+  alineacion?: 'izquierda' | 'centro';
+  /** Capa de marca: poner o no el logo. */
+  logo?: boolean;
 }
 
 export interface ResultadoComposicion {
@@ -196,73 +205,93 @@ export async function componer(input: {
   const titular = (textos.titular ?? '').trim();
   const cta = (textos.cta ?? '').trim();
 
-  // 2. El bloque de texto: abajo, dentro de la zona segura.
-  if (titular || cta) {
-    const tamTitular = Math.round(W * 0.075);
+  // 2. El bloque de texto (capa 2): titular, subtítulo y botón. Posición,
+  //    tamaño y alineación los escoge quien edita; por omisión, abajo-izquierda.
+  const subtitulo = (textos.subtitulo ?? '').trim();
+  const posicion = textos.posicion ?? 'abajo';
+  const centrado = textos.alineacion === 'centro';
+  const factor = textos.tamano === 'grande' ? 1.3 : textos.tamano === 'chico' ? 0.78 : 1;
+  if (titular || cta || subtitulo) {
+    const tamTitular = Math.round(W * 0.075 * factor);
+    const tamSub = Math.round(W * 0.036);
     const tamCta = Math.round(W * 0.038);
     const renglones = titular ? partirEnRenglones(titular, anchoUtil, tamTitular) : [];
-    const altoTitular = renglones.length * Math.round(tamTitular * 1.22);
+    const renglonesSub = subtitulo ? partirEnRenglones(subtitulo, anchoUtil, tamSub).slice(0, 3) : [];
+    const altoTitular = renglones.length * Math.round(tamTitular * 1.18);
+    const altoSub = renglonesSub.length * Math.round(tamSub * 1.4);
     const altoCta = cta ? Math.round(tamCta * 2.6) : 0;
-    const altoBloque = altoTitular + (altoTitular && altoCta ? Math.round(tamCta * 0.9) : 0) + altoCta;
+    const huecos = (altoTitular && (altoSub || altoCta) ? Math.round(tamCta * 0.7) : 0) + (altoSub && altoCta ? Math.round(tamCta * 0.7) : 0);
+    const altoBloque = altoTitular + altoSub + altoCta + huecos;
 
-    // El piso del margen de abajo es 8 %, no 6 %.
-    //
-    // Se miró la pieza a tamaño real: con 6 % el botón quedaba a unos 60 px del
-    // borde en un lienzo de 1350, y en el muro de Instagram eso se lee como un
-    // botón "colgando". Los formatos con zona segura declarada (historias,
-    // reels) usan la suya, que es mucho mayor.
     const abajo = Math.max(z.abajo, Math.round(H * 0.08));
-    const top = Math.max(z.arriba + 8, H - abajo - altoBloque - Math.round(H * 0.02));
+    const arriba = Math.max(z.arriba + Math.round(H * 0.04), Math.round(H * 0.07));
+    const top =
+      posicion === 'arriba'
+        ? arriba + (kit?.logoUrl && textos.logo !== false ? Math.round(H * 0.1) : 0)
+        : posicion === 'centro'
+          ? Math.max(arriba, Math.round((H - altoBloque) / 2))
+          : Math.max(z.arriba + 8, H - abajo - altoBloque - Math.round(H * 0.02));
 
     const franja = {
       left: margen,
       top: Math.max(0, top - Math.round(tamTitular * 0.4)),
       width: Math.min(anchoUtil, W - margen),
-      height: Math.min(altoBloque + Math.round(tamTitular * 0.8), H - top),
+      height: Math.max(1, Math.min(altoBloque + Math.round(tamTitular * 0.8), H - Math.max(0, top - Math.round(tamTitular * 0.4)))),
     };
-    techoTexto = franja.top;
+    if (posicion !== 'arriba') techoTexto = franja.top;
     const brillo = await brilloDe(sharp(lienzo), franja);
     const claro = brillo > 140;
     const colorTexto = claro ? '#0B0B0F' : '#FFFFFF';
+    const colorSub = claro ? 'rgba(11,11,15,0.78)' : 'rgba(255,255,255,0.86)';
     const colorVelo = claro ? '255,255,255' : '0,0,0';
 
-    const primario = colorDe(kit, 'primario') ?? '#0B5FFF';
-    // Contra el BOTON, no contra la foto. Ver contraste() arriba.
+    const primario = colorDe(kit, 'primario') ?? '#2F49E3';
     const textoCta = textoSobre(primario);
+    const x = centrado ? Math.round(W / 2) : margen;
+    const ancla = centrado ? ' text-anchor="middle"' : '';
 
-    let y = top + tamTitular;
-    const lineas = renglones
-      .map((r) => {
-        const el = `<text x="${margen}" y="${y}" font-family="${escapar(familia)}" font-size="${tamTitular}" font-weight="700" fill="${colorTexto}">${escapar(r)}</text>`;
-        y += Math.round(tamTitular * 1.22);
-        return el;
-      })
-      .join('');
+    // `cursor` = borde de arriba del siguiente elemento del bloque.
+    let cursor = top;
+    const gap = Math.round(tamCta * 0.7);
+    let lineas = '';
+    for (const r of renglones) {
+      lineas += `<text x="${x}" y="${cursor + tamTitular}"${ancla} font-family="${escapar(familia)}" font-size="${tamTitular}" font-weight="800" letter-spacing="-0.5" fill="${colorTexto}">${escapar(r)}</text>`;
+      cursor += Math.round(tamTitular * 1.18);
+    }
+    if (renglonesSub.length) {
+      if (renglones.length) cursor += gap;
+      for (const r of renglonesSub) {
+        lineas += `<text x="${x}" y="${cursor + tamSub}"${ancla} font-family="${escapar(familia)}" font-size="${tamSub}" font-weight="500" fill="${colorSub}">${escapar(r)}</text>`;
+        cursor += Math.round(tamSub * 1.4);
+      }
+    }
 
     let botones = '';
     if (cta) {
+      if (renglones.length || renglonesSub.length) cursor += gap;
       const anchoBoton = Math.min(anchoUtil, Math.round(cta.length * tamCta * 0.62) + tamCta * 2);
       const altoBoton = Math.round(tamCta * 2.4);
-      const yBoton = y + Math.round(tamCta * 0.4);
+      const yBoton = cursor;
+      const xBoton = centrado ? Math.round((W - anchoBoton) / 2) : margen;
       botones =
-        `<rect x="${margen}" y="${yBoton}" rx="${Math.round(altoBoton / 2)}" width="${anchoBoton}" height="${altoBoton}" fill="${primario}"/>` +
-        `<text x="${margen + anchoBoton / 2}" y="${yBoton + altoBoton / 2 + tamCta * 0.36}" text-anchor="middle" font-family="${escapar(familia)}" font-size="${tamCta}" font-weight="600" fill="${textoCta}">${escapar(cta)}</text>`;
+        `<rect x="${xBoton}" y="${yBoton}" rx="${Math.round(altoBoton / 2)}" width="${anchoBoton}" height="${altoBoton}" fill="${primario}"/>` +
+        `<rect x="${xBoton + 2}" y="${yBoton + 2}" rx="${Math.round(altoBoton / 2) - 2}" width="${anchoBoton - 4}" height="${Math.round(altoBoton * 0.45)}" fill="rgba(255,255,255,0.18)"/>` +
+        `<text x="${xBoton + anchoBoton / 2}" y="${yBoton + altoBoton / 2 + tamCta * 0.36}" text-anchor="middle" font-family="${escapar(familia)}" font-size="${tamCta}" font-weight="700" fill="${textoCta}">${escapar(cta)}</text>`;
       puso.cta = true;
     }
 
-    // El velo es un degradado, no un rectángulo: un bloque opaco recorta la
-    // foto en dos y se ve pegado. Con degradado la foto sigue respirando y el
-    // texto se lee igual.
+    // El velo sigue al texto: de abajo hacia arriba, de arriba hacia abajo, o
+    // parejo y suave cuando el texto va al centro.
     const veloTop = Math.max(0, franja.top - Math.round(H * 0.04));
+    const veloAlto = Math.min(H, franja.height + Math.round(H * 0.12));
+    const velo =
+      posicion === 'centro'
+        ? `<rect x="0" y="0" width="${W}" height="${H}" fill="rgba(${colorVelo},0.38)"/>`
+        : posicion === 'arriba'
+          ? `<defs><linearGradient id="velo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(${colorVelo},0.82)"/><stop offset="60%" stop-color="rgba(${colorVelo},0.5)"/><stop offset="100%" stop-color="rgba(${colorVelo},0)"/></linearGradient></defs><rect x="0" y="0" width="${W}" height="${veloTop + veloAlto}" fill="url(#velo)"/>`
+          : `<defs><linearGradient id="velo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(${colorVelo},0)"/><stop offset="45%" stop-color="rgba(${colorVelo},0.55)"/><stop offset="100%" stop-color="rgba(${colorVelo},0.82)"/></linearGradient></defs><rect x="0" y="${veloTop}" width="${W}" height="${H - veloTop}" fill="url(#velo)"/>`;
     const svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="velo" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="rgba(${colorVelo},0)"/>
-      <stop offset="45%" stop-color="rgba(${colorVelo},0.55)"/>
-      <stop offset="100%" stop-color="rgba(${colorVelo},0.82)"/>
-    </linearGradient>
-  </defs>
-  <rect x="0" y="${veloTop}" width="${W}" height="${H - veloTop}" fill="url(#velo)"/>
+  ${velo}
   ${lineas}
   ${botones}
 </svg>`;
@@ -270,8 +299,8 @@ export async function componer(input: {
     if (renglones.length) puso.titular = true;
   }
 
-  // 3. El logo: arriba a la izquierda, dentro de la zona segura.
-  if (kit?.logoUrl) {
+  // 3. El logo (capa de marca): arriba a la izquierda, dentro de la zona segura.
+  if (kit?.logoUrl && textos.logo !== false) {
     const bytes = await bajarImagen(kit.logoUrl);
     if (bytes) {
       try {

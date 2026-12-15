@@ -851,17 +851,43 @@ export function toolsParaProyecto(ctx: AgentContext) {
   // ------------------------------------------------- borrar pieza
   const borrarPiezaTool = createTool({
     id: 'borrar-pieza',
-    description: 'Borra una o varias piezas del Estudio cuando el usuario lo pide ("borra esa", "quita las que no sirven").',
-    inputSchema: z.object({ piezaIds: z.array(z.string()).min(1) }),
+    description:
+      'Borra piezas del Estudio cuando el usuario lo pide. "Borra todo" o "borra todas" = todas:true. "Borra las de TikTok" = todas:true y red:"tiktok". Para una sola, piezaIds.',
+    inputSchema: z.object({
+      piezaIds: z.array(z.string()).optional(),
+      todas: z.boolean().optional(),
+      red: z.string().optional().describe('Solo las de esta red (con todas:true).'),
+    }),
     outputSchema: z.object({ borradas: z.number() }),
     execute: async (input) => {
       soloOperadores(ctx, 'borrar piezas');
-      const { borrarPieza } = await import('../creative/capas');
+      const { borrarPieza, idsDePiezas } = await import('../creative/capas');
+      const ids = input.todas
+        ? await idsDePiezas({ orgId, projectId: project.id, red: input.red ?? null })
+        : (input.piezaIds ?? []);
       let n = 0;
-      for (const id of input.piezaIds) {
+      for (const id of ids) {
         if (await borrarPieza({ orgId, projectId: project.id, pieceId: id }).catch(() => false)) n++;
       }
       return { borradas: n };
+    },
+  });
+
+  // ------------------------------------------------- ojos: leer sus sitios
+  const leerSitios = createTool({
+    id: 'leer-sitios',
+    description:
+      'Lee las páginas web de la marca (las ligas o dominios que pase el usuario) y aprende de ellas: qué vende, cómo habla, fotos, logo y colores. Lo guarda en el Cerebro del proyecto y completa el kit de marca si le faltaba logo o colores. Úsala en cuanto el usuario pegue ligas o dominios.',
+    inputSchema: z.object({ urls: z.array(z.string()).min(1).max(6) }),
+    outputSchema: z.object({
+      leidos: z.array(z.object({ url: z.string(), titulo: z.string().nullable() })),
+      errores: z.array(z.string()),
+      kit: z.array(z.string()),
+    }),
+    execute: async (input) => {
+      soloOperadores(ctx, 'leer sitios');
+      const { aprenderDeSitios } = await import('../creative/sitio');
+      return aprenderDeSitios(project, input.urls, ctx.quien);
     },
   });
 
@@ -869,11 +895,16 @@ export function toolsParaProyecto(ctx: AgentContext) {
   const cambiarTextoPieza = createTool({
     id: 'cambiar-texto-pieza',
     description:
-      'Cambia SOLO el texto (titular y botón) de una pieza ya hecha, sin volver a generar la imagen. Úsala cuando digan "cámbiale el texto", "ponle otro titular" o "quítale el texto".',
+      'Edita el cartel de una pieza ya hecha sin volver a generar la imagen: titular, subtítulo, botón, posición del texto (arriba/centro/abajo), tamaño, alineación y logo. Úsala con "cámbiale el texto", "súbelo", "más grande", "centrado", "quítale el logo".',
     inputSchema: z.object({
       piezaId: z.string().describe('Id de la pieza.'),
       titular: z.string().optional().describe('Texto grande nuevo; vacío para quitarlo.'),
       cta: z.string().optional().describe('Texto del botón; vacío para quitarlo.'),
+      subtitulo: z.string().optional().describe('Línea chica bajo el titular.'),
+      posicion: z.enum(['arriba', 'centro', 'abajo']).optional(),
+      tamano: z.enum(['chico', 'normal', 'grande']).optional(),
+      alineacion: z.enum(['izquierda', 'centro']).optional(),
+      logo: z.boolean().optional().describe('Poner o quitar el logo.'),
     }),
     outputSchema: z.object({ url: z.string() }),
     execute: async (input) => {
@@ -885,6 +916,13 @@ export function toolsParaProyecto(ctx: AgentContext) {
         pieceId: input.piezaId,
         titular: input.titular ?? null,
         cta: input.cta ?? null,
+        estilo: {
+          subtitulo: input.subtitulo,
+          posicion: input.posicion,
+          tamano: input.tamano,
+          alineacion: input.alineacion,
+          logo: input.logo,
+        },
       });
       return { url: r.url };
     },
@@ -895,6 +933,7 @@ export function toolsParaProyecto(ctx: AgentContext) {
     hacerPieza,
     cambiarTextoPieza,
     borrarPieza: borrarPiezaTool,
+    leerSitios,
     hacerPaqueteSocial,
     fotoDeProducto,
     publicarPost,

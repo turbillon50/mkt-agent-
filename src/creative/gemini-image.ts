@@ -89,7 +89,8 @@ async function generarConGrok(prompt: string, opts: { aspectRatio?: string }): P
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.XAI_API_KEY}` },
     body: JSON.stringify({
       model: process.env.XAI_IMAGE_MODEL || 'grok-imagine-image',
-      prompt: prompt.slice(0, 3500),
+      // El texto lo pone Gossip encima (capa 2): la imagen base va limpia.
+      prompt: `${prompt.slice(0, 3300)}\n\nIMPORTANT: no text, no letters, no words, no logos, no captions anywhere in the image.`,
       n: 1,
       aspect_ratio: aspecto,
       response_format: 'b64_json',

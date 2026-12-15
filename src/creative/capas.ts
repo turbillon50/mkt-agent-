@@ -10,7 +10,14 @@ import { getBrandKit } from './brand-kit';
 import { recomponerTexto } from './engine';
 import { formatoPorId } from './specs';
 
-type Capas = { base: string; titular: string | null; cta: string | null };
+type Estilo = {
+  subtitulo?: string | null;
+  posicion?: 'arriba' | 'centro' | 'abajo';
+  tamano?: 'chico' | 'normal' | 'grande';
+  alineacion?: 'izquierda' | 'centro';
+  logo?: boolean;
+};
+type Capas = { base: string; titular: string | null; cta: string | null } & Estilo;
 
 export async function cambiarTextoDePieza(input: {
   orgId: string;
@@ -18,6 +25,7 @@ export async function cambiarTextoDePieza(input: {
   pieceId: string;
   titular: string | null;
   cta: string | null;
+  estilo?: Estilo;
 }): Promise<{ url: string; capas: Capas }> {
   const [pieza] = await db
     .select()
@@ -40,8 +48,17 @@ export async function cambiarTextoDePieza(input: {
   const kit = await getBrandKit(input.orgId, input.projectId).catch(() => null);
   const titular = input.titular?.trim() || null;
   const cta = input.cta?.trim() || null;
-  const url = await recomponerTexto({ baseUrl: meta.capas.base, formato, kit, titular, cta });
-  const capas: Capas = { base: meta.capas.base, titular, cta };
+  // Lo que no se manda se queda como estaba (editar el texto no borra la posición).
+  const previo: Estilo = {
+    subtitulo: meta.capas.subtitulo ?? null,
+    posicion: meta.capas.posicion,
+    tamano: meta.capas.tamano,
+    alineacion: meta.capas.alineacion,
+    logo: meta.capas.logo,
+  };
+  const estilo: Estilo = { ...previo, ...Object.fromEntries(Object.entries(input.estilo ?? {}).filter(([, v]) => v !== undefined)) };
+  const url = await recomponerTexto({ baseUrl: meta.capas.base, formato, kit, titular, cta, estilo });
+  const capas: Capas = { base: meta.capas.base, titular, cta, ...estilo };
   await db
     .update(creativePieces)
     .set({ url, metadata: { ...(pieza.metadata ?? {}), capas }, updatedAt: new Date() } as never)
@@ -70,4 +87,12 @@ export async function borrarPieza(input: { orgId: string; projectId: string; pie
     await import('@vercel/blob').then((m) => m.del(urls)).catch(() => undefined);
   }
   return true;
+}
+
+/** Ids de las piezas del proyecto (todas, o las de una red). */
+export async function idsDePiezas(input: { orgId: string; projectId: string; red: string | null }): Promise<string[]> {
+  const conds = [eq(creativePieces.projectId, input.projectId), eq(creativePieces.orgId, input.orgId)];
+  if (input.red) conds.push(eq(creativePieces.red, input.red));
+  const filas = await db.select({ id: creativePieces.id }).from(creativePieces).where(and(...conds));
+  return filas.map((f) => f.id);
 }
