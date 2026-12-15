@@ -153,7 +153,7 @@ export function Compuerta({
               >
                 <p>{h.texto}</p>
                 {h.regla && (
-                  <p className="pt-1 text-[10px] text-[var(--color-muted-foreground)]">
+                  <p className="pt-1 text-[11px] text-[var(--color-muted-foreground)]">
                     {h.regla.titulo} —{' '}
                     <a
                       href={h.regla.fuente}
@@ -167,7 +167,7 @@ export function Compuerta({
                   </p>
                 )}
                 {!h.regla && (
-                  <p className="pt-1 text-[10px] italic text-[var(--color-muted-foreground)]">
+                  <p className="pt-1 text-[11px] italic text-[var(--color-muted-foreground)]">
                     Criterio de la casa: esto no lo publica la red, lo decidimos nosotros.
                   </p>
                 )}
@@ -177,7 +177,7 @@ export function Compuerta({
         )}
 
         {fresco && veredicto.avisoDeRevision && (
-          <p className="rounded-md border border-dashed border-[var(--color-border)] px-2 py-1.5 text-[10px] leading-snug text-[var(--color-muted-foreground)]">
+          <p className="rounded-md border border-dashed border-[var(--color-border)] px-2 py-1.5 text-[11px] leading-snug text-[var(--color-muted-foreground)]">
             {veredicto.avisoDeRevision}
           </p>
         )}
@@ -223,17 +223,17 @@ export function Compuerta({
         )}
 
         {yaAprobada && (
-          <Badge variant="outline" className="w-full justify-center text-[10px]">
+          <Badge variant="outline" className="w-full justify-center text-[11px]">
             Esta pieza ya está {estadoDeLaPieza === 'publicada' ? 'publicada' : 'aprobada'}
           </Badge>
         )}
 
         <div className="flex flex-wrap items-center gap-2 border-t border-[var(--color-border)] pt-2">
-          <span className="text-[10px] text-[var(--color-muted-foreground)]">
+          <span className="text-[11px] text-[var(--color-muted-foreground)]">
             {veredicto.reglasEvaluadas} reglas oficiales revisadas
           </span>
           {veredicto.cuota && veredicto.cuota.quedan !== null && (
-            <Badge variant="outline" className="text-[10px]">
+            <Badge variant="outline" className="text-[11px]">
               te quedan {veredicto.cuota.quedan} hoy
             </Badge>
           )}

@@ -1008,7 +1008,7 @@ function Detalle({
                     }
                   />
                   <span className="min-w-0 flex-1 truncate">{f.name}</span>
-                  <span className="shrink-0 text-[10px] text-[var(--color-muted-foreground)]">
+                  <span className="shrink-0 text-[11px] text-[var(--color-muted-foreground)]">
                     {f.leadsCount} leads
                   </span>
                 </label>

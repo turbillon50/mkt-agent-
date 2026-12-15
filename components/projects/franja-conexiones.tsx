@@ -111,7 +111,7 @@ export function FranjaConexiones({
                   deje conectarlos sin app propia. Escribirlo a mano en la
                   pantalla es como se acaban desincronizando las dos verdades.
                 */}
-                {c.state === 'proximamente' && <span className="shrink-0 text-[10px]">{c.espera}</span>}
+                {c.state === 'proximamente' && <span className="shrink-0 text-[11px]">{c.espera}</span>}
               </span>
             );
 

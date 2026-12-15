@@ -328,7 +328,7 @@ export function LeadsBoard() {
                       <span className="font-medium">{l.fullName ?? 'Sin nombre detectado'}</span>
                       <Badge variant="outline">{l.platform}</Badge>
                       {l.source === 'maps' && (
-                        <Badge variant="outline" className="text-[10px]">
+                        <Badge variant="outline" className="text-[11px]">
                           Maps
                         </Badge>
                       )}

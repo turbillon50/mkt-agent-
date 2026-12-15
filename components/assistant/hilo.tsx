@@ -85,7 +85,7 @@ export function Hilo({ mensajes, pensando, trabajando, vacio, projectId }: Props
                   rel="noreferrer"
                   title={`${a.nombre} · ${pesoLegible(a.size)}`}
                   className={cn(
-                    'flex items-center gap-1 rounded border px-1.5 py-0.5 text-[10px]',
+                    'flex items-center gap-1 rounded border px-1.5 py-0.5 text-[11px]',
                     m.role === 'user'
                       ? 'border-white/30 text-white/90'
                       : 'border-[var(--color-border)]',
@@ -114,14 +114,14 @@ export function Hilo({ mensajes, pensando, trabajando, vacio, projectId }: Props
                       href={p.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="truncate text-[10px] underline decoration-dotted"
+                      className="truncate text-[11px] underline decoration-dotted"
                     >
                       Ver grande
                     </a>
                     {projectId && p.id && (
                       <a
                         href={`/projects/${projectId}/piezas`}
-                        className="shrink-0 text-[10px] underline decoration-dotted"
+                        className="shrink-0 text-[11px] underline decoration-dotted"
                       >
                         Decidir
                       </a>

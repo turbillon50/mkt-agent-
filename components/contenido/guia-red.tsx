@@ -66,7 +66,7 @@ export function GuiaDeLaRed({ guia, uso }: { guia: GuiaUI | null; uso: UsoUI | n
       <CardContent className="space-y-3 py-4">
         <div>
           <p className="text-sm font-semibold">Cómo se postea en {guia.redLabel}</p>
-          <p className="text-[10px] text-[var(--color-muted-foreground)]">
+          <p className="text-[11px] text-[var(--color-muted-foreground)]">
             Lo que dice {guia.redLabel} y lo que decimos nosotros, separado.
           </p>
         </div>
@@ -84,7 +84,7 @@ export function GuiaDeLaRed({ guia, uso }: { guia: GuiaUI | null; uso: UsoUI | n
               type="button"
               onClick={() => setAbierto(k)}
               className={cn(
-                'rounded-full px-2 py-1 text-[10px] font-medium transition-colors',
+                'rounded-full px-2 py-1 text-[11px] font-medium transition-colors',
                 abierto === k
                   ? 'bg-[var(--color-primary)] text-[var(--color-primary-foreground)]'
                   : 'border border-[var(--color-border)] text-[var(--color-muted-foreground)] hover:bg-[var(--color-accent)]',
@@ -101,7 +101,7 @@ export function GuiaDeLaRed({ guia, uso }: { guia: GuiaUI | null; uso: UsoUI | n
             {[...guia.escribir, guia.hashtags, guia.horarios].map((c, i) => (
               <Consejo key={i} c={c} />
             ))}
-            <p className="border-t border-[var(--color-border)] pt-2 text-[10px] text-[var(--color-muted-foreground)]">
+            <p className="border-t border-[var(--color-border)] pt-2 text-[11px] text-[var(--color-muted-foreground)]">
               <span className="font-medium">Lienzos:</span> {guia.lienzos}
             </p>
           </div>
@@ -121,11 +121,11 @@ export function GuiaDeLaRed({ guia, uso }: { guia: GuiaUI | null; uso: UsoUI | n
                   href={b.fuente}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[10px] text-[var(--color-primary)] underline underline-offset-2"
+                  className="text-[11px] text-[var(--color-primary)] underline underline-offset-2"
                 >
                   la política, tal cual
                 </a>{' '}
-                <span className="text-[10px] text-[var(--color-muted-foreground)]">
+                <span className="text-[11px] text-[var(--color-muted-foreground)]">
                   (leída el {b.leidoEl})
                 </span>
               </li>
@@ -172,10 +172,10 @@ export function GuiaDeLaRed({ guia, uso }: { guia: GuiaUI | null; uso: UsoUI | n
                   />
                 </dl>
 
-                <p className="text-[10px] leading-snug text-[var(--color-muted-foreground)]">
+                <p className="text-[11px] leading-snug text-[var(--color-muted-foreground)]">
                   {uso.nota}
                 </p>
-                <p className="text-[10px] italic leading-snug text-[var(--color-muted-foreground)]">
+                <p className="text-[11px] italic leading-snug text-[var(--color-muted-foreground)]">
                   El espaciado sugerido de {uso.espaciadoSugeridoMin} minutos es criterio nuestro:
                   ninguna red publica un mínimo entre publicaciones.
                 </p>
@@ -202,12 +202,12 @@ function Consejo({ c }: { c: ConsejoUI }) {
           href={c.fuente}
           target="_blank"
           rel="noreferrer"
-          className="text-[10px] text-[var(--color-primary)] underline underline-offset-2"
+          className="text-[11px] text-[var(--color-primary)] underline underline-offset-2"
         >
           de la documentación oficial
         </a>
       ) : (
-        <p className="text-[10px] italic text-[var(--color-muted-foreground)]">
+        <p className="text-[11px] italic text-[var(--color-muted-foreground)]">
           Criterio nuestro, no regla de la red.
         </p>
       )}

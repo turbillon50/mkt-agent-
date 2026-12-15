@@ -382,12 +382,12 @@ export function Compose({
                       i === resaltada && 'bg-[var(--color-accent)]',
                     )}
                   >
-                    <span className="shrink-0 rounded bg-[var(--color-accent)] px-1 py-0.5 text-[10px] uppercase tracking-wide">
+                    <span className="shrink-0 rounded bg-[var(--color-accent)] px-1 py-0.5 text-[11px] uppercase tracking-wide">
                       {m.tipo}
                     </span>
                     <span className="min-w-0 flex-1 truncate">{m.etiqueta}</span>
                     {m.detalle && (
-                      <span className="shrink-0 truncate text-[10px] text-[var(--color-muted-foreground)]">
+                      <span className="shrink-0 truncate text-[11px] text-[var(--color-muted-foreground)]">
                         {m.detalle}
                       </span>
                     )}

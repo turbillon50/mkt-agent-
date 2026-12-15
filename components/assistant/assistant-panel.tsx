@@ -204,7 +204,7 @@ export function AssistantPanel({ inicialAutonomia }: { inicialAutonomia?: 'propo
             </span>
           )}
         </button>
-        <span className="mt-1 text-[10px] [writing-mode:vertical-rl] text-[var(--color-muted-foreground)]">
+        <span className="mt-1 text-[11px] [writing-mode:vertical-rl] text-[var(--color-muted-foreground)]">
           Gossip
         </span>
       </aside>
@@ -274,7 +274,7 @@ export function AssistantPanel({ inicialAutonomia }: { inicialAutonomia?: 'propo
         {/* Los chips de contexto. El de la PANTALLA es el que faltaba: Gossip
             sabe dónde estás parado y por eso "dale seguimiento a este" ya no
             obliga a explicarle a qué. */}
-        <div className="mt-2 flex flex-wrap items-center gap-1 text-[10px]">
+        <div className="mt-2 flex flex-wrap items-center gap-1 text-[11px]">
           {pantalla && (
             <Badge variant="outline" className="gap-1">
               Estás en {pantalla}
@@ -341,7 +341,7 @@ export function AssistantPanel({ inicialAutonomia }: { inicialAutonomia?: 'propo
                   className="min-w-0 flex-1 text-left"
                 >
                   <span className="block truncate text-xs">{c.titulo}</span>
-                  <span className="block text-[10px] text-[var(--color-muted-foreground)]">
+                  <span className="block text-[11px] text-[var(--color-muted-foreground)]">
                     {c.mensajes} mensajes · {new Date(c.actualizado).toLocaleDateString('es-MX')}
                   </span>
                 </button>

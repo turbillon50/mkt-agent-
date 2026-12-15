@@ -163,13 +163,13 @@ export function AuditoriaDeMarca({ projectId }: { projectId: string }) {
                         ))}
                       </div>
                       {p.masCercano && (
-                        <p className="mt-0.5 text-[10px] text-[var(--color-muted-foreground)]">
+                        <p className="mt-0.5 text-[11px] text-[var(--color-muted-foreground)]">
                           más cerca de tu {p.masCercano.rol} ({p.masCercano.hex}) · ΔE{' '}
                           {p.masCercano.deltaE}
                         </p>
                       )}
                       {p.problema && (
-                        <p className="text-[10px] text-[var(--color-destructive)]">{p.problema}</p>
+                        <p className="text-[11px] text-[var(--color-destructive)]">{p.problema}</p>
                       )}
                     </div>
                   </div>

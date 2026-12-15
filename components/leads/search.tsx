@@ -230,7 +230,7 @@ export function ProspectSearch({ onAdded }: { onAdded?: () => void }) {
                     <span className="flex items-center gap-1.5">
                       <span className="truncate font-medium">{c.label}</span>
                       {c.source === 'maps' && (
-                        <Badge variant="outline" className="shrink-0 text-[10px]">
+                        <Badge variant="outline" className="shrink-0 text-[11px]">
                           Maps
                         </Badge>
                       )}

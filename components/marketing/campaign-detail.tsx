@@ -240,7 +240,7 @@ export function CampaignDetail({
 function Dato({ titulo, children }: { titulo: string; children: React.ReactNode }) {
   return (
     <div className="space-y-1">
-      <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--color-muted-foreground)]">
+      <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-muted-foreground)]">
         {titulo}
       </p>
       <div className="text-sm">{children}</div>

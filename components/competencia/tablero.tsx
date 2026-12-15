@@ -321,7 +321,7 @@ function FilaLectura({ f, compacta = false }: { f: Fila; compacta?: boolean }) {
     >
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-xs font-medium capitalize">{f.red}</span>
-        <Badge variant="outline" className={cn('text-[10px]', FUENTE_ESTILO[f.fuente])}>
+        <Badge variant="outline" className={cn('text-[11px]', FUENTE_ESTILO[f.fuente])}>
           {FUENTE_LABEL[f.fuente]}
         </Badge>
       </div>
@@ -361,7 +361,7 @@ function FilaLectura({ f, compacta = false }: { f: Fila; compacta?: boolean }) {
         </p>
       )}
 
-      <p className="mt-1 text-[10px] text-[var(--color-muted-foreground)]">
+      <p className="mt-1 text-[11px] text-[var(--color-muted-foreground)]">
         leído el {new Date(f.leidoEn).toLocaleString('es-MX', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}
       </p>
     </div>

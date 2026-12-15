@@ -118,7 +118,7 @@ export function PanelAutonomia({
               <IconShield className="h-4 w-4 text-[var(--color-primary)]" />
               Cuánto hace Gossip solo
             </h2>
-            <Badge variant="outline" className="text-[10px]">
+            <Badge variant="outline" className="text-[11px]">
               {a.sinCorreccion} acciones sin que nadie corrija
               {a.faltan > 0 ? ` · faltan ${a.faltan} para sugerir subir` : ''}
             </Badge>
@@ -142,13 +142,13 @@ export function PanelAutonomia({
                 <p className="text-xs font-semibold">
                   {n.n}. {n.nombre}
                   {n.n === a.nivel && (
-                    <span className="ml-1 text-[10px] font-normal text-[var(--color-primary)]">
+                    <span className="ml-1 text-[11px] font-normal text-[var(--color-primary)]">
                       · ahora
                     </span>
                   )}
                 </p>
                 <p className="mt-1 text-[11px] leading-snug">{n.hace}</p>
-                <p className="mt-1 text-[10px] leading-snug text-[var(--color-muted-foreground)]">
+                <p className="mt-1 text-[11px] leading-snug text-[var(--color-muted-foreground)]">
                   Pide permiso: {n.pide}
                 </p>
               </button>
@@ -232,7 +232,7 @@ export function PanelAutonomia({
             />
             <Dato valor={`${m.ahorro.horas} h`} label="ahorro estimado" />
           </div>
-          <p className="text-[10px] text-[var(--color-muted-foreground)]">
+          <p className="text-[11px] text-[var(--color-muted-foreground)]">
             El ahorro se calcula así: {m.ahorro.cuenta}. No es una estimación de marketing — es esa
             cuenta y nada más.
           </p>
@@ -252,7 +252,7 @@ export function PanelAutonomia({
                   className="rounded border-l-2 border-[var(--color-primary)] bg-[var(--color-accent)]/30 py-1 pl-2 text-[11px] leading-snug"
                 >
                   {l.leccion}
-                  <span className="block text-[10px] text-[var(--color-muted-foreground)]">
+                  <span className="block text-[11px] text-[var(--color-muted-foreground)]">
                     {new Date(l.cuando).toLocaleDateString('es-MX')} · {l.quien ?? 'alguien'}
                   </span>
                 </li>
@@ -269,7 +269,7 @@ function Dato({ valor, label }: { valor: number | string; label: string }) {
   return (
     <div>
       <p className="text-xl font-semibold tabular-nums">{valor}</p>
-      <p className="text-[10px] leading-tight text-[var(--color-muted-foreground)]">{label}</p>
+      <p className="text-[11px] leading-tight text-[var(--color-muted-foreground)]">{label}</p>
     </div>
   );
 }

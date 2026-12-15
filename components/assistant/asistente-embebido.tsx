@@ -127,7 +127,7 @@ export function AsistenteEmbebido({
         <div className="flex shrink-0 items-center gap-2">
           <IconSparkles className="h-4 w-4 text-[var(--color-primary)]" />
           <h2 className="text-sm font-semibold">Asistente de {nombre}</h2>
-          <span className="ml-auto text-[10px] text-[var(--color-muted-foreground)]">
+          <span className="ml-auto text-[11px] text-[var(--color-muted-foreground)]">
             también con Ctrl+K desde cualquier pantalla
           </span>
         </div>

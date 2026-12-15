@@ -283,7 +283,7 @@ export function SalesPipeline({ whatsapp = false }: { whatsapp?: boolean }) {
                   {(l.scoreBreakdown?.signals?.length ?? 0) > 0 && (
                     <div className="flex flex-wrap gap-1">
                       {l.scoreBreakdown!.signals!.map((s, i) => (
-                        <Badge key={i} variant="outline" className="text-[10px]">
+                        <Badge key={i} variant="outline" className="text-[11px]">
                           {s}
                         </Badge>
                       ))}

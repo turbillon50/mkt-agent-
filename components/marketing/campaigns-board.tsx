@@ -304,7 +304,7 @@ function NuevaCampana({
                 >
                   {spec.label}
                   {!conectado && (
-                    <span className="ml-1 text-[10px] text-[var(--color-muted-foreground)]">
+                    <span className="ml-1 text-[11px] text-[var(--color-muted-foreground)]">
                       sin conectar
                     </span>
                   )}

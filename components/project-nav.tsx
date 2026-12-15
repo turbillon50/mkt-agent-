@@ -234,7 +234,7 @@ function Etiqueta({ children }: { children: React.ReactNode }) {
   return (
     <div className="pt-3">
       <div className="mb-1 h-px bg-[var(--color-border)]" />
-      <p className="sidebar-label px-2 pb-1 text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--color-muted-foreground)]">
+      <p className="sidebar-label px-2 pb-1 text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--color-muted-foreground)]">
         {children}
       </p>
     </div>
@@ -292,7 +292,7 @@ function Fila({
       )}
 
       {typeof badge === 'number' && badge > 0 && (
-        <span className="sidebar-badge min-w-[1.25rem] shrink-0 rounded-full bg-[var(--color-primary)] px-1.5 py-0.5 text-center text-[10px] font-semibold leading-none text-[var(--color-primary-foreground)]">
+        <span className="sidebar-badge min-w-[1.25rem] shrink-0 rounded-full bg-[var(--color-primary)] px-1.5 py-0.5 text-center text-[11px] font-semibold leading-none text-[var(--color-primary-foreground)]">
           {badge > 99 ? '99+' : badge}
         </span>
       )}

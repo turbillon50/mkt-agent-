@@ -96,17 +96,7 @@ button, a { touch-action: manipulation; }
   body { overscroll-behavior-y: contain; }
 }
 
-.brand-gradient {
-  background: linear-gradient(110deg,
-    var(--color-brand-1) 0%,
-    var(--color-brand-2) 50%,
-    var(--color-brand-3) 100%);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: brand-shift 8s ease infinite;
-}
+.brand-gradient { color: var(--color-foreground); }
 
 @keyframes brand-shift {
   0%, 100% { background-position: 0% 50%; }

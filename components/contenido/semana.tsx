@@ -119,7 +119,7 @@ export function VistaSemana({ projectId }: { projectId: string }) {
                   </span>
                 </p>
                 {d.piezas.length === 0 ? (
-                  <p className="text-[10px] text-[var(--color-muted-foreground)]">—</p>
+                  <p className="text-[11px] text-[var(--color-muted-foreground)]">—</p>
                 ) : (
                   d.piezas.map((p) => (
                     <div
@@ -138,7 +138,7 @@ export function VistaSemana({ projectId }: { projectId: string }) {
                       <Badge variant="outline" className="text-[9px]">
                         {p.red}
                       </Badge>
-                      <p className="text-[10px] text-[var(--color-muted-foreground)]">
+                      <p className="text-[11px] text-[var(--color-muted-foreground)]">
                         {p.programadaPara
                           ? new Date(p.programadaPara).toLocaleTimeString('es-MX', {
                               hour: '2-digit',

@@ -349,7 +349,7 @@ function OrgsTab({ onForbidden }: { onForbidden: () => void }) {
                                     {canales(p.channels).map((c) => (
                                       <span
                                         key={c.label}
-                                        className="inline-flex items-center gap-1 rounded bg-[var(--color-accent)]/60 px-1.5 py-0.5 text-[10px]"
+                                        className="inline-flex items-center gap-1 rounded bg-[var(--color-accent)]/60 px-1.5 py-0.5 text-[11px]"
                                       >
                                         <span
                                           className="h-1.5 w-1.5 rounded-full"
@@ -548,7 +548,7 @@ function UsersTab({ onForbidden }: { onForbidden: () => void }) {
                     u.orgs.map((o) => (
                       <span
                         key={o.id}
-                        className="inline-flex items-center gap-1 rounded bg-[var(--color-accent)]/60 px-1.5 py-0.5 text-[10px]"
+                        className="inline-flex items-center gap-1 rounded bg-[var(--color-accent)]/60 px-1.5 py-0.5 text-[11px]"
                       >
                         {o.name ?? o.slug ?? o.id}
                         <span className="text-[var(--color-muted-foreground)]">· {rolCorto(o.role)}</span>
@@ -786,7 +786,7 @@ function Dato({ n, l }: { n: number; l: string }) {
   return (
     <div>
       <div className="text-base font-semibold">{n}</div>
-      <div className="text-[10px] uppercase tracking-wider text-[var(--color-muted-foreground)]">{l}</div>
+      <div className="text-[11px] uppercase tracking-wider text-[var(--color-muted-foreground)]">{l}</div>
     </div>
   );
 }
@@ -794,7 +794,7 @@ function Dato({ n, l }: { n: number; l: string }) {
 function Seccion({ titulo, children }: { titulo: string; children: React.ReactNode }) {
   return (
     <div>
-      <h3 className="mb-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--color-muted-foreground)]">
+      <h3 className="mb-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--color-muted-foreground)]">
         {titulo}
       </h3>
       {children}
@@ -925,7 +925,7 @@ function GossipTab({ onForbidden }: { onForbidden: () => void }) {
             <CardContent className="flex flex-wrap items-center gap-x-5 gap-y-2 py-3 text-xs">
               <div className="min-w-[10rem] flex-1">
                 <p className="text-sm font-medium">{f.nombre}</p>
-                <Badge variant="outline" className="text-[10px]">
+                <Badge variant="outline" className="text-[11px]">
                   nivel {f.nivel} · {f.nivelNombre}
                 </Badge>
               </div>
@@ -961,7 +961,7 @@ function Celda({ n, l }: { n: number | string; l: string }) {
   return (
     <div className="min-w-[4.5rem]">
       <p className="text-base font-semibold tabular-nums">{n}</p>
-      <p className="text-[10px] text-[var(--color-muted-foreground)]">{l}</p>
+      <p className="text-[11px] text-[var(--color-muted-foreground)]">{l}</p>
     </div>
   );
 }

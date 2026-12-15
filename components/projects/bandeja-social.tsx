@@ -241,12 +241,12 @@ export function BandejaSocial({ projectId }: { projectId: string }) {
                         <div className="flex items-center gap-2">
                           <p className="truncate text-sm font-medium">{h.quien}</p>
                           <span
-                            className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-medium ${CANAL[h.canal].clase}`}
+                            className={`shrink-0 rounded px-1.5 py-0.5 text-[11px] font-medium ${CANAL[h.canal].clase}`}
                           >
                             {CANAL[h.canal].label}
                           </span>
                           {h.sinLeer > 0 && (
-                            <span className="shrink-0 rounded-full bg-[var(--color-primary)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--color-primary-foreground)]">
+                            <span className="shrink-0 rounded-full bg-[var(--color-primary)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--color-primary-foreground)]">
                               {h.sinLeer}
                             </span>
                           )}
@@ -276,11 +276,11 @@ export function BandejaSocial({ projectId }: { projectId: string }) {
                 <>
                   <div className="flex items-center gap-2 border-b border-[var(--color-border)] pb-3">
                     <p className="text-sm font-medium">{hilo.quien}</p>
-                    <span className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${CANAL[hilo.canal].clase}`}>
+                    <span className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${CANAL[hilo.canal].clase}`}>
                       {CANAL[hilo.canal].label}
                     </span>
                     {hilo.estado !== 'open' && (
-                      <span className="rounded bg-[var(--color-accent)] px-1.5 py-0.5 text-[10px]">
+                      <span className="rounded bg-[var(--color-accent)] px-1.5 py-0.5 text-[11px]">
                         {ESTADO[hilo.estado]}
                       </span>
                     )}
@@ -297,7 +297,7 @@ export function BandejaSocial({ projectId }: { projectId: string }) {
                         }`}
                       >
                         <p className="whitespace-pre-wrap break-words">{m.texto || '(sin texto)'}</p>
-                        <p className="mt-1 text-[10px] opacity-70">{cuando(m.cuando)}</p>
+                        <p className="mt-1 text-[11px] opacity-70">{cuando(m.cuando)}</p>
                       </li>
                     ))}
                     {mensajes.length === 0 && (

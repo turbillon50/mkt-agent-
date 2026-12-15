@@ -195,16 +195,16 @@ export function TableroProspeccion({ projectId }: { projectId: string }) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--color-muted-foreground)]">
-            <Badge variant="outline" className="text-[10px]">
+            <Badge variant="outline" className="text-[11px]">
               {costo.mes} de {costo.tope} búsquedas este mes
             </Badge>
             {via === 'composio' && (
-              <Badge variant="outline" className="text-[10px]">
+              <Badge variant="outline" className="text-[11px]">
                 sale por la cuenta de Google del proyecto
               </Badge>
             )}
             {via === 'places' && (
-              <Badge variant="outline" className="text-[10px]">
+              <Badge variant="outline" className="text-[11px]">
                 sale por la cuenta de Gossip · conecta Google Maps para usar la tuya
               </Badge>
             )}
@@ -270,7 +270,7 @@ export function TableroProspeccion({ projectId }: { projectId: string }) {
                       ) : (
                         p.name
                       )}
-                      <Badge variant="outline" className={cn('text-[10px]', ESTADO_ESTILO[p.status])}>
+                      <Badge variant="outline" className={cn('text-[11px]', ESTADO_ESTILO[p.status])}>
                         {p.status}
                       </Badge>
                       {p.rating !== null && (

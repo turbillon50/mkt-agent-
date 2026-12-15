@@ -487,17 +487,17 @@ export function GaleriaPiezas({
                   />
                 )}
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <Badge variant="secondary" className="text-[10px]">
+                  <Badge variant="secondary" className="text-[11px]">
                     {REDES.find((r) => r.slug === p.red)?.label ?? p.red}
                   </Badge>
                   <Badge
                     variant="outline"
-                    className={cn('text-[10px]', ESTADO_ESTILO[p.estado] ?? '')}
+                    className={cn('text-[11px]', ESTADO_ESTILO[p.estado] ?? '')}
                   >
                     {ESTADO_LABEL[p.estado] ?? p.estado}
                   </Badge>
                   {p.ancho && p.alto && (
-                    <span className="text-[10px] text-[var(--color-muted-foreground)]">
+                    <span className="text-[11px] text-[var(--color-muted-foreground)]">
                       {p.ancho} × {p.alto}
                     </span>
                   )}
@@ -508,15 +508,15 @@ export function GaleriaPiezas({
                   {p.copy ?? p.brief}
                 </p>
                 {p.nota && (
-                  <p className="text-[10px] text-amber-600 dark:text-amber-400">{p.nota}</p>
+                  <p className="text-[11px] text-amber-600 dark:text-amber-400">{p.nota}</p>
                 )}
                 {p.comentario && (
-                  <p className="rounded border-l-2 border-amber-500 bg-amber-500/10 py-1 pl-2 text-[10px] leading-snug">
+                  <p className="rounded border-l-2 border-amber-500 bg-amber-500/10 py-1 pl-2 text-[11px] leading-snug">
                     Pidieron: {p.comentario}
                   </p>
                 )}
                 {p.programadaPara && (
-                  <p className="text-[10px] text-[var(--color-success)]">
+                  <p className="text-[11px] text-[var(--color-success)]">
                     Sale el{' '}
                     {new Date(p.programadaPara).toLocaleString('es-MX', {
                       day: '2-digit',

@@ -394,7 +394,7 @@ export function BrandKitBoard({
             )}
             <div className="flex flex-wrap gap-1.5">
               {paleta.map((c, i) => (
-                <Badge key={i} variant="secondary" className="font-mono text-[10px]">
+                <Badge key={i} variant="secondary" className="font-mono text-[11px]">
                   {c.rol} {c.hex}
                 </Badge>
               ))}

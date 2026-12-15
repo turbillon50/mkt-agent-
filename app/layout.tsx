@@ -2,9 +2,9 @@ import './globals.css';
 import { ClerkProvider } from '@clerk/nextjs';
 import { esMX } from '@clerk/localizations';
 import type { Metadata, Viewport } from 'next';
-import { Instrument_Sans, Schibsted_Grotesk } from 'next/font/google';
+import { Schibsted_Grotesk } from 'next/font/google';
 
-const texto = Instrument_Sans({ subsets: ['latin'], variable: '--font-texto', display: 'swap' });
+const texto = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-texto', display: 'swap' });
 const titulo = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-titulo', display: 'swap' });
 import { isClerkConfigured } from '@/lib/clerk-config';
 import { PWABoot } from '@/components/pwa';

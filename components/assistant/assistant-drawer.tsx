@@ -316,7 +316,7 @@ export function AssistantDrawer() {
             {/* ---- la guía activa ---- */}
             {guia && (
               <div className="shrink-0 space-y-2 border-b border-[var(--color-border)] p-3">
-                <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
+                <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
                   <Badge variant="outline" className="gap-1">
                     <IconPlug className="h-3 w-3" />
                     {guia.conectados.length} conectados

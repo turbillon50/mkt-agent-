@@ -329,7 +329,7 @@ export function Sala({
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={p.url} alt={p.brief} className="aspect-square w-full object-cover" />
                   ) : (
-                    <span className="grid aspect-square w-full place-items-center bg-[var(--color-accent)] text-[10px] text-[var(--color-muted-foreground)]">
+                    <span className="grid aspect-square w-full place-items-center bg-[var(--color-accent)] text-[11px] text-[var(--color-muted-foreground)]">
                       sin imagen
                     </span>
                   )}
@@ -352,7 +352,7 @@ export function Sala({
               className="text-xs"
             />
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[10px] text-[var(--color-muted-foreground)]">
+              <span className="text-[11px] text-[var(--color-muted-foreground)]">
                 {texto.length} caracteres
               </span>
               <Button size="sm" variant="outline" className="h-7 text-[11px]" onClick={() => void revisar()} disabled={revisando}>
@@ -434,7 +434,7 @@ export function SinPiezas({ projectId }: { projectId: string }) {
             <IconCheck className="h-4 w-4" /> Ir a Piezas
           </a>
         </Button>
-        <Badge variant="outline" className="text-[10px]">
+        <Badge variant="outline" className="text-[11px]">
           También puedes pedírsela al Asistente
         </Badge>
       </CardContent>

@@ -75,7 +75,7 @@ export function Pricing() {
               <div className="flex items-baseline justify-between">
                 <h3 className="text-lg font-semibold">{t.name}</h3>
                 {t.featured && (
-                  <span className="rounded-md bg-[var(--color-primary)]/20 px-2 py-0.5 text-[10px] uppercase tracking-wider text-[var(--color-primary)]">
+                  <span className="rounded-md bg-[var(--color-primary)]/20 px-2 py-0.5 text-[11px] uppercase tracking-wider text-[var(--color-primary)]">
                     Gratis
                   </span>
                 )}

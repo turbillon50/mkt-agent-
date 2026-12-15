@@ -143,7 +143,7 @@ export function QueueBoard() {
                 <div className="min-w-0">
                   <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
                     {KIND_LABEL[a.kind] ?? a.kind}
-                    <Badge variant="outline" className="text-[10px]">
+                    <Badge variant="outline" className="text-[11px]">
                       {STATUS_LABEL[a.status] ?? a.status}
                     </Badge>
                     <span className="text-xs font-normal text-[var(--color-muted-foreground)]">
