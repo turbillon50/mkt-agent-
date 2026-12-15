@@ -853,18 +853,27 @@ export function toolsParaProyecto(ctx: AgentContext) {
     id: 'borrar-pieza',
     description:
       'Borra piezas del Estudio cuando el usuario lo pide. "Borra todo" o "borra todas" = todas:true. "Borra las de TikTok" = todas:true y red:"tiktok". Para una sola, piezaIds.',
+    // Esquema tolerante: algunos modelos mandan "true" como texto o un solo id
+    // suelto. Se acepta y se normaliza aquí en vez de fallar la llamada.
     inputSchema: z.object({
-      piezaIds: z.array(z.string()).optional(),
-      todas: z.boolean().optional(),
+      piezaIds: z.union([z.array(z.string()), z.string()]).optional(),
+      todas: z.union([z.boolean(), z.string()]).optional(),
       red: z.string().optional().describe('Solo las de esta red (con todas:true).'),
     }),
     outputSchema: z.object({ borradas: z.number() }),
     execute: async (input) => {
       soloOperadores(ctx, 'borrar piezas');
       const { borrarPieza, idsDePiezas } = await import('../creative/capas');
-      const ids = input.todas
-        ? await idsDePiezas({ orgId, projectId: project.id, red: input.red ?? null })
-        : (input.piezaIds ?? []);
+      const todas = input.todas === true || String(input.todas).toLowerCase() === 'true';
+      const sueltos = Array.isArray(input.piezaIds)
+        ? input.piezaIds
+        : typeof input.piezaIds === 'string'
+          ? input.piezaIds.split(/[\s,]+/).filter(Boolean)
+          : [];
+      const red = input.red && !/^(todas?|all)$/i.test(input.red) ? input.red : null;
+      const ids = todas || (sueltos.length === 0 && red)
+        ? await idsDePiezas({ orgId, projectId: project.id, red })
+        : sueltos;
       let n = 0;
       for (const id of ids) {
         if (await borrarPieza({ orgId, projectId: project.id, pieceId: id }).catch(() => false)) n++;
