@@ -9,6 +9,7 @@ const titulo = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-titulo'
 import { isClerkConfigured } from '@/lib/clerk-config';
 import { PWABoot } from '@/components/pwa';
 import { ToastProvider } from '@/components/ui/toast-provider';
+import { Haptica } from '@/components/haptica';
 import { TAMANO_BOOT } from '@/components/tamano-letra';
 
 export const metadata: Metadata = {
@@ -53,8 +54,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         */}
         <div id="gossip-splash" aria-hidden="true">
           <div className="gs-marca">
-            <span className="gs-g">G</span>
-            <span className="gs-nombre">Gossip</span>
+            <span
+              className="gs-g"
+              dangerouslySetInnerHTML={{
+                __html: '<svg viewBox="0 0 32 32" width="44" height="44"><defs><linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B74FF"/><stop offset=".55" stop-color="#2F49E3"/><stop offset="1" stop-color="#1F34B8"/></linearGradient><linearGradient id="i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3E47"/><stop offset="1" stop-color="#121418"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path fill="url(#i)" d="M15 11.5h8.5a5.5 5.5 0 0 1 5.5 5.5v3.5a5.5 5.5 0 0 1-3.2 5v3.1a.6.6 0 0 1-1 .45L21.3 26H15a5.5 5.5 0 0 1-5.5-5.5V17a5.5 5.5 0 0 1 5.5-5.5z"/><path fill="url(#c)" stroke="#fff" stroke-width="1.8" paint-order="stroke" d="M9 3.5h8.5a6 6 0 0 1 6 6v4a6 6 0 0 1-6 6h-5.8l-4.6 3.6a.6.6 0 0 1-1-.47V19A6 6 0 0 1 3 13.5v-4a6 6 0 0 1 6-6z"/><path fill="url(#b)" d="M9 4.6h8.5a4.9 4.9 0 0 1 4.9 4.9v.3c-3 1.3-7.2 1.9-11 1.6-2.9-.2-5-.8-7-1.7a4.9 4.9 0 0 1 4.6-5.1z"/></svg>',
+              }}
+            />
+            <span className="gs-nombre">gossip</span>
           </div>
           <span className="gs-linea"><span /></span>
         </div>
@@ -64,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
         <ToastProvider>
+          <Haptica />
           {children}
           <PWABoot />
         </ToastProvider>

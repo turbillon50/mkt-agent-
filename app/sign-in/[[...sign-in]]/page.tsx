@@ -8,10 +8,8 @@ export default async function Page() {
       <header className="border-b border-[var(--color-border)]">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2">
-            <div className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-[var(--color-brand-1)] to-[var(--color-brand-3)] text-white">
-              <IconLogoMark className="h-4 w-4" />
-            </div>
-            <span className="text-xl font-semibold tracking-tight brand-gradient">gossip</span>
+            <IconLogoMark className="h-8 w-8" />
+            <span className="text-[22px] font-extrabold leading-none tracking-[-0.045em]">gossip</span>
           </Link>
           <Link
             href="/"
@@ -30,7 +28,7 @@ export default async function Page() {
         <div className="grid w-full max-w-5xl items-center gap-12 lg:grid-cols-2">
           <div className="hidden lg:block">
             <h1 className="text-balance text-3xl font-semibold leading-tight">
-              Bienvenido a <span className="brand-gradient">Gossip</span>
+              Bienvenido a <span className="font-extrabold tracking-[-0.04em]">gossip</span>
             </h1>
             <p className="mt-3 text-balance text-[var(--color-muted-foreground)]">
               Tu vendedor que no duerme. Entra para volver a tus leads, a tu plan de contenido

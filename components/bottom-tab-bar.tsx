@@ -50,14 +50,14 @@ export function BottomTabBar({ onMore: _onMore }: { onMore: () => void }) {
         aria-current={activo ? 'page' : undefined}
         className={cn(
           'flex min-h-12 flex-1 flex-col items-center justify-center gap-1 rounded-2xl transition-colors',
-          activo ? 'text-[var(--color-foreground)]' : 'text-[var(--color-muted-foreground)]',
+          activo ? 'text-[var(--color-primary)]' : 'text-[var(--color-muted-foreground)]',
         )}
       >
         <Icon className="h-5 w-5" />
         <span className={cn('text-[11px] leading-none', activo ? 'font-semibold' : 'font-medium')}>{label}</span>
         <span
           aria-hidden
-          className={cn('h-[2px] w-4 rounded-full transition-colors', activo ? 'bg-[var(--color-foreground)]' : 'bg-transparent')}
+          className={cn('h-[2px] w-4 rounded-full transition-colors', activo ? 'bg-[var(--color-primary)]' : 'bg-transparent')}
         />
       </button>
     );

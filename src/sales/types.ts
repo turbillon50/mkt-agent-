@@ -41,8 +41,8 @@ export const LEAD_STAGE_LABEL: Record<LeadStage, string> = {
   contactado: 'Contactados',
   interesado: 'Interesados',
   cita_agendada: 'Cita agendada',
-  visita_hecha: 'Visita hecha',
-  apartado: 'Apartado',
+  visita_hecha: 'Reunión hecha',
+  apartado: 'Propuesta aceptada',
   cerrado: 'Cerrado',
   perdido: 'Perdido',
 };

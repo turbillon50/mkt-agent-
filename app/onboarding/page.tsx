@@ -108,8 +108,8 @@ function Marco({ children }: { children: React.ReactNode }) {
 
 function Logo() {
   return (
-    <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-[var(--color-brand-1)] to-[var(--color-brand-3)] text-white shadow-lg shadow-[var(--color-primary)]/25">
-      <IconLogoMark className="h-7 w-7" />
+    <div className="mx-auto grid h-14 w-14 place-items-center">
+      <IconLogoMark className="h-14 w-14" />
     </div>
   );
 }

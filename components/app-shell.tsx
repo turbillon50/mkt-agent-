@@ -88,10 +88,8 @@ export function AppShell({
             <IconMenu className="h-5 w-5" />
           </button>
           <div className="flex items-center justify-center gap-2 py-3">
-            <div className="grid h-6 w-6 place-items-center rounded-md bg-[var(--color-foreground)] text-white">
-              <IconLogoMark className="h-3.5 w-3.5" />
-            </div>
-            <span className="text-[17px] font-semibold tracking-tight">Gossip</span>
+            <IconLogoMark className="h-7 w-7" />
+            <span className="text-[19px] font-extrabold leading-none tracking-[-0.045em]">gossip</span>
           </div>
           <div className="grid h-12 w-12 place-items-center">
             {clerkListo ? <UserButton /> : null}

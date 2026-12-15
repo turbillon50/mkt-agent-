@@ -1,3 +1,4 @@
+import { GossipMarca } from './gossip-marca';
 import * as React from 'react';
 
 type IconProps = {
@@ -140,18 +141,7 @@ export const IconWhatsApp: React.FC<IconProps> = ({ className }) => (
   </svg>
 );
 
-export const IconLogoMark: React.FC<IconProps> = ({ className }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none">
-    <path
-      d="M4 11a8 8 0 1 1 3.1 6.3L4 18l1-3.1A7.96 7.96 0 0 1 4 11z"
-      stroke="currentColor"
-      strokeWidth={1.75}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <circle cx="12" cy="11" r="2" fill="currentColor" />
-  </svg>
-);
+export const IconLogoMark: React.FC<IconProps> = ({ className }) => <GossipMarca className={className} />;
 
 export const IconHome: React.FC<IconProps> = ({ className }) => (
   <svg className={className} {...base}>

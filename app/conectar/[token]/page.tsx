@@ -118,8 +118,8 @@ function Marco({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-[var(--color-background)] px-6 py-12">
       <div className="w-full max-w-md space-y-5 text-center">
-        <Link href="/" className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-[var(--color-brand-1)] to-[var(--color-brand-3)] text-white">
-          <IconLogoMark className="h-6 w-6" />
+        <Link href="/" className="mx-auto grid h-12 w-12 place-items-center">
+          <IconLogoMark className="h-12 w-12" />
         </Link>
         {children}
       </div>

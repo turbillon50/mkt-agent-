@@ -66,11 +66,9 @@ export function Sidebar({
           onClick={onNavigate}
           className="sidebar-fila flex items-center gap-2 rounded-lg px-1.5 py-1"
         >
-          <span className="btn-brand grid h-8 w-8 shrink-0 place-items-center rounded-xl text-white">
-            <IconLogoMark className="h-4 w-4" />
-          </span>
-          <span className="sidebar-label truncate text-xl font-semibold leading-none tracking-tight ">
-            Gossip
+          <IconLogoMark className="h-8 w-8 shrink-0" />
+          <span className="sidebar-label truncate text-[22px] font-extrabold leading-none tracking-[-0.045em]">
+            gossip
           </span>
         </Link>
 

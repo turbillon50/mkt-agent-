@@ -21,10 +21,8 @@ export default async function Page() {
       <header className="border-b border-[var(--color-border)]">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2">
-            <div className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-[var(--color-brand-1)] to-[var(--color-brand-3)] text-white">
-              <IconLogoMark className="h-4 w-4" />
-            </div>
-            <span className="text-xl font-semibold tracking-tight brand-gradient">gossip</span>
+            <IconLogoMark className="h-8 w-8" />
+            <span className="text-[22px] font-extrabold leading-none tracking-[-0.045em]">gossip</span>
           </Link>
           <Link
             href="/"

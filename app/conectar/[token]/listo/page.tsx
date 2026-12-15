@@ -22,9 +22,9 @@ export default async function ListoPage({
       <div className="w-full max-w-md space-y-5 text-center">
         <Link
           href="/"
-          className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-[var(--color-brand-1)] to-[var(--color-brand-3)] text-white"
+          className="mx-auto grid h-12 w-12 place-items-center"
         >
-          <IconLogoMark className="h-6 w-6" />
+          <IconLogoMark className="h-12 w-12" />
         </Link>
 
         {error ? (

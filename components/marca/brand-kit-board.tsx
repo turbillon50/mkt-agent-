@@ -388,7 +388,7 @@ export function BrandKitBoard({
             <Previa logoUrl={logoUrl} paleta={paleta} fuentes={fuentes} />
             {inicial?.aprobadoEn && (
               <p className="text-[11px] text-[var(--color-muted-foreground)]">
-                Guardado por {inicial.aprobadoPor ?? 'alguien del equipo'} el{' '}
+                Guardado el{' '}
                 {new Date(inicial.aprobadoEn).toLocaleDateString('es-MX')}.
               </p>
             )}

@@ -3,54 +3,15 @@ import { ImageResponse } from 'next/og';
 export const size = { width: 180, height: 180 };
 export const contentType = 'image/png';
 
-// El de iOS va A SANGRE, sin esquinas redondeadas.
-//
-// iOS aplica su propia mascara de squircle. Si el archivo ya viniera
-// redondeado, iOS lo redondearia por segunda vez y apareceria una muesca
-// oscura en las cuatro esquinas. Por eso este no lleva borderRadius y
-// public/icon.svg (el de la web) si.
-//
-// Mismas proporciones que el de 512, escaladas por 180/512 = 0.3516:
-// anillo 162 -> 57, banda 34 -> 12, hueco 14 -> 5.
-const RING = 57;
-const BAND = 12;
-const GAP = 5;
+// Gemelo en PNG de public/icon.svg (la marca de los dos globos). Si tocas uno, toca el otro.
+const SVG = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iI2ZmZmZmZiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg2IDg2KSBzY2FsZSgxMC42KSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJjIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNUI3NEZGIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiMyRjQ5RTMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxRjM0QjgiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iaSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzNBM0U0NyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEyMTQxOCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9Ii41NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZmlsbD0idXJsKCNpKSIgZD0iTTE1IDExLjVoOC41YTUuNSA1LjUgMCAwIDEgNS41IDUuNXYzLjVhNS41IDUuNSAwIDAgMS0zLjIgNXYzLjFhLjYuNiAwIDAgMS0xIC40NUwyMS4zIDI2SDE1YTUuNSA1LjUgMCAwIDEtNS41LTUuNVYxN2E1LjUgNS41IDAgMCAxIDUuNS01LjV6Ii8+PHBhdGggZmlsbD0idXJsKCNjKSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuOCIgcGFpbnQtb3JkZXI9InN0cm9rZSIgZD0iTTkgMy41aDguNWE2IDYgMCAwIDEgNiA2djRhNiA2IDAgMCAxLTYgNmgtNS44bC00LjYgMy42YS42LjYgMCAwIDEtMS0uNDdWMTlBNiA2IDAgMCAxIDMgMTMuNXYtNGE2IDYgMCAwIDEgNi02eiIvPjxwYXRoIGZpbGw9InVybCgjYikiIGQ9Ik05IDQuNmg4LjVhNC45IDQuOSAwIDAgMSA0LjkgNC45di4zYy0zIDEuMy03LjIgMS45LTExIDEuNi0yLjktLjItNS0uOC03LTEuN2E0LjkgNC45IDAgMCAxIDQuNi01LjF6Ii8+PC9nPjwvc3ZnPgo=';
 
-export default function AppleIcon() {
+export default function Icon() {
   return new ImageResponse(
     (
-      <div
-        style={{
-          height: '100%',
-          width: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          backgroundImage: 'linear-gradient(135deg, #8B4DFF 0%, #C77DFF 48%, #FF6FAE 100%)',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: GAP }}>
-          <div
-            style={{
-              width: RING,
-              height: RING,
-              borderRadius: '50%',
-              border: `${BAND}px solid #0b0817`,
-              boxSizing: 'border-box',
-            }}
-          />
-          <div
-            style={{
-              width: RING,
-              height: RING,
-              borderRadius: '50%',
-              border: `${BAND}px solid #0b0817`,
-              boxSizing: 'border-box',
-            }}
-          />
-        </div>
-      </div>
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={SVG} width={180} height={180} alt="" />
     ),
-    { ...size },
+    size,
   );
 }

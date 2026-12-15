@@ -225,7 +225,7 @@ export function BandejaSocial({ projectId }: { projectId: string }) {
           <Card>
             <CardContent className="p-0">
               <ul className="divide-y divide-[var(--color-border)]">
-                {hilos.map((h) => (
+                {hilos.filter((h) => h.ultimoTexto).map((h) => (
                   <li key={h.id}>
                     <button
                       type="button"
@@ -235,11 +235,11 @@ export function BandejaSocial({ projectId }: { projectId: string }) {
                       }`}
                     >
                       <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--color-accent)] text-xs font-semibold text-[var(--color-primary)]">
-                        {h.lead?.grado ?? h.quien.slice(0, 1).toUpperCase()}
+                        {h.lead?.grado ?? nombreDe(h).slice(0, 1).toUpperCase()}
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <p className="truncate text-sm font-medium">{h.quien}</p>
+                          <p className="truncate text-sm font-medium">{nombreDe(h)}</p>
                           <span
                             className={`shrink-0 rounded px-1.5 py-0.5 text-[11px] font-medium ${CANAL[h.canal].clase}`}
                           >
@@ -344,4 +344,16 @@ export function BandejaSocial({ projectId }: { projectId: string }) {
       )}
     </div>
   );
+}
+
+/**
+ * Instagram a veces solo da el id interno de la persona (`aWdfZAG06...`).
+ * Eso no es un nombre: se enseña "Alguien de Instagram" en su lugar.
+ */
+function nombreDe(h: { quien: string; canal: keyof typeof CANAL; lead?: { nombre: string | null } | null }): string {
+  if (h.lead?.nombre) return h.lead.nombre;
+  const q = (h.quien ?? '').trim();
+  const pareceId = q.length >= 12 && !/\s/.test(q) && /^[A-Za-z0-9_=-]+$/.test(q) && /\d/.test(q) && /[a-z]/.test(q) && /[A-Z]/.test(q);
+  if (!q || pareceId) return `Alguien de ${CANAL[h.canal].label}`;
+  return q;
 }

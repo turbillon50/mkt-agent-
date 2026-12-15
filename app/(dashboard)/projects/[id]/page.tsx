@@ -90,30 +90,26 @@ export default async function ProjectHomePage({ params }: { params: Promise<{ id
 
         <div className="space-y-4">
           <TendenciasMini base={base} />
-          <section className="grid grid-cols-2 gap-3">
-            <Numero
-              label="Leads sin contactar"
-              valor={numbers.sinContactar}
-              href={`${base}/leads`}
-              destacar={numbers.sinContactar > 0}
-            />
-            <Numero
-              label="Conversaciones abiertas"
-              valor={numbers.conversacionesAbiertas}
-              href={`${base}/conversaciones`}
-            />
-            <Numero
-              label="Acciones por aprobar"
-              valor={numbers.accionesPendientes}
-              href={`${base}/contenido?vista=semana`}
-              destacar={numbers.accionesPendientes > 0}
-            />
-            <Numero
-              label="Posts programados"
-              valor={numbers.postsProgramados}
-              href={`${base}/contenido`}
-            />
-          </section>
+          {/*
+            Solo lo que tiene algo. Cuatro ceros en fila no dicen nada y
+            parecen maqueta: si todo está en cero, el bloque no se pinta.
+          */}
+          {(() => {
+            const cifras = [
+              { label: 'Leads sin contactar', valor: numbers.sinContactar, href: `${base}/leads`, destacar: true },
+              { label: 'Conversaciones abiertas', valor: numbers.conversacionesAbiertas, href: `${base}/conversaciones`, destacar: false },
+              { label: 'Por aprobar', valor: numbers.accionesPendientes, href: `${base}/contenido?vista=semana`, destacar: true },
+              { label: 'Programados', valor: numbers.postsProgramados, href: `${base}/contenido`, destacar: false },
+            ].filter((c) => c.valor > 0);
+            if (!cifras.length) return null;
+            return (
+              <section className="grid grid-cols-2 gap-3">
+                {cifras.map((c) => (
+                  <Numero key={c.label} label={c.label} valor={c.valor} href={c.href} destacar={c.destacar} />
+                ))}
+              </section>
+            );
+          })()}
 
           {/*
             La lista de arranque se queda, pero ENCOGIDA y solo con lo que
