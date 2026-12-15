@@ -88,7 +88,7 @@ const CAMPOS = [
 export class MapsNoDisponible extends Error {
   constructor() {
     super(
-      'Para buscar negocios en el mapa hace falta conectar Google Maps en Conexiones del proyecto, o que Goossip tenga su llave de Google Places en este entorno.',
+      'Para buscar negocios en el mapa hace falta conectar Google Maps en Conexiones del proyecto, o que Gossip tenga su llave de Google Places en este entorno.',
     );
     this.name = 'MapsNoDisponible';
   }
@@ -409,7 +409,7 @@ async function guardarLugares(
 // Enriquecer: el SITIO PÚBLICO del negocio, y nada más
 // ---------------------------------------------------------------------------
 
-const UA = 'GoossipBot/1.0 (+https://goossip.app/bot; prospeccion de negocios)';
+const UA = 'GossipBot/1.0 (+https://goossip.app/bot; prospeccion de negocios)';
 
 /** Las páginas donde un negocio pone sus datos de contacto. En este orden. */
 const RUTAS = ['', '/contacto', '/contact', '/contactanos', '/nosotros', '/about'];

@@ -3,7 +3,7 @@
  * proyecto".
  *
  * El caso real es el community manager o el dueño de la página del cliente, que
- * no tiene por qué ser usuario de Goossip ni ver los leads de nadie. Se le
+ * no tiene por qué ser usuario de Gossip ni ver los leads de nadie. Se le
  * manda un enlace, entra, da permiso y se acabó.
  *
  * Tres candados:

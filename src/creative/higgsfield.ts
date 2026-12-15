@@ -134,7 +134,7 @@ export async function esperarTrabajo(id: string): Promise<TrabajoHiggsfield> {
 }
 
 // ---------------------------------------------------------------------------
-// Los tres encargos que Goossip sabe pedirle
+// Los tres encargos que Gossip sabe pedirle
 // ---------------------------------------------------------------------------
 
 export type EncargoHiggsfield = 'producto' | 'ugc' | 'anuncio' | 'video';
@@ -156,7 +156,7 @@ export const ENCARGO_LABEL: Record<EncargoHiggsfield, string> = {
 /**
  * La guía de prompt sale de las skills ingeridas, no de aquí.
  *
- * Es la diferencia entre "Goossip usa Higgsfield" y "Goossip sabe usar
+ * Es la diferencia entre "Gossip usa Higgsfield" y "Gossip sabe usar
  * Higgsfield": el cómo redactar un `product_shots` está escrito en
  * `higgsfield-product-photoshoot`, y esa carpeta está en la memoria de diseño.
  */

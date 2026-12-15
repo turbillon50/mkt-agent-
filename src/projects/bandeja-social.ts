@@ -1,5 +1,5 @@
 /**
- * La bandeja social: Messenger y los DMs de Instagram, dentro de Goossip.
+ * La bandeja social: Messenger y los DMs de Instagram, dentro de Gossip.
  *
  * La QA del 16-sep encontró DOS capas rotas a la vez (fila 4 y fila 5):
  *
@@ -14,7 +14,7 @@
  * Cómo entra: por POLL, cada 2 minutos, desde `/api/cron/inbox`. **No** por
  * webhooks de Messenger, y no es pereza: los webhooks de Meta exigen una app
  * propia revisada y aprobada por Meta, con su `verify_token` y su suscripción
- * por página. Goossip conecta por la app administrada de Composio justo para
+ * por página. Gossip conecta por la app administrada de Composio justo para
  * que un cliente nuevo no tenga que pasar por eso. El día que haya app propia
  * aprobada, el webhook entra por la misma puerta de abajo (`guardarHilo`) y el
  * poll se apaga.

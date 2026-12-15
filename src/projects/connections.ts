@@ -5,7 +5,7 @@
  * usuario, el día que se va el community manager se va la página de Facebook
  * del cliente. Se registra QUIÉN la enganchó, nada más.
  *
- * Corrida 5: las cuentas las lleva COMPOSIO con su app administrada. Goossip no
+ * Corrida 5: las cuentas las lleva COMPOSIO con su app administrada. Gossip no
  * registra apps de developer en Meta, Google ni LinkedIn — un usuario que nace
  * hoy entra, aprieta "Conectar", autoriza en la pantalla del proveedor y ya.
  * El catálogo entero vive en `catalog.ts`.
@@ -435,7 +435,7 @@ export function buildChannelCards(
         if (phoneId) {
           return {
             ...base,
-            pending: 'Guardamos tu número. Falta autorizar a Goossip para escribir desde él.',
+            pending: 'Guardamos tu número. Falta autorizar a Gossip para escribir desde él.',
             data: { waba_phone_id: phoneId },
           };
         }
@@ -528,7 +528,7 @@ export async function listProjectAccounts(
 /**
  * El identificador del proyecto ante Composio.
  *
- * **El `user_id` de Composio es el PROYECTO de Goossip**, no el usuario de
+ * **El `user_id` de Composio es el PROYECTO de Gossip**, no el usuario de
  * Clerk. Dos razones, las dos de negocio:
  *   · el equipo del proyecto comparte las conexiones — dos personas del mismo
  *     cliente ven y usan la misma cuenta de Facebook, y

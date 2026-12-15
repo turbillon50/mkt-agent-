@@ -222,7 +222,7 @@ export const PROJECT_EVENT_LABEL: Record<ProjectEventType, string> = {
 
 /**
  * El catálogo vive en `catalog.ts` desde la corrida 5 — una sola lista con los
- * 21 conectores de Composio y los tres propios de Goossip. Aquí solo se
+ * 21 conectores de Composio y los tres propios de Gossip. Aquí solo se
  * reexporta lo que el resto de la app ya nombraba así, para que agregar un
  * conector siga siendo tocar UN archivo.
  */

@@ -9,7 +9,7 @@
  *
  * El agente global sigue existiendo en `index.ts` para el runner y el
  * contestador de WhatsApp, que corren sin nadie mirando. Lo que se fue es el
- * CHAT global: el usuario ya no puede hablar con un Goossip que no sabe de qué
+ * CHAT global: el usuario ya no puede hablar con un Gossip que no sabe de qué
  * cliente le están hablando.
  */
 import { Agent } from '@mastra/core/agent';
@@ -53,7 +53,7 @@ export interface RespuestaAsistente {
 
 /**
  * Las reglas que NO están en el manifiesto general porque solo aplican cuando
- * Goossip habla dentro de un proyecto. Van al final de las instrucciones, que
+ * Gossip habla dentro de un proyecto. Van al final de las instrucciones, que
  * es donde el modelo las lee últimas.
  */
 function reglasDelProyecto(ctx: AgentContext): string {
@@ -122,7 +122,7 @@ El usuario te dio permiso de ejecutar sin pedirle confirmación en cada paso.
 - Lo mismo con mandar mensajes a un lead: primero el borrador, luego el envío.`;
 }
 
-/** Lo que Goossip LEYÓ de los adjuntos, puesto en las instrucciones del turno. */
+/** Lo que Gossip LEYÓ de los adjuntos, puesto en las instrucciones del turno. */
 function bloqueDeAdjuntos(adjuntos: AdjuntoLeido[]): string | null {
   if (!adjuntos.length) return null;
 
@@ -191,7 +191,7 @@ async function armarInstrucciones(input: EntradaDelAsistente): Promise<string> {
       kit: ctx.kit,
     }).catch(() => null),
     /**
-     * Lo que este cliente ya le corrigió a Goossip.
+     * Lo que este cliente ya le corrigió a Gossip.
      *
      * Van al SYSTEM y no a una tool: una lección que hay que ir a buscar es una
      * lección que el modelo solo va a mirar cuando se acuerde de que existe, y

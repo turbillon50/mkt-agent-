@@ -120,7 +120,7 @@ export async function ingestLead(input: IngestInput): Promise<IngestResult> {
       status: 'auto',
       reason: `lead grado ${scored.grade} (${scored.score}) recién entrado — ${scored.zone}`,
       payload: {
-        text: `Goossip · ${project.name}: lead ${scored.grade} (${scored.score}) ${input.fullName ?? 's/n'} ${phone ?? ''} — ${scored.zone}`,
+        text: `Gossip · ${project.name}: lead ${scored.grade} (${scored.score}) ${input.fullName ?? 's/n'} ${phone ?? ''} — ${scored.zone}`,
       },
       createdBy: 'rule:nuevo_lead_grado_a',
     });

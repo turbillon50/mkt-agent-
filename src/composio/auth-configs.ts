@@ -3,7 +3,7 @@
  *
  * Idempotente de verdad y en dos niveles: primero mira la tabla, después mira
  * lo que YA existe en la cuenta de Composio, y solo si no hay ninguno crea uno.
- * El segundo nivel importa porque la cuenta de Goossip ya traía 40 auth configs
+ * El segundo nivel importa porque la cuenta de Gossip ya traía 40 auth configs
  * de antes de esta corrida (gmail, slack, notion, hubspot…): crearlos otra vez
  * dejaría dos "apps" por toolkit y nadie sabría cuál autorizó el cliente.
  */

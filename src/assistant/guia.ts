@@ -1,7 +1,7 @@
 /**
  * La guía activa.
  *
- * Goossip deja de esperar a que le pregunten. Estas reglas miran el proyecto y
+ * Gossip deja de esperar a que le pregunten. Estas reglas miran el proyecto y
  * dicen lo que hay que hacer HOY, en español y con un botón que lo hace.
  *
  * Tres reglas sobre las reglas, que es lo que separa esto de un tablero de
@@ -48,7 +48,7 @@ export interface EstadoDelProyecto {
 const PESO: Record<Urgencia, number> = { alta: 0, media: 1, baja: 2 };
 
 /**
- * Los canales que le dan sentido a Goossip. Si un proyecto no tiene NINGUNO de
+ * Los canales que le dan sentido a Gossip. Si un proyecto no tiene NINGUNO de
  * estos, la app no puede hacer su trabajo y eso se dice el primer día, no
  * cuando el cliente pregunte por qué no pasa nada.
  */
@@ -101,7 +101,7 @@ export async function pendientesDelProyecto(input: {
     });
   }
 
-  // --- lo que impide que Goossip trabaje ----------------------------------
+  // --- lo que impide que Gossip trabaje ----------------------------------
   const traeGente = cuentas.some(
     (c) => CANALES_QUE_TRAEN_GENTE.includes(c.platform) && c.status === 'connected',
   );

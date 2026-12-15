@@ -100,7 +100,7 @@ function directorioEscribible(): string {
 function contenidoDelConf(dirFuentes: string, cache: string): string {
   return `<?xml version="1.0"?>
 <!DOCTYPE fontconfig SYSTEM "fonts.dtd">
-<!-- Generado por Goossip (src/creative/fuentes.ts). No se edita a mano. -->
+<!-- Generado por Gossip (src/creative/fuentes.ts). No se edita a mano. -->
 <fontconfig>
   <dir>${dirFuentes}</dir>
   <cachedir>${cache}</cachedir>

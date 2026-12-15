@@ -1,7 +1,7 @@
 /**
  * El registro de canales.
  *
- * Toda acción de Goossip contra un tercero entra por aquí: publicar, leer
+ * Toda acción de Gossip contra un tercero entra por aquí: publicar, leer
  * campañas, leer filas, agendar, escribir un correo, avisar al equipo. Ninguna
  * pantalla ni ningún agente llama a la API de un proveedor por su cuenta.
  *

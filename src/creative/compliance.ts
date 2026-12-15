@@ -50,7 +50,7 @@ export interface Hallazgo {
   regla: { id: string; titulo: string; fuente: string; leidoEl: string } | null;
   /** Lo dijo un `if` o lo dijo el modelo. */
   origen: 'duro' | 'modelo';
-  /** ¿"Corregir con Goossip" puede intentarlo? */
+  /** ¿"Corregir con Gossip" puede intentarlo? */
   corregible: boolean;
 }
 
@@ -429,7 +429,7 @@ async function revisionDelModelo(
     .join('\n');
 
   const sistema = [
-    'Eres el revisor de cumplimiento de Goossip. Tu trabajo es evitar que a un cliente le cierren su cuenta.',
+    'Eres el revisor de cumplimiento de Gossip. Tu trabajo es evitar que a un cliente le cierren su cuenta.',
     'Recibes un texto que va a publicarse y las REGLAS OFICIALES de esa red y de México. Solo puedes usar esas reglas.',
     'NO inventes reglas. NO cites una regla que no esté en la lista. Si no rompe ninguna, devuelve la lista vacía.',
     'Busca sobre todo: promesas de rendimiento o ganancia, precios sin respaldo, afirmaciones no comprobables,',
@@ -531,7 +531,7 @@ function resumir(
 }
 
 // ---------------------------------------------------------------------------
-// Corregir con Goossip
+// Corregir con Gossip
 // ---------------------------------------------------------------------------
 
 export interface Correccion {
@@ -551,7 +551,7 @@ interface RespuestaCorreccion {
 }
 
 /**
- * "Corregir con Goossip": el botón del ámbar que de verdad corrige.
+ * "Corregir con Gossip": el botón del ámbar que de verdad corrige.
  *
  * Reescribe el TEXTO para que pase la compuerta —quita la promesa que no se
  * puede probar, baja los hashtags o las menciones al tope de la red, abre el
@@ -596,7 +596,7 @@ export async function corregir(input: EntradaCompuerta): Promise<Correccion> {
     .join('\n');
 
   const sistema = [
-    'Eres Goossip reescribiendo un texto para que pase la compuerta anti-baneo de una red social sin perder lo que quiere decir.',
+    'Eres Gossip reescribiendo un texto para que pase la compuerta anti-baneo de una red social sin perder lo que quiere decir.',
     'Te dan el texto, la red, y la LISTA de problemas que hay que arreglar. Arréglalos TODOS y solo esos.',
     'Reglas de la reescritura: mantén el mensaje, la intención y el tono; escribe en el MISMO idioma (español de México);',
     'quita toda promesa de rendimiento, ganancia o plusvalía garantizada y cualquier afirmación que no se pueda comprobar;',
@@ -659,7 +659,7 @@ export async function corregir(input: EntradaCompuerta): Promise<Correccion> {
  * La compuerta de verdad: revisa Y decide, con el nivel de autonomía delante.
  *
  * La diferencia con `revisar` es quién aprieta el botón. Si lo aprieta una
- * persona, el ámbar se puede pasar. Si lo aprieta Goossip solo, no: un ámbar
+ * persona, el ámbar se puede pasar. Si lo aprieta Gossip solo, no: un ámbar
  * sin nadie que lo lea es un rojo que se publicó.
  */
 export async function compuerta(
@@ -682,7 +682,7 @@ export async function compuerta(
     return {
       veredicto,
       puede: false,
-      motivo: `Hay advertencias y esto lo iba a hacer Goossip sola. Lo dudoso lo mira una persona, en cualquier nivel de autonomía. ${nivel.motivo}`,
+      motivo: `Hay advertencias y esto lo iba a hacer Gossip sola. Lo dudoso lo mira una persona, en cualquier nivel de autonomía. ${nivel.motivo}`,
     };
   }
 
@@ -726,7 +726,7 @@ async function registrar(
   });
 }
 
-/** Cuántas reglas tiene Goossip cargadas hoy. Para /admin y para la entrega. */
+/** Cuántas reglas tiene Gossip cargadas hoy. Para /admin y para la entrega. */
 export function cuantasReglas(): { total: number; porAmbito: Record<string, number> } {
   const porAmbito: Record<string, number> = {};
   for (const r of REGLAS) porAmbito[r.ambito] = (porAmbito[r.ambito] ?? 0) + 1;

@@ -294,7 +294,7 @@ function esVideo(url: string): boolean {
 
 /**
  * Los DMs de la cuenta. La QA midió **8 conversaciones reales** por aquí; lo que
- * faltaba era el cable dentro de Goossip, no el permiso.
+ * faltaba era el cable dentro de Gossip, no el permiso.
  */
 export async function conversacionesDeInstagram(
   project: Project,

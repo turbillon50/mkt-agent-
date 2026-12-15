@@ -67,7 +67,7 @@ async function projectsById(ids: string[]): Promise<Map<string, Project>> {
  */
 async function execNotifyOwner(project: Project, action: QueuedAction): Promise<ExecOutcome> {
   const rules = resolveRules(project.rules);
-  const text = String(action.payload?.text ?? `Goossip · ${project.name}: acción pendiente.`);
+  const text = String(action.payload?.text ?? `Gossip · ${project.name}: acción pendiente.`);
 
   const { avisarAlDueno } = await import('./aviso-al-dueno');
   const r = await avisarAlDueno({
@@ -268,7 +268,7 @@ async function onNoWhatsapp(project: Project, leadId: string, to: string): Promi
     payload:
       rules.twilio_mode === 'paid'
         ? { to }
-        : { text: `Goossip · ${project.name}: ${to} no tiene WhatsApp. Hay que marcarle.` },
+        : { text: `Gossip · ${project.name}: ${to} no tiene WhatsApp. Hay que marcarle.` },
     createdBy: 'rule:no_whatsapp',
   });
 }

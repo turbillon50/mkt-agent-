@@ -281,7 +281,7 @@ export async function setCampaignStatus(
 
 // ============================================================
 // Email — Gmail / Outlook via Composio. Mismo patrón self-service que
-// X/LinkedIn: cada usuario conecta SU propia cuenta y Goossip lee/envía
+// X/LinkedIn: cada usuario conecta SU propia cuenta y Gossip lee/envía
 // con su autorización explícita (multi-tenant, keyed por Clerk userId).
 //
 // Los auth_config de Gmail/Outlook se crean UNA vez en el dashboard de

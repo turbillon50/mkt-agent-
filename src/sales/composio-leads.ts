@@ -3,7 +3,7 @@
  *
  * Hasta la corrida 3 los leads entraban SOLO por el webhook de nuestra app de
  * Meta: para recibir uno había que dar de alta la app, el webhook y la página.
- * Un proyecto nuevo no recibía nada hasta que alguien de Goossip movía cosas en
+ * Un proyecto nuevo no recibía nada hasta que alguien de Gossip movía cosas en
  * el panel de Facebook.
  *
  * Aquí se agrega el otro camino: cada 5 minutos se le preguntan los leads a los

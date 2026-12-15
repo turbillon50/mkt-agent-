@@ -4,7 +4,7 @@
  * CAMBIO DE FONDO DE LA CORRIDA 6. Hasta la 5 esto recorría
  * `enabledPosters()` —las cuentas de la casa, con tokens del entorno— y
  * publicaba con ellas. Con un solo cliente daba igual; con tres, el cron de las
- * 9 de la mañana publicaba el contenido de todos en la página de Goossip.
+ * 9 de la mañana publicaba el contenido de todos en la página de Gossip.
  *
  * Ahora recorre PROYECTOS. Para cada proyecto, para cada canal de publicación
  * que ESE proyecto tiene conectado de verdad, escribe con su voz de marca y

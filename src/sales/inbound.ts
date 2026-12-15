@@ -109,7 +109,7 @@ export async function handleCloudInbound(
       status: 'auto',
       reason: `escalado a humano: ${draft.escalationReason ?? 'intención de compra'}`,
       payload: {
-        text: `Goossip · ${project.name}: ${lead.fullName ?? phone} necesita un humano — ${draft.escalationReason ?? draft.intent}. Dijo: "${msg.body.slice(0, 120)}"`,
+        text: `Gossip · ${project.name}: ${lead.fullName ?? phone} necesita un humano — ${draft.escalationReason ?? draft.intent}. Dijo: "${msg.body.slice(0, 120)}"`,
       },
       createdBy: 'seller:escalacion',
     });
@@ -197,7 +197,7 @@ export async function handleStatusUpdate(project: Project, s: StatusUpdate): Pro
   const status = noWhatsapp ? 'no_whatsapp' : s.status;
 
   const row = await updateDeliveryStatus(s.externalId, status);
-  // Si el mensaje no es nuestro (salió por fuera de Goossip) igual seguimos con
+  // Si el mensaje no es nuestro (salió por fuera de Gossip) igual seguimos con
   // el plan B: lo que importa es que ese número NO tiene WhatsApp.
   if (!noWhatsapp) return { updated: row !== null, noWhatsapp: false };
 
@@ -227,7 +227,7 @@ export async function handleStatusUpdate(project: Project, s: StatusUpdate): Pro
     payload:
       rules.twilio_mode === 'paid'
         ? { to }
-        : { text: `Goossip · ${project.name}: ${to ?? 'un lead'} no tiene WhatsApp. Hay que marcarle.` },
+        : { text: `Gossip · ${project.name}: ${to ?? 'un lead'} no tiene WhatsApp. Hay que marcarle.` },
     createdBy: 'rule:no_whatsapp',
   });
 

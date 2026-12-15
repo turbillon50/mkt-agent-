@@ -1,5 +1,5 @@
 /**
- * Cola de acciones. TODO lo que Goossip quiere hacer pasa por aquí antes de
+ * Cola de acciones. TODO lo que Gossip quiere hacer pasa por aquí antes de
  * salir: así el dueño ve qué se va a mandar, por qué, y puede frenarlo.
  */
 import { and, desc, eq, inArray, lte, sql } from 'drizzle-orm';

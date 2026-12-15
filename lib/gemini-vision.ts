@@ -26,7 +26,7 @@ export async function askGeminiVision(
   // se prepende como contexto del primer turno del usuario.
   const historyText = history
     .slice(-10)
-    .map((m) => `${m.role === 'user' ? 'Usuario' : 'Goossip'}: ${m.content}`)
+    .map((m) => `${m.role === 'user' ? 'Usuario' : 'Gossip'}: ${m.content}`)
     .join('\n');
 
   const fullPrompt = [

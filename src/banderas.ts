@@ -37,7 +37,7 @@ export function whatsappHabilitado(): boolean {
 }
 
 /**
- * Meta Ads con la app propia de Goossip: ENCENDIDO por omisión (corrida 11).
+ * Meta Ads con la app propia de Gossip: ENCENDIDO por omisión (corrida 11).
  *
  * La bandera no es la puerta — la puerta son `META_APP_ID` y `META_APP_SECRET`,
  * que es lo que de verdad decide si hay con qué conectar (ver `channelAvailable`
@@ -54,4 +54,4 @@ export function metaAdsHabilitado(): boolean {
 
 /** El mensaje único cuando algo de WhatsApp se pide con la bandera abajo. */
 export const WHATSAPP_APAGADO =
-  'WhatsApp todavía no está abierto en Goossip. Va al final, cuando el número del cliente esté dado de alta en Business Manager.';
+  'WhatsApp todavía no está abierto en Gossip. Va al final, cuando el número del cliente esté dado de alta en Business Manager.';

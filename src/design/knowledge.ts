@@ -1,5 +1,5 @@
 /**
- * La memoria de diseño de Goossip.
+ * La memoria de diseño de Gossip.
  *
  * Qué es: todo lo que la casa sabe de diseñar para redes —las skills de
  * Higgsfield, el protocolo de diseño, la biblioteca de estilos, el playbook de

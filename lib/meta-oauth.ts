@@ -3,7 +3,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 import { GRAPH, metaAppId, metaAppSecret } from './meta-graph';
 
 /**
- * Conexión de Facebook e Instagram con la app de Goossip.
+ * Conexión de Facebook e Instagram con la app de Gossip.
  *
  * Es OAuth directo de Meta, no Composio: `META_APP_ID` y `META_APP_SECRET` ya
  * viven en el entorno y están vivos (medido el 16-sep-2026: `GET /v21.0/app`
@@ -136,7 +136,7 @@ export async function exchangeCode(origin: string, code: string): Promise<string
 
 /**
  * Corta vida → 60 días. Sin este paso la conexión se cae en dos horas y el
- * cliente pensaría que Goossip la perdió sola.
+ * cliente pensaría que Gossip la perdió sola.
  */
 export async function longLivedToken(shortToken: string): Promise<string> {
   const data = await graph<{ access_token?: string }>('oauth/access_token', {

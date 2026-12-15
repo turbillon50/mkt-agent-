@@ -1,7 +1,7 @@
 /**
- * Cuánto puede hacer Goossip SOLO en cada proyecto.
+ * Cuánto puede hacer Gossip SOLO en cada proyecto.
  *
- * Luis lo pidió como "libertad y crecimiento": que Goossip opere con autonomía
+ * Luis lo pidió como "libertad y crecimiento": que Gossip opere con autonomía
  * creciente. Lo que hace que eso no sea una barbaridad es que la libertad se
  * gana por proyecto, se ve en un número y **tiene techo**.
  *
@@ -120,7 +120,7 @@ export interface Veredicto {
 }
 
 /**
- * ¿Puede Goossip hacer esto SIN preguntar en este proyecto?
+ * ¿Puede Gossip hacer esto SIN preguntar en este proyecto?
  *
  * Devuelve motivo siempre, también cuando sí puede: la bitácora del proyecto
  * tiene que poder contestar "¿y esto por qué salió solo?" sin que nadie lea el
@@ -129,7 +129,7 @@ export interface Veredicto {
 export function puedeSolo(project: Project, accion: AccionAutonoma): Veredicto {
   if (COMPUERTAS_DURAS.has(accion)) {
     if (accion === 'mandar_whatsapp' && !whatsappHabilitado()) {
-      return { puede: false, motivo: 'WhatsApp está cerrado en Goossip por decisión de Luis.' };
+      return { puede: false, motivo: 'WhatsApp está cerrado en Gossip por decisión de Luis.' };
     }
     return {
       puede: false,
@@ -169,7 +169,7 @@ export const SIN_CORRECCION_PARA_SUBIR = 10;
 export interface Progreso {
   nivel: NivelAutonomia;
   siguiente: NivelAutonomia | null;
-  /** Acciones de Goossip desde la última corrección humana. */
+  /** Acciones de Gossip desde la última corrección humana. */
   sinCorreccion: number;
   faltan: number;
   /** Se sugiere subir. NUNCA se sube solo: subir de nivel es del dueño. */
@@ -180,7 +180,7 @@ export interface Progreso {
 /**
  * El contador que se ve en Ajustes.
  *
- * Cuenta las acciones de Goossip POSTERIORES a la última corrección humana. Es
+ * Cuenta las acciones de Gossip POSTERIORES a la última corrección humana. Es
  * la definición que importa: veinte aciertos antes de un rechazo no compran
  * nada: lo que dice que el proyecto está listo para más libertad es la racha
  * que va DESPUÉS del último error.

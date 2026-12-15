@@ -1,5 +1,5 @@
 /**
- * Dónde viven las imágenes que Goossip genera.
+ * Dónde viven las imágenes que Gossip genera.
  *
  * El almacenamiento de medios de la casa ya existía y funcionaba desde la
  * corrida 1 (`/api/upload-image`): el archivo se escribe en el servidor por el

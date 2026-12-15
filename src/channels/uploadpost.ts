@@ -1,9 +1,9 @@
 /**
  * Upload-Post: conectar redes y publicar sin apps propias aprobadas.
  *
- * Cada proyecto de Goossip es un perfil en Upload-Post (`goossip-<id>`). El
+ * Cada proyecto de Gossip es un perfil en Upload-Post (`goossip-<id>`). El
  * dueño conecta sus redes desde una liga firmada de 48 h con el nombre de su
- * marca, y desde ahí Goossip publica en Instagram, Facebook, TikTok, X,
+ * marca, y desde ahí Gossip publica en Instagram, Facebook, TikTok, X,
  * YouTube, LinkedIn y Threads con el estilo de cada una.
  *
  * Nunca se crea un perfil más allá del límite del plan: así no se dispara el
@@ -15,7 +15,7 @@ import type { PublishInput, PublishResult } from './base';
 const API = 'https://api.upload-post.com/api';
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL_PUBLICA || 'https://vliving.life';
 
-/** Toolkit de Goossip → plataforma de Upload-Post. */
+/** Toolkit de Gossip → plataforma de Upload-Post. */
 export const PLATAFORMA: Record<string, string> = {
   facebook: 'facebook',
   instagram: 'instagram',
@@ -100,7 +100,7 @@ export async function ligaParaConectar(project: Project, logo?: string | null): 
   const cuerpo: Record<string, unknown> = {
     username: u,
     redirect_url: `${APP_URL}/projects/${project.id}/conexiones?redes=listo`,
-    redirect_button_text: 'Volver a Goossip',
+    redirect_button_text: 'Volver a Gossip',
     connect_title: `Conecta las redes de ${project.name}`,
     connect_description: 'Entra con tu cuenta en cada red. Así publicamos por ti, con el estilo de cada una.',
     platforms: REDES_UPLOAD,

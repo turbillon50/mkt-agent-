@@ -193,15 +193,15 @@ async function exportar(project: Project, disenoId: string): Promise<string | nu
  */
 export async function porQueNo(project: Project): Promise<string> {
   if (!(await canvaConectado(project))) {
-    return 'Canva no está conectado en este proyecto, así que la pieza la armó Goossip.';
+    return 'Canva no está conectado en este proyecto, así que la pieza la armó Gossip.';
   }
   try {
     const plantillas = await listarPlantillas(project);
     if (plantillas.length === 0) {
-      return 'Canva está conectado pero este proyecto no tiene plantillas de marca, así que la pieza la armó Goossip.';
+      return 'Canva está conectado pero este proyecto no tiene plantillas de marca, así que la pieza la armó Gossip.';
     }
   } catch {
-    return 'Canva está conectado pero no contestó, así que la pieza la armó Goossip.';
+    return 'Canva está conectado pero no contestó, así que la pieza la armó Gossip.';
   }
-  return 'La pieza la armó Goossip.';
+  return 'La pieza la armó Gossip.';
 }

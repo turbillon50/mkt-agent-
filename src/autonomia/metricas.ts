@@ -1,5 +1,5 @@
 /**
- * Goossip medido como lo que es: un empleado.
+ * Gossip medido como lo que es: un empleado.
  *
  * Las cinco preguntas que un dueño le hace a quien contrata, con `count(*)` y
  * no con estimaciones:
@@ -35,7 +35,7 @@ import {
  */
 export const MINUTOS_POR = { pieza: 20, contacto: 6, respuesta: 4 } as const;
 
-export interface MetricasDeGoossip {
+export interface MetricasDeGossip {
   desde: string;
   dias: number;
   piezasPublicadas: number;
@@ -49,10 +49,10 @@ export interface MetricasDeGoossip {
   ahorro: { horas: number; cuenta: string };
 }
 
-export async function metricasDeGoossip(
+export async function metricasDeGossip(
   project: Project,
   dias = 30,
-): Promise<MetricasDeGoossip> {
+): Promise<MetricasDeGossip> {
   const desde = new Date(Date.now() - dias * 86_400_000);
   const alcance = and(
     eq(creativePieces.orgId, project.orgId),
@@ -148,7 +148,7 @@ export async function metricasDeGoossip(
       rechazadas,
       // Solo se calcula sobre las DECIDIDAS. Meter en el denominador las piezas
       // que nadie ha mirado da una tasa que baja sola con el tiempo y no mide
-      // nada de lo que Goossip hizo.
+      // nada de lo que Gossip hizo.
       tasa: decididas > 0 ? Number(((aprobadas / decididas) * 100).toFixed(1)) : null,
     },
     correcciones,
@@ -168,10 +168,10 @@ async function uno(query: Promise<Array<{ c: number }>>): Promise<number> {
 export async function metricasDeLaOrg(
   proyectos: Project[],
   dias = 30,
-): Promise<Array<{ project: string; nombre: string; metricas: MetricasDeGoossip }>> {
-  const out: Array<{ project: string; nombre: string; metricas: MetricasDeGoossip }> = [];
+): Promise<Array<{ project: string; nombre: string; metricas: MetricasDeGossip }>> {
+  const out: Array<{ project: string; nombre: string; metricas: MetricasDeGossip }> = [];
   for (const p of proyectos) {
-    out.push({ project: p.id, nombre: p.name, metricas: await metricasDeGoossip(p, dias) });
+    out.push({ project: p.id, nombre: p.name, metricas: await metricasDeGossip(p, dias) });
   }
   return out;
 }

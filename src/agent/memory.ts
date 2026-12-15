@@ -6,7 +6,7 @@ let cachedMemory: Memory | null = null;
 
 /**
  * Returns the Mastra Memory instance — official thread/resource/working-memory
- * store using Postgres (same Neon DB as the rest of Goossip). Mastra creates
+ * store using Postgres (same Neon DB as the rest of Gossip). Mastra creates
  * its own tables (mastra_messages, mastra_threads, mastra_resources, etc.)
  * on first use; they coexist with our custom tables.
  *
@@ -27,7 +27,7 @@ export function getMastraMemory(): Memory | null {
   }
 }
 
-/** Stable thread+resource ids for a given Goossip user, so the agent always
+/** Stable thread+resource ids for a given Gossip user, so the agent always
  *  picks up the same conversation thread across requests/deploys. */
 export function memoryIdsFor(userId: string): { resourceId: string; threadId: string } {
   return {

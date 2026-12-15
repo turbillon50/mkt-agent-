@@ -171,7 +171,7 @@ export interface ProjectRules {
   escalate_to?: string;
   // --- corrida 7 -----------------------------------------------------------
   /**
-   * Cuánto puede hacer Goossip solo en ESTE proyecto: 1 a 4. Ver
+   * Cuánto puede hacer Gossip solo en ESTE proyecto: 1 a 4. Ver
    * `src/autonomia/niveles.ts`. Vive en `rules` (jsonb) y no en una columna
    * porque un nivel es una regla del proyecto, igual que `auto_reply`.
    */

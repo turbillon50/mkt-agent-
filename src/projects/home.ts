@@ -311,7 +311,7 @@ export async function projectHome(project: Project): Promise<ProjectHome> {
     {
       id: 'automatizaciones',
       label: 'Automatizaciones',
-      blurb: 'Qué hace Goossip solo y qué te pregunta antes.',
+      blurb: 'Qué hace Gossip solo y qué te pregunta antes.',
       estado:
         numbers.accionesPendientes === 0
           ? 'nada por aprobar'

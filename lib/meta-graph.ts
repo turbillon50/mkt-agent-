@@ -9,7 +9,7 @@ const GRAPH_VERSION = process.env.META_GRAPH_VERSION || 'v21.0';
 export const GRAPH = `https://graph.facebook.com/${GRAPH_VERSION}`;
 
 /**
- * Las credenciales de la app de Meta de Goossip, en UN solo lugar.
+ * Las credenciales de la app de Meta de Gossip, en UN solo lugar.
  *
  * Viven aquí —y no en `meta-oauth.ts`, que es quien las usaba— porque desde la
  * corrida 11 salen DOS caminos de la misma app: las páginas (`meta-oauth.ts`) y

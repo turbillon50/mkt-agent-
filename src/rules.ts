@@ -79,7 +79,7 @@ export async function evaluateProject(project: Project, now = new Date()): Promi
         status: 'auto',
         reason,
         payload: {
-          text: `Goossip · ${project.name}: lead ${lead.grade} (${lead.score}) ${lead.fullName ?? 's/n'} ${lead.phone ?? ''}`,
+          text: `Gossip · ${project.name}: lead ${lead.grade} (${lead.score}) ${lead.fullName ?? 's/n'} ${lead.phone ?? ''}`,
         },
         createdBy: 'rule:nuevo_lead_grado_a',
       });

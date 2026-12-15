@@ -268,7 +268,7 @@ export const hubspot: ChannelAdapter = {
     });
   },
 
-  /** Manda un lead de Goossip al CRM del cliente, sin pisar lo que ya existe. */
+  /** Manda un lead de Gossip al CRM del cliente, sin pisar lo que ya existe. */
   async writeContact(project: Project, input: Record<string, unknown>) {
     return run(project, 'hubspot', 'HUBSPOT_CREATE_CONTACT', {
       ...(input.email ? { email: String(input.email) } : {}),

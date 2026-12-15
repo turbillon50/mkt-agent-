@@ -20,7 +20,7 @@ import type { ConnectionChannel } from '../projects/types';
 /**
  * Para qué se prende la campaña. Son los cinco objetivos que de verdad
  * distingue quien pauta; no es el catálogo entero de Meta, que tiene once y
- * nueve de ellos no cambian nada de lo que hace Goossip con el lead.
+ * nueve de ellos no cambian nada de lo que hace Gossip con el lead.
  */
 export const CAMPAIGN_OBJECTIVES = ['leads', 'mensajes', 'trafico', 'alcance', 'ventas'] as const;
 export type CampaignObjective = (typeof CAMPAIGN_OBJECTIVES)[number];

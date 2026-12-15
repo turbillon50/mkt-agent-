@@ -1,5 +1,5 @@
 /**
- * El ancho y el plegado del panel de Goossip, guardados en el USUARIO.
+ * El ancho y el plegado del panel de Gossip, guardados en el USUARIO.
  *
  * `localStorage` ya lo guarda y es lo que evita el parpadeo al cargar. Esto es
  * lo otro: que quien entra desde otra máquina —o desde el mismo navegador

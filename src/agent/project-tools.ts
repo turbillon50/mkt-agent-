@@ -37,7 +37,7 @@ import { insertMessage } from '../whatsapp/repo';
 import { whatsappHabilitado, WHATSAPP_APAGADO } from '../banderas';
 import type { AgentContext } from './project-context';
 
-/** El canal por el que se publica en cada red que Goossip sabe publicar. */
+/** El canal por el que se publica en cada red que Gossip sabe publicar. */
 const TOOLKIT_DE_RED: Record<string, string> = {
   facebook: 'facebook',
   instagram: 'instagram',
@@ -405,7 +405,7 @@ export function toolsParaProyecto(ctx: AgentContext) {
   const buscarEnDiseno = createTool({
     id: 'buscar-en-diseno',
     description:
-      'Busca en la memoria de diseño de Goossip: cómo se diseña para cada red, las REGLAS y políticas oficiales de cada red (qué te banea, cuántas publicaciones al día acepta la API) y las leyes mexicanas de publicidad y datos, cómo se usa Higgsfield, el protocolo de diseño de la casa y los manuales de marca. Úsala antes de opinar de diseño o de decir qué se puede publicar. Contesta SIEMPRE citando la URL oficial que devuelve.',
+      'Busca en la memoria de diseño de Gossip: cómo se diseña para cada red, las REGLAS y políticas oficiales de cada red (qué te banea, cuántas publicaciones al día acepta la API) y las leyes mexicanas de publicidad y datos, cómo se usa Higgsfield, el protocolo de diseño de la casa y los manuales de marca. Úsala antes de opinar de diseño o de decir qué se puede publicar. Contesta SIEMPRE citando la URL oficial que devuelve.',
     inputSchema: z.object({
       pregunta: z.string().min(4),
       tema: z
@@ -446,7 +446,7 @@ export function toolsParaProyecto(ctx: AgentContext) {
   const guardarConocimiento = createTool({
     id: 'guardar-conocimiento',
     description:
-      'Guarda algo que el usuario le enseñó a Goossip sobre ESTE proyecto: precios, formas de pago, preguntas frecuentes, cómo hablan con sus clientes.',
+      'Guarda algo que el usuario le enseñó a Gossip sobre ESTE proyecto: precios, formas de pago, preguntas frecuentes, cómo hablan con sus clientes.',
     inputSchema: z.object({
       contenido: z.string().min(20),
       titulo: z.string().optional(),
@@ -592,7 +592,7 @@ export function toolsParaProyecto(ctx: AgentContext) {
 
   const buscarEnWeb = createTool({
     id: 'buscar-en-web',
-    description: 'Busca en internet. Para datos frescos que Goossip no puede saber de memoria.',
+    description: 'Busca en internet. Para datos frescos que Gossip no puede saber de memoria.',
     inputSchema: z.object({ consulta: z.string().min(3) }),
     outputSchema: z.object({
       resultados: z.array(z.object({ titulo: z.string(), url: z.string(), resumen: z.string() })),
@@ -612,7 +612,7 @@ export function toolsParaProyecto(ctx: AgentContext) {
   // ------------------------------------------------------------- correo
   /**
    * Gmail existía por Composio desde la corrida 5 y **la app no lo usaba**: la
-   * QA mandó un correo real por abajo (`1a0aa34f567ccf84`) mientras Goossip
+   * QA mandó un correo real por abajo (`1a0aa34f567ccf84`) mientras Gossip
    * contestaba `{"configured":false}`. Esta es la mitad que faltaba del lado
    * del Asistente.
    */
@@ -737,9 +737,9 @@ export function toolsParaProyecto(ctx: AgentContext) {
         project,
         conversacionId: input.hiloId,
         texto: input.mensaje,
-        // Quién contestó queda en el mensaje guardado. Sin nombre, "Goossip":
+        // Quién contestó queda en el mensaje guardado. Sin nombre, "Gossip":
         // el hilo tiene que decir quién habló, aunque haya sido el agente.
-        quien: ctx.quien ?? 'Goossip',
+        quien: ctx.quien ?? 'Gossip',
       });
       if (!r.ok) throw new Error(r.motivo ?? 'No se pudo mandar.');
       return { enviado: true, canal: String(hilo.canal) };
@@ -786,7 +786,7 @@ export function toolsParaProyecto(ctx: AgentContext) {
       return {
         encontrados: r.encontrados,
         nuevos: r.nuevos,
-        via: r.via === 'composio' ? 'la cuenta de Google del proyecto' : 'la cuenta de Goossip',
+        via: r.via === 'composio' ? 'la cuenta de Google del proyecto' : 'la cuenta de Gossip',
         busquedasDelMes: r.costo.mes,
         tope: r.costo.tope,
         negocios: r.prospectos.slice(0, 20).map((p) => ({

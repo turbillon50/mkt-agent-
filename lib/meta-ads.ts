@@ -1,10 +1,10 @@
 /**
- * Meta Ads con la app propia de Goossip.
+ * Meta Ads con la app propia de Gossip.
  *
  * Por qué aquí y no por Composio: `metaads` NO tiene auth administrada en
  * Composio (medido el 16-sep-2026 contra `GET /api/v3/toolkits/metaads`:
  * `composio_managed_auth_schemes: []`). Conectarlo por allá pediría dar de alta
- * una app de developer de todos modos — y Goossip ya tiene una viva, con la que
+ * una app de developer de todos modos — y Gossip ya tiene una viva, con la que
  * se leyó de verdad la cuenta `act_2629053887531679` "V&LIVING Ads" del negocio
  * `1173024692569072`. El intermediario no aportaba nada y el conector llevaba
  * seis corridas diciendo "Próximamente".
@@ -73,7 +73,7 @@ export class MetaAdsError extends Error {
  *   200 — `act_1719141675826755` (fuera del negocio) → "(#200) Ad account owner
  *         has NOT grant ads_management or ads_read permission".
  *
- * El 200 NO es un bug de Goossip y por eso su texto manda al único lugar donde
+ * El 200 NO es un bug de Gossip y por eso su texto manda al único lugar donde
  * se arregla: Business Manager.
  */
 export function motivoDeMeta(e: unknown): string {
@@ -289,7 +289,7 @@ export interface MetaInsightRow {
   dateStop: string | null;
 }
 
-/** Los periodos que Meta acepta y que Goossip enseña. */
+/** Los periodos que Meta acepta y que Gossip enseña. */
 export const DATE_PRESETS = ['today', 'yesterday', 'last_7d', 'last_30d', 'last_90d'] as const;
 export type DatePreset = (typeof DATE_PRESETS)[number];
 

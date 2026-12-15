@@ -178,7 +178,7 @@ function loQueBanea(red: RedSlug): GuiaDeRed['banean'] {
     .filter((r: Regla) => r.peso === 'bloquea')
     .map((r) => ({
       titulo: r.titulo,
-      texto: r.paraGoossip,
+      texto: r.paraGossip,
       fuente: r.fuente,
       leidoEl: r.leidoEl,
     }));

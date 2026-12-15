@@ -1,7 +1,7 @@
 /**
  * Tipos de organización (tenant).
  *
- * La organización de Clerk ES el tenant de Goossip. Un usuario puede pertenecer
+ * La organización de Clerk ES el tenant de Gossip. Un usuario puede pertenecer
  * a varias; dentro de cada una tiene un rol. Fuera de la org no ve nada.
  *
  * NOTA MEDIDA (16-sep-2026): el plan gratuito de Clerk NO permite roles

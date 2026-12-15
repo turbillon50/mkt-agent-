@@ -10,8 +10,8 @@
  * Vive en `src/` (no en `lib/`) porque lo usan las pruebas y los scripts de
  * tsx fuera de Next.
  *
- * UNA sola llave para todo Goossip: `COMPOSIO_API_KEY`. Las cuentas se separan
- * por `user_id`, y el `user_id` de Composio es el PROYECTO de Goossip — ver
+ * UNA sola llave para todo Gossip: `COMPOSIO_API_KEY`. Las cuentas se separan
+ * por `user_id`, y el `user_id` de Composio es el PROYECTO de Gossip — ver
  * `composioUserId()` en src/projects/connections.ts.
  */
 
@@ -336,10 +336,10 @@ export async function executeToolWithFiles<T = any>(
 /**
  * Llamada cruda a la API del proveedor, con Composio poniendo las credenciales.
  *
- * Se usa donde el toolkit no trae una tool para lo que Goossip necesita — el
+ * Se usa donde el toolkit no trae una tool para lo que Gossip necesita — el
  * caso real es Facebook: tiene 41 tools y ninguna lee formularios de lead ads,
  * que es de donde salen los leads del cliente. Sale por la misma conexión del
- * proyecto, así que el token nunca toca a Goossip.
+ * proyecto, así que el token nunca toca a Gossip.
  */
 export interface ProxyResponse {
   data: any;

@@ -21,7 +21,7 @@
  *      el correo le llega de sí mismo, no de un remitente desconocido que su
  *      bandeja mande a spam.
  *   3. **Resend de la casa**, si el proyecto no tiene Gmail conectado. Es el
- *      último recurso y se nota que es de Goossip.
+ *      último recurso y se nota que es de Gossip.
  *
  * Y si NINGUNO está, tampoco es `failed`: queda `pending` con "no hay por dónde
  * avisarte, pon tu teléfono o tu correo en Ajustes". Un `failed` invita a
@@ -58,7 +58,7 @@ export function telefonoValido(v: string | null | undefined): boolean {
 
 function asunto(project: Project, texto: string): string {
   const primera = texto.split('\n')[0]?.trim() ?? '';
-  return primera.length > 8 ? primera.slice(0, 110) : `Goossip · ${project.name}`;
+  return primera.length > 8 ? primera.slice(0, 110) : `Gossip · ${project.name}`;
 }
 
 /**

@@ -3,7 +3,7 @@
  *
  * Una fila por proyecto con el logo, la paleta (cada color con su ROL), las
  * tipografías, el tono de voz y las palabras que el cliente no quiere leer.
- * Todo lo que Goossip genere para ese proyecto pasa por aquí antes de pedirle
+ * Todo lo que Gossip genere para ese proyecto pasa por aquí antes de pedirle
  * nada a un modelo.
  *
  * Por qué el color lleva ROL y no solo hex: al componer una pieza hay que saber

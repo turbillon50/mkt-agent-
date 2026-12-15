@@ -1,9 +1,9 @@
 /**
- * Los DATOS de Meta Ads que Goossip enseña y que el Asistente usa.
+ * Los DATOS de Meta Ads que Gossip enseña y que el Asistente usa.
  *
  * Es el otro metaads. El de `pauta.ts` es el adaptador de Composio y se queda
  * escrito para el día que Composio habilite auth administrada; este es el que
- * de verdad contesta hoy, con la app propia de Goossip y el token del cliente
+ * de verdad contesta hoy, con la app propia de Gossip y el token del cliente
  * (`lib/meta-ads.ts`). Están separados a propósito: mezclarlos haría que un
  * cambio en el camino que funciona pudiera romper el que espera, y al revés.
  *
@@ -114,7 +114,7 @@ export interface InsightsMeta {
   gasto: number;
   impresiones: number;
   clics: number;
-  /** Los leads que Meta se apunta. NO es lo mismo que los que entraron a Goossip. */
+  /** Los leads que Meta se apunta. NO es lo mismo que los que entraron a Gossip. */
   leadsSegunMeta: number;
   moneda: string | null;
   desde: string | null;
@@ -146,7 +146,7 @@ export async function leerInsights(
 export interface CostoPorLead {
   dias: number;
   gasto: number;
-  /** Los que ENTRARON a Goossip por un formulario de anuncio de Meta. */
+  /** Los que ENTRARON a Gossip por un formulario de anuncio de Meta. */
   leads: number;
   leadsSegunMeta: number;
   /** `null` cuando no hubo leads: dividir entre cero no es "cuesta infinito". */
@@ -174,7 +174,7 @@ export function presetDeDias(dias: number): DatePreset {
  *
  * El divisor NO son los leads que reporta Meta: son los de `sales_leads` con
  * `source = 'meta_leadgen'` de este proyecto en el periodo. Y es a propósito —
- * Meta cuenta lo que pasó en su plataforma; Goossip cuenta lo que llegó al
+ * Meta cuenta lo que pasó en su plataforma; Gossip cuenta lo que llegó al
  * pipeline del cliente. Cuando los dos números no cuadran (formularios sin
  * suscribir, leads que Meta agrupa), el que le importa a quien paga la pauta es
  * el segundo. Los dos se devuelven para que la diferencia se vea, no se tape.

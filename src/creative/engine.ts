@@ -106,7 +106,7 @@ export async function generarPiezas(encargo: Encargo): Promise<ResultadoMotor> {
   // llamadas idénticas a Composio para obtener la misma respuesta.
   const conCanva = await canvaConectado(encargo.project).catch(() => false);
   const notaCompositor = await porQueNo(encargo.project).catch(
-    () => 'La pieza la armó Goossip.',
+    () => 'La pieza la armó Gossip.',
   );
 
   const angulos = angulosParaRed(encargo.red).slice(0, cuantas);
@@ -272,7 +272,7 @@ export async function generarConHiggsfield(
 
 /** Para las rutas: valida la red que llegó de fuera sin confiar en ella. */
 export function redOThrow(v: unknown): RedSlug {
-  if (!esRed(v)) throw new Error('Esa red no está en el catálogo de Goossip.');
+  if (!esRed(v)) throw new Error('Esa red no está en el catálogo de Gossip.');
   return v;
 }
 

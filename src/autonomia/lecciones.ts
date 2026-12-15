@@ -1,5 +1,5 @@
 /**
- * Lo que Goossip aprende, que es SOLO lo que una persona le corrigió.
+ * Lo que Gossip aprende, que es SOLO lo que una persona le corrigió.
  *
  * La regla está tomada de la doctrina y es la que separa el aprendizaje de la
  * autocomplacencia: **una lección se guarda cuando hubo una corrección con
@@ -25,7 +25,7 @@ import { config } from '../config';
 export interface NuevaLeccion {
   project: Project;
   kind: LessonKind;
-  /** Qué hizo Goossip. */
+  /** Qué hizo Gossip. */
   queHizo: string;
   /** Qué corrigió la persona. */
   queCorrigio: string;

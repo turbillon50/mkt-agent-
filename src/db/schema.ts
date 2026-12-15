@@ -194,7 +194,7 @@ export const users = pgTable('users', {
   lastName: text('last_name'),
   username: text('username'),
   imageUrl: text('image_url'),
-  /** Dueño de la APLICACIÓN Goossip (entra a /admin). No es rol de org. */
+  /** Dueño de la APLICACIÓN Gossip (entra a /admin). No es rol de org. */
   isAdmin: boolean('is_admin').default(false).notNull(),
   lastSeenAt: timestamp('last_seen_at', { withTimezone: true }),
   brandName: text('brand_name'),
@@ -211,7 +211,7 @@ export const users = pgTable('users', {
   metadata: jsonb('metadata').$type<Record<string, unknown>>(),
   /**
    * Preferencias de interfaz de la PERSONA (0019): ancho y plegado del panel de
-   * Goossip, modo de autonomía. Aparte de `metadata`, que es el espejo de
+   * Gossip, modo de autonomía. Aparte de `metadata`, que es el espejo de
    * Clerk: el día que el webhook reescriba ese objeto entero —que es lo que
    * hacen los espejos— el panel volvería a su ancho de fábrica sin motivo.
    */
@@ -288,7 +288,7 @@ export const socialAccounts = pgTable('social_accounts', {
 
 /**
  * La "app" que Composio administra por toolkit (0015). Se crea una vez con
- * `use_composio_managed_auth` y el `ac_xxx` vive aquí — Goossip no registra
+ * `use_composio_managed_auth` y el `ac_xxx` vive aquí — Gossip no registra
  * apps de developer propias en Meta, Google ni LinkedIn.
  */
 export const composioAuthConfigs = pgTable('composio_auth_configs', {
@@ -675,7 +675,7 @@ export type NewQueuedAction = typeof actionQueue.$inferInsert;
 // ---------------------------------------------------------------------------
 
 /**
- * La memoria de diseño de Goossip. Es de la APLICACIÓN, no de un proyecto:
+ * La memoria de diseño de Gossip. Es de la APLICACIÓN, no de un proyecto:
  * cómo se diseña para Instagram no cambia de cliente a cliente, y copiarlo por
  * proyecto sería pagar el mismo embedding N veces. De ahí `scope` en vez de
  * `orgId`.
@@ -761,7 +761,7 @@ export interface FontEntry {
   peso?: string;
 }
 
-/** Una fila por proyecto. Todo lo que Goossip genere para él lee de aquí. */
+/** Una fila por proyecto. Todo lo que Gossip genere para él lee de aquí. */
 export const projectBrandKit = pgTable('project_brand_kit', {
   projectId: uuid('project_id').primaryKey().references(() => campaigns.id, { onDelete: 'cascade' }),
   orgId: text('org_id').notNull(),
@@ -1023,7 +1023,7 @@ export type CompetitorSnapshot = typeof competitorSnapshots.$inferSelect;
 export type NewCompetitorSnapshot = typeof competitorSnapshots.$inferInsert;
 
 /**
- * Lo que Goossip aprendió de una corrección HUMANA.
+ * Lo que Gossip aprendió de una corrección HUMANA.
  *
  * Se guarda solo cuando alguien corrigió de verdad: una pieza rechazada, un
  * texto editado, un cambio pedido. Nada de "acierto" automático — un sistema
@@ -1135,7 +1135,7 @@ export const assistantFiles = pgTable('assistant_files', {
   size: bigint('size', { mode: 'number' }).notNull(),
   storage: text('storage').$type<FileStorage>().notNull().default('casa'),
   extractStatus: text('extract_status').$type<ExtractStatus>().notNull().default('pendiente'),
-  /** Lo que Goossip pudo LEER. Se lee una vez y se guarda, no en cada turno. */
+  /** Lo que Gossip pudo LEER. Se lee una vez y se guarda, no en cada turno. */
   extractedText: text('extracted_text'),
   /** Por qué no se pudo leer, en español, para poder decírselo al usuario. */
   extractNote: text('extract_note'),

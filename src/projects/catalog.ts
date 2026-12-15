@@ -2,7 +2,7 @@
  * El CATÁLOGO de conexiones del proyecto.
  *
  * Corrida 5: todo lo que se conecta pasa por Composio, con la app administrada
- * por Composio. Goossip no registra una app propia en Meta, Google, LinkedIn ni
+ * por Composio. Gossip no registra una app propia en Meta, Google, LinkedIn ni
  * nadie: un usuario que nace hoy entra, aprieta "Conectar" y autoriza en la
  * pantalla del proveedor. Por eso `via: 'composio'` es la regla y `'goossip'`
  * la excepción (lo que no es de un tercero: el formulario del sitio y el
@@ -24,7 +24,7 @@
  *
  * Corrida 11: `metaads` SALE de esa lista de "Próximamente" y pasa a `via:
  * 'meta_own_app'`. No porque Composio haya cambiado —se volvió a medir el
- * 16-sep-2026 y sigue sin auth administrada— sino porque Goossip YA tiene una
+ * 16-sep-2026 y sigue sin auth administrada— sino porque Gossip YA tiene una
  * app de Meta viva (`META_APP_ID`/`META_APP_SECRET`, app "V&Living MCP") con la
  * que se leyó de verdad la cuenta `act_2629053887531679` "V&LIVING Ads". Tener
  * la llave en la mano y enseñar "Próximamente" es la clase de mentira que esta
@@ -53,13 +53,13 @@ export const CONNECTOR_GROUP_BLURB: Record<ConnectorGroup, string> = {
 };
 
 export interface Connector {
-  /** Slug del toolkit en Composio, o el id del canal propio de Goossip. */
+  /** Slug del toolkit en Composio, o el id del canal propio de Gossip. */
   slug: string;
   /**
    * Quién pone la app ante el proveedor:
    *   composio     — la app administrada de Composio. La regla.
    *   goossip      — no hay tercero (el formulario del sitio, el catálogo).
-   *   meta_own_app — la app de Meta de Goossip. HOY SOLO Meta Ads, y solo para
+   *   meta_own_app — la app de Meta de Gossip. HOY SOLO Meta Ads, y solo para
    *                  leer: Composio no tiene auth administrada para `metaads`
    *                  y la app propia ya existe y está medida.
    */
@@ -67,7 +67,7 @@ export interface Connector {
   group: ConnectorGroup;
   /** Lo que lee el usuario. */
   label: string;
-  /** Una línea de qué habilita en Goossip. Sin jerga, escrita por nosotros. */
+  /** Una línea de qué habilita en Gossip. Sin jerga, escrita por nosotros. */
   blurb: string;
   /**
    * Tiene auth administrada por Composio (medido, ver cabecera). Si es false,
@@ -83,15 +83,15 @@ export const CONNECTORS = [
   // --- Publicidad y publicación -------------------------------------------
   {
     // Corrida 11. `managed: true` aquí NO habla de Composio: habla de que
-    // Goossip puede conectarlo HOY sin pedirle a nadie una app de developer.
-    // La app es la de Goossip; la cuenta publicitaria, la del cliente.
+    // Gossip puede conectarlo HOY sin pedirle a nadie una app de developer.
+    // La app es la de Gossip; la cuenta publicitaria, la del cliente.
     slug: 'metaads',
     via: 'meta_own_app',
     group: 'publicidad',
     label: 'Meta Ads',
     blurb: 'Lee tus campañas, lo que llevas gastado y de dónde vienen los leads.',
     managed: true,
-    note: 'Solo lectura: Goossip no crea campañas ni mueve tu presupuesto.',
+    note: 'Solo lectura: Gossip no crea campañas ni mueve tu presupuesto.',
   },
   {
     slug: 'facebook',
@@ -248,7 +248,7 @@ export const CONNECTORS = [
     label: 'Google Maps',
     blurb: 'Busca negocios por zona y giro para prospectar, con tu propia cuenta de Google.',
     managed: true,
-    note: 'Si no lo conectas, la búsqueda sale por la cuenta de Goossip y cuenta contra tu tope mensual.',
+    note: 'Si no lo conectas, la búsqueda sale por la cuenta de Gossip y cuenta contra tu tope mensual.',
   },
   {
     slug: 'sitio',
@@ -330,7 +330,7 @@ export function metaOwnAppEnabled(): boolean {
 
 /** El catálogo que aplica hoy, con la bandera de Meta ya resuelta. */
 /**
- * Lo que se ENSEÑA. Goossip es un estudio de campañas para redes (Luis,
+ * Lo que se ENSEÑA. Gossip es un estudio de campañas para redes (Luis,
  * 14-dic-2026): redes, pauta, tu sitio como fuente y WhatsApp. Lo demás
  * (Mailchimp, Canva, Sheets, Airtable, Notion, Drive, HubSpot, Analytics,
  * Search Console, Semrush, Maps, Calendar, Gmail, Slack) se esconde; las
@@ -362,7 +362,7 @@ export function connectorOrThrow(slug: string): Connector {
  * Cómo se engancha:
  *   oauth      — el usuario autoriza en la pantalla del proveedor (todo Composio)
  *   datos      — el usuario escribe un id público (WhatsApp, catálogo)
- *   automatico — Goossip la genera sola (el formulario del sitio)
+ *   automatico — Gossip la genera sola (el formulario del sitio)
  */
 export type ConnectionMode = 'oauth' | 'datos' | 'automatico';
 

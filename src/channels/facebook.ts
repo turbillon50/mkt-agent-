@@ -118,7 +118,7 @@ export async function fijarPaginaDeFacebook(
   const paginas = await paginasDeFacebook(project);
   if (paginas.length === 0) {
     throw new Error(
-      'La cuenta de Facebook conectada no administra ninguna página. Goossip publica en páginas, no en perfiles personales.',
+      'La cuenta de Facebook conectada no administra ninguna página. Gossip publica en páginas, no en perfiles personales.',
     );
   }
 
@@ -229,7 +229,7 @@ export async function paginaDelProyecto(
  * Graph API con el token de PÁGINA puesto a mano.
  *
  * Sale por el proxy de Composio —la misma conexión del proyecto, el token de
- * usuario nunca toca a Goossip— y el `access_token` de query gana sobre el
+ * usuario nunca toca a Gossip— y el `access_token` de query gana sobre el
  * `Authorization` que pone Composio. Eso es lo que convierte un 403 en un 200.
  */
 async function conPagina(

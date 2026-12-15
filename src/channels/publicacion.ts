@@ -62,7 +62,7 @@ export const facebook: ChannelAdapter = {
    *
    * Facebook tiene 41 tools en Composio y NINGUNA lee lead ads (medido), así
    * que se va por la llamada cruda con las credenciales que pone Composio. Es
-   * la misma conexión del proyecto: el token nunca toca a Goossip.
+   * la misma conexión del proyecto: el token nunca toca a Gossip.
    */
   async fetchLeads(project: Project, input: { formIds: string[]; desde?: Date }): Promise<RawLead[]> {
     const out: RawLead[] = [];
@@ -188,7 +188,7 @@ export const linkedin: ChannelAdapter = {
    * Composio la actualice deja a los clientes sin publicar mientras tanto.
    *
    * Por el proxy sale la MISMA conexión del proyecto —el token nunca toca a
-   * Goossip— y el encabezado de versión lo ponemos nosotros. Es exactamente lo
+   * Gossip— y el encabezado de versión lo ponemos nosotros. Es exactamente lo
    * que ya se hacía con los formularios de lead ads de Facebook.
    *
    * `author` es obligatorio: LinkedIn no asume "publica como quien está
@@ -220,7 +220,7 @@ export const linkedin: ChannelAdapter = {
 
     /**
      * LinkedIn devuelve el id en el encabezado `x-restli-id` y el cuerpo VACÍO.
-     * Sin leer el encabezado, la publicación sale bien y Goossip contesta que
+     * Sin leer el encabezado, la publicación sale bien y Gossip contesta que
      * no sabe dónde quedó — que para el usuario es igual que un fallo.
      */
     const id: string | null = headers['x-restli-id'] ?? (data as any)?.id ?? null;
@@ -370,7 +370,7 @@ export const youtube: ChannelAdapter = {
    *
    * `channelId` ya NO es obligatorio: si no viene, se descubre. La QA del
    * 16-sep midió que este adaptador existía y **nadie lo llamaba**, y que
-   * además pedía un `channelId` que Goossip no guardaba en ningún lado — hubo
+   * además pedía un `channelId` que Gossip no guardaba en ningún lado — hubo
    * que sacarlo a mano con `/youtube/v3/channels?mine=true`. Un adaptador que
    * exige un dato que la app no tiene es un adaptador apagado.
    */

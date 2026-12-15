@@ -4,7 +4,7 @@
  * Cuatro tipos, y los cuatro salen de la BASE del proyecto: leads, campañas,
  * conexiones y piezas. Eso es lo que hace útil la mención — `@` no sirve para
  * decorar el texto, sirve para que el modelo reciba el DATO en vez del nombre.
- * Mencionar "@Ana Gómez" y que Goossip tenga que adivinar quién es Ana sería
+ * Mencionar "@Ana Gómez" y que Gossip tenga que adivinar quién es Ana sería
  * el mismo chat de antes con un adorno.
  *
  * Nada de esto acepta un `projectId` de fuera: llega desde la ruta, que ya pasó

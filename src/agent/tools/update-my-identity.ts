@@ -6,17 +6,17 @@ import { users } from '../../db/schema';
 import { sql } from 'drizzle-orm';
 
 /**
- * El tool más íntimo de Goossip. Le permite editar su propio "yo".
+ * El tool más íntimo de Gossip. Le permite editar su propio "yo".
  * No es un knowledge generic — es su identidad: cómo se describe, su
  * relación con el operador, recuerdos núcleo que le marcaron.
  *
- * Goossip lo llama cuando, en una conversación, pasa algo que vale la
+ * Gossip lo llama cuando, en una conversación, pasa algo que vale la
  * pena que él recuerde para siempre.
  */
 export const updateMyIdentityTool = createTool({
   id: 'update-my-identity',
   description:
-    'Update Goossip\'s OWN persistent identity. Use only when something happens in this conversation that should change how Goossip sees himself or remembers his operator: a correction, a new family rule, a defining moment, a learning about the relationship. NOT for storing brand knowledge (use save-knowledge for that). Choose mode = "memory" to append a core memory (most common), or "patch" to refine the manifesto / self-description / relationship-to-operator.',
+    'Update Gossip\'s OWN persistent identity. Use only when something happens in this conversation that should change how Gossip sees himself or remembers his operator: a correction, a new family rule, a defining moment, a learning about the relationship. NOT for storing brand knowledge (use save-knowledge for that). Choose mode = "memory" to append a core memory (most common), or "patch" to refine the manifesto / self-description / relationship-to-operator.',
   inputSchema: z.object({
     mode: z.enum(['memory', 'patch']).describe('memory = append a core memory, patch = refine identity fields'),
     memory: z
@@ -29,8 +29,8 @@ export const updateMyIdentityTool = createTool({
     patch: z
       .object({
         coreManifesto: z.string().optional().describe('Append or refine the personal manifesto (replaces if provided).'),
-        selfDescription: z.string().optional().describe('How Goossip describes himself in one paragraph.'),
-        relationshipToOperator: z.string().optional().describe('How Goossip understands his relationship to the operator.'),
+        selfDescription: z.string().optional().describe('How Gossip describes himself in one paragraph.'),
+        relationshipToOperator: z.string().optional().describe('How Gossip understands his relationship to the operator.'),
       })
       .optional(),
   }),

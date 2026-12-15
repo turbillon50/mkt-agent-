@@ -567,7 +567,7 @@ export const RED_LABEL: Record<RedSlug, string> = {
   whatsapp: 'WhatsApp',
 };
 
-/** El formato que Goossip usa por omisión cuando solo le dicen la red. */
+/** El formato que Gossip usa por omisión cuando solo le dicen la red. */
 const POR_OMISION: Record<RedSlug, string> = {
   facebook: 'facebook-feed',
   instagram: 'instagram-feed-45',

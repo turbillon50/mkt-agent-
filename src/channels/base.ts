@@ -2,7 +2,7 @@
  * Lo común a todos los adaptadores de canal.
  *
  * Un adaptador NO habla con la API del proveedor: habla con Composio con el
- * `user_id` del PROYECTO. Así ninguna acción de Goossip necesita un token
+ * `user_id` del PROYECTO. Así ninguna acción de Gossip necesita un token
  * nuestro ni una app de developer propia, y la cuenta que se usa es siempre la
  * que el cliente autorizó para ESE proyecto.
  *
@@ -91,7 +91,7 @@ export async function runWithFiles<T = any>(
 
 /**
  * Llamada cruda a la API del proveedor con las credenciales que pone Composio.
- * Solo donde el toolkit no trae tool para lo que Goossip necesita — hoy:
+ * Solo donde el toolkit no trae tool para lo que Gossip necesita — hoy:
  * formularios de lead ads de Facebook y el `search` de Google Ads.
  */
 export async function proxy(
@@ -113,7 +113,7 @@ export async function proxy(
  *
  * Existe por LinkedIn: al publicar contesta el cuerpo vacío y el id del post
  * en `x-restli-id`. Con la versión de arriba, la publicación salía bien y
- * Goossip no sabía dónde había quedado.
+ * Gossip no sabía dónde había quedado.
  */
 export async function proxyConEncabezados(
   project: Project,
@@ -167,7 +167,7 @@ export interface PublishResult {
   url: string | null;
   /**
    * `false` cuando se pidió publicar con imagen y el canal solo pudo mandar el
-   * texto. Sin este campo, Goossip marcaba la pieza como publicada aunque en
+   * texto. Sin este campo, Gossip marcaba la pieza como publicada aunque en
    * la red no hubiera ninguna imagen (medido en la QA del 16-sep-2026).
    */
   mediaPublicada?: boolean;

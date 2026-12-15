@@ -1,7 +1,7 @@
 /**
  * Tendencias vivas por red (México). Las refresca el estudio de la casa cada
  * lunes y jueves buscando en X e internet (incluido el Creative Center de
- * TikTok). Goossip solo las lee: así el estilo de cada red cambia cuando
+ * TikTok). Gossip solo las lee: así el estilo de cada red cambia cuando
  * cambia la red, sin tocar código.
  */
 const FUENTE = process.env.TENDENCIAS_URL || 'https://studio-api.instancelabs.click/agencia/tendencias';

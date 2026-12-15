@@ -56,7 +56,7 @@ export const metaads: ChannelAdapter = {
  * v23 — la misma vía que ya usaba la corrida 1, pero ahora con la cuenta del
  * PROYECTO en vez de una sola cuenta compartida.
  *
- * El `developer-token` es de Goossip y no es una app de developer: Google lo
+ * El `developer-token` es de Gossip y no es una app de developer: Google lo
  * exige para CUALQUIER llamada a su API, venga de donde venga. Quien autoriza
  * su cuenta sigue siendo el cliente, en la pantalla de Composio.
  */
@@ -66,7 +66,7 @@ function developerToken(): string {
   const v = (process.env.GOOGLE_ADS_DEVELOPER_TOKEN ?? '').trim();
   if (v && !v.startsWith('[')) return v;
   // El de la corrida 1, que sigue vivo. Vive en el código desde entonces y no
-  // es un secreto de cliente: identifica a Goossip ante Google, no a nadie más.
+  // es un secreto de cliente: identifica a Gossip ante Google, no a nadie más.
   return 'Lzit41AqBs2luUzU8iFq8g';
 }
 

@@ -12,7 +12,7 @@
  *      con una verificación de más de 24 h (issue #33).
  *   4. REVOCAR   — se borra la cuenta EN COMPOSIO y la fila queda
  *      `disconnected`. Borrarla solo aquí dejaría al cliente con un permiso
- *      vivo en Facebook que Goossip ya no enseña: lo peor de los dos mundos.
+ *      vivo en Facebook que Gossip ya no enseña: lo peor de los dos mundos.
  */
 import { and, eq, inArray, isNotNull } from 'drizzle-orm';
 import { db } from '../db/client';
@@ -576,7 +576,7 @@ export interface Reconciliacion {
   encendidos: string[];
   /** Toolkits que nosotros dábamos por conectados y allá ya no existen. */
   apagados: string[];
-  /** Cuentas de Composio cuyo toolkit no está en el catálogo de Goossip. */
+  /** Cuentas de Composio cuyo toolkit no está en el catálogo de Gossip. */
   fuera: string[];
   /** Si Composio no contestó, se dice — y no se toca ni una fila. */
   error?: string;
@@ -642,7 +642,7 @@ export async function reconciliarConComposio(project: Project): Promise<Reconcil
       continue;
     }
     if (!connectorBySlug(slug)) {
-      // Una cuenta de un toolkit que Goossip no ofrece. No se inventa una
+      // Una cuenta de un toolkit que Gossip no ofrece. No se inventa una
       // tarjeta para ella: se cuenta y se dice, que es distinto de esconderla.
       if (!out.fuera.includes(slug)) out.fuera.push(slug);
       continue;

@@ -13,7 +13,7 @@
  *
  * Y la honestidad de siempre: **donde la red no publica un número, aquí no hay
  * número**. LinkedIn escribe "Standard rate limits are not published in
- * documentation"; entonces Goossip enseña lo que lleva hoy y punto. "Te quedan
+ * documentation"; entonces Gossip enseña lo que lleva hoy y punto. "Te quedan
  * 23 publicaciones" sonaría mejor y sería inventado.
  *
  * De dónde salen las cuentas: de la tabla `posts`, que es lo que de verdad
