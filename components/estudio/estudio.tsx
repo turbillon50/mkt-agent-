@@ -69,7 +69,7 @@ const ESTILO = `
 .est-tile:hover{filter:brightness(1.08)}
 .est-tile:active{transform:translateY(1px) scale(.97)}
 .est-tile[aria-pressed=true]{outline:3px solid color-mix(in oklab,var(--color-primary) 55%,white);outline-offset:2px}
-.est-chip{border-radius:999px;padding:.4rem .8rem;font-size:.8rem;border:1px solid var(--color-border);background:var(--color-card);transition:all 140ms ease}
+.est-chip{white-space:nowrap;border-radius:999px;padding:.4rem .8rem;font-size:.8rem;border:1px solid var(--color-border);background:var(--color-card);transition:all 140ms ease}
 .est-chip[aria-pressed=true]{background:var(--color-primary);border-color:var(--color-primary);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .est-paso{display:flex;align-items:center;gap:.45rem;font-size:.78rem;color:var(--color-muted-foreground)}
 .est-paso[data-on=true]{color:var(--color-foreground);font-weight:600}
@@ -257,10 +257,10 @@ function NuevaProduccion({ projectId, redes, voces, listo, alCrear }: { projectI
           ))}
         </div>
       </div>
-      <div className="grid gap-5 md:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-2">
         <div className="space-y-2">
           <div className="text-xs font-semibold uppercase tracking-wide text-[var(--color-muted-foreground)]">Duración</div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             {[10, 15, 20, 30].map((s) => (
               <button key={s} type="button" aria-pressed={duracion === s} onClick={() => setDuracion(s)} className="est-chip">{s} s</button>
             ))}
@@ -274,7 +274,7 @@ function NuevaProduccion({ projectId, redes, voces, listo, alCrear }: { projectI
             ))}
           </select>
         </div>
-        <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-[var(--color-border)] p-3">
+        <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-[var(--color-border)] p-3 md:col-span-2">
           <input type="checkbox" checked={musicaIa} onChange={(e) => setMusicaIa(e.target.checked)} className="mt-1" />
           <span className="text-sm">
             <b>Música compuesta</b>
@@ -402,8 +402,8 @@ function VistaProduccion({ projectId, piezaId, puedeEditar, volver }: { projectI
       </div>
 
       {listo && videos.length ? (
-        <section className="grid gap-6 lg:grid-cols-[minmax(0,22rem)_1fr]">
-          <div className="space-y-3">
+        <section className="grid gap-6 xl:grid-cols-[20rem_1fr]">
+          <div className="mx-auto w-full max-w-[20rem] space-y-3">
             <div className="overflow-hidden rounded-3xl bg-[#0b0b0f] shadow-xl">
               {videos[red]?.url ? <Medio url={videos[red]!.url!} className="w-full" /> : null}
             </div>
@@ -438,7 +438,7 @@ function VistaProduccion({ projectId, piezaId, puedeEditar, volver }: { projectI
             {guion.tomas.map((t) => {
               const hecha = p?.tomas.find((x) => x.n === t.n);
               return (
-                <div key={t.n} className="grid gap-3 rounded-3xl border border-[var(--color-border)] bg-[var(--color-card)] p-4 md:grid-cols-[5.5rem_1fr]">
+                <div key={t.n} className="grid gap-3 rounded-3xl border border-[var(--color-border)] bg-[var(--color-card)] p-4 md:grid-cols-[4.5rem_1fr]">
                   <div className="flex items-start gap-3 md:flex-col">
                     <div className="relative aspect-[9/16] w-16 overflow-hidden rounded-xl bg-[var(--color-muted)] md:w-full">
                       {hecha?.clip ? <Medio url={hecha.clip} controles={false} className="h-full w-full object-cover" /> : hecha?.clave ? <img src={hecha.clave} alt="" className="h-full w-full object-cover" /> : <span className="absolute inset-0 flex items-center justify-center text-lg font-semibold text-[var(--color-muted-foreground)]">{t.n}</span>}
@@ -448,8 +448,14 @@ function VistaProduccion({ projectId, piezaId, puedeEditar, volver }: { projectI
                   <div className="grid gap-3 md:grid-cols-2">
                     <Campo etiqueta="Letrero en pantalla" valor={t.texto ?? ''} editable={editable} onChange={(v) => cambiarToma(t.n, 'texto', v)} />
                     <Campo etiqueta="Lo que dice la voz" valor={t.locucion ?? ''} editable={editable} onChange={(v) => cambiarToma(t.n, 'locucion', v)} />
-                    <div className="md:col-span-2">
-                      <Campo etiqueta={`Lo que se ve · ${t.encuadre ?? ''} ${t.movimiento ? `· cámara: ${t.movimiento}` : ''}`} valor={t.prompt_visual ?? ''} editable={editable} largo onChange={(v) => cambiarToma(t.n, 'prompt_visual', v)} />
+                    <div className="text-xs text-[var(--color-muted-foreground)] md:col-span-2">
+                      <span className="font-medium text-[var(--color-foreground)]">Se ve:</span> plano {t.encuadre ?? 'medio'}{t.movimiento ? ` · cámara: ${t.movimiento}` : ''}{t.luz ? ` · ${t.luz}` : ''}
+                      <details className="mt-1">
+                        <summary className="cursor-pointer select-none text-[var(--color-primary)]">Indicación de la imagen (va en inglés para la IA)</summary>
+                        <div className="mt-2">
+                          <Campo etiqueta="Qué pinta la IA" valor={t.prompt_visual ?? ''} editable={editable} largo onChange={(v) => cambiarToma(t.n, 'prompt_visual', v)} />
+                        </div>
+                      </details>
                     </div>
                   </div>
                 </div>
@@ -485,7 +491,7 @@ function Campo({ etiqueta, valor, editable, onChange, largo }: { etiqueta: strin
     <label className="block space-y-1">
       <span className="text-[0.7rem] font-semibold uppercase tracking-wide text-[var(--color-muted-foreground)]">{etiqueta}</span>
       {editable ? (
-        <textarea value={valor} onChange={(e) => onChange(e.target.value)} rows={largo ? 3 : 2} className="w-full resize-none rounded-xl border border-[var(--color-border)] bg-transparent p-2.5 text-sm outline-none focus:border-[var(--color-primary)]" />
+        <textarea value={valor} onChange={(e) => onChange(e.target.value)} rows={largo ? 4 : 3} className="w-full resize-none rounded-xl border border-[var(--color-border)] bg-transparent p-2.5 text-sm outline-none focus:border-[var(--color-primary)]" />
       ) : (
         <p className="text-sm">{valor || '—'}</p>
       )}
@@ -506,7 +512,7 @@ function LineaDeTiempo({ tomas, puedeEditar, ocupado, rehacer }: { tomas: Toma[]
           <div key={t.n} style={{ width: `${(Number(t.duracion) / total) * 100}%` }} className={cn('h-full', i % 2 ? 'bg-[var(--color-primary)]' : 'bg-[color-mix(in_oklab,var(--color-primary)_55%,white)]')} />
         ))}
       </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-3 gap-3 md:grid-cols-4 2xl:grid-cols-5">
         {tomas.map((t) => (
           <div key={t.n} className="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)]">
             <div className="relative aspect-[9/16] bg-[#0b0b0f]">
