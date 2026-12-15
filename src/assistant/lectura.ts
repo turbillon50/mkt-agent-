@@ -198,12 +198,32 @@ function recortar(texto: string): Lectura {
  * imagen si hace falta" del spec, y el "si hace falta" es literal: mandar a un
  * modelo un PDF de texto que ya se pudo leer es pagar por nada.
  */
+/**
+ * pdf-parse (pdfjs) necesita DOMMatrix, ImageData y Path2D, que Node no trae.
+ * En Vercel tronaba al cargar ("DOMMatrix is not defined") y TODO PDF fallaba.
+ * Se los presta @napi-rs/canvas antes de cargarlo.
+ */
+async function cargarPdfParse() {
+  const g = globalThis as Record<string, unknown>;
+  if (!g.DOMMatrix) {
+    try {
+      const c: any = await import('@napi-rs/canvas');
+      g.DOMMatrix ??= c.DOMMatrix;
+      g.ImageData ??= c.ImageData;
+      g.Path2D ??= c.Path2D;
+    } catch (e) {
+      console.error('[lectura] sin @napi-rs/canvas:', e);
+    }
+  }
+  return import('pdf-parse');
+}
+
 async function leerPdf(bytes: Buffer, archivo: ArchivoALeer): Promise<Lectura> {
   let texto = '';
   let paginas = 0;
   let fallo: string | null = null;
   try {
-    const { PDFParse } = await import('pdf-parse');
+    const { PDFParse } = await cargarPdfParse();
     const parser = new PDFParse({ data: new Uint8Array(bytes) });
     try {
       const r = await parser.getText();
@@ -228,7 +248,7 @@ async function leerPdf(bytes: Buffer, archivo: ArchivoALeer): Promise<Lectura> {
   let falloVista: string | null = null;
   if (grokVeListo()) {
     try {
-      const { PDFParse } = await import('pdf-parse');
+      const { PDFParse } = await cargarPdfParse();
       const parser = new PDFParse({ data: new Uint8Array(bytes) });
       try {
         const shot: any = await parser.getScreenshot({ first: 8, desiredWidth: 1400, imageDataUrl: true, imageBuffer: false } as never);
