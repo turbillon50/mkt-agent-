@@ -101,7 +101,9 @@ export default async function CampanasPage({ params }: { params: Promise<{ id: s
         allá. Gossip aquí solo contesta "¿cuánto llevo gastado y cuánto me está
         costando cada lead?", que es la pregunta de cada mañana.
       */}
-      {metaAdsListo && (
+      {/* Meta Ads apagado (15-dic-2026): la app de Facebook no está aprobada para
+          terceros. Vuelve cuando Meta la apruebe. */}
+      {false && metaAdsListo && (
         <section className="space-y-3 border-t border-[var(--color-border)] pt-6">
           <div>
             <h2 className="text-lg font-semibold">Anuncios de Meta</h2>

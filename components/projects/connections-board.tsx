@@ -102,7 +102,8 @@ async function copiarTexto(texto: string): Promise<boolean> {
  * que sí se usa de Composio: anuncios, sitio y fuentes. Lo ya conectado por
  * Composio sigue publicando igual; solo deja de verse doble.
  */
-const POR_API_NUEVA = new Set(['facebook', 'instagram', 'tiktok', 'twitter', 'youtube', 'linkedin', 'whatsapp']);
+// Meta Ads (metaads/meta) también fuera: la app de Facebook no está aprobada para terceros.
+const POR_API_NUEVA = new Set(['facebook', 'instagram', 'tiktok', 'twitter', 'youtube', 'linkedin', 'whatsapp', 'metaads', 'meta', 'meta_own_app']);
 
 export function ConnectionsBoard({
   projectId,
