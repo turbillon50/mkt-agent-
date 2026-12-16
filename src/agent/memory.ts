@@ -43,9 +43,11 @@ export function getMastraMemory(): Memory | null {
 
 /** Stable thread+resource ids for a given Gossip user, so the agent always
  *  picks up the same conversation thread across requests/deploys. */
-export function memoryIdsFor(userId: string): { resourceId: string; threadId: string } {
+export function memoryIdsFor(userId: string): { resource: string; thread: string } {
+  // Mastra 1.x espera { thread, resource }. Con { resourceId, threadId } la memoria
+  // se ignoraba en silencio y nunca se guardó una plática (Vulcano, 15-dic-2026).
   return {
-    resourceId: `user:${userId}`,
-    threadId: `user:${userId}:main`,
+    resource: `user:${userId}`,
+    thread: `user:${userId}:main`,
   };
 }

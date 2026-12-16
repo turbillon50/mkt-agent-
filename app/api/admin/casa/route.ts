@@ -24,15 +24,28 @@ export async function POST(req: NextRequest) {
     ? cuerpo.piezas.slice(0, 60)
     : [];
   const { guardarFuente, CASA } = await import('@/src/creative/cerebro');
+  // Luis, 15-dic: la casa también le carga a Gossip el Cerebro de cada MARCA (V&LIVING,
+  // Instance Labs…), no solo la biblioteca general. Con `proyecto` va a ese proyecto.
+  let destino: { id: string; orgId: string } = CASA;
+  let prefijo = 'casa';
+  if (typeof cuerpo?.proyecto === 'string' && /^[0-9a-f-]{36}$/i.test(cuerpo.proyecto)) {
+    const { db } = await import('@/src/db/client');
+    const { campaigns } = await import('@/src/db/schema');
+    const { eq } = await import('drizzle-orm');
+    const [p] = await db.select({ id: campaigns.id, orgId: campaigns.orgId }).from(campaigns).where(eq(campaigns.id, cuerpo.proyecto)).limit(1);
+    if (!p?.orgId) return NextResponse.json({ error: 'proyecto no existe' }, { status: 404 });
+    destino = { id: p.id, orgId: p.orgId };
+    prefijo = 'casa-marca';
+  }
   let ok = 0;
   const errores: string[] = [];
   for (const p of piezas) {
     if (!p?.contenido || !p?.fuente) continue;
     try {
-      const id = await guardarFuente(CASA, {
+      const id = await guardarFuente(destino, {
         titulo: String(p.titulo ?? p.fuente).slice(0, 300),
         contenido: String(p.contenido),
-        source: `casa:${p.fuente}`,
+        source: `${prefijo}:${p.fuente}`,
       });
       if (id) ok++;
     } catch (e) {
